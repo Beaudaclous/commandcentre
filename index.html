@@ -158,8 +158,8 @@
     <div class="w-full max-w-md bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between mb-3">
         <div>
-          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Data Vault &amp; Hub</h3>
-          <p class="text-[11px] text-[#9ca3af] mt-0.5">Sync health, quick app links, snapshots &amp; JSON restore</p>
+          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Data Vault</h3>
+          <p class="text-[11px] text-[#9ca3af] mt-0.5">Sync health, snapshots &amp; JSON restore</p>
         </div>
         <button
           type="button"
@@ -223,40 +223,6 @@
         </div>
       </div>
 
-      <!-- One-Way Cross-App Quick Switcher -->
-      <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-3 mb-3">
-        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9ca3af] mb-2">Quick Switch Apps</span>
-        <div class="grid grid-cols-3 gap-1.5">
-          <a
-            href="https://beaudaclous.github.io/operation-lena-moore/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center gap-1 px-2 py-2 rounded-lg bg-[#181b22] hover:bg-[#10b981]/15 border border-[#2a2f3d] hover:border-[#10b981]/45 transition-all"
-          >
-            <span class="text-sm leading-none">✈️</span>
-            <span class="text-[10px] font-bold text-[#e5e7eb] leading-tight">Lena Moore</span>
-          </a>
-          <a
-            href="https://beaudaclous.github.io/Elevate-PT-career-laucnhpad/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center gap-1 px-2 py-2 rounded-lg bg-[#181b22] hover:bg-[#3b82f6]/15 border border-[#2a2f3d] hover:border-[#3b82f6]/45 transition-all"
-          >
-            <span class="text-sm leading-none">🚀</span>
-            <span class="text-[10px] font-bold text-[#e5e7eb] leading-tight">Elevate PT</span>
-          </a>
-          <a
-            href="https://beaumoorephotography.com.au/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center gap-1 px-2 py-2 rounded-lg bg-[#181b22] hover:bg-[#f59e0b]/15 border border-[#2a2f3d] hover:border-[#f59e0b]/45 transition-all"
-          >
-            <span class="text-sm leading-none">📷</span>
-            <span class="text-[10px] font-bold text-[#e5e7eb] leading-tight">Photography</span>
-          </a>
-        </div>
-      </div>
-
       <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1.5">Local Snapshots</span>
       <div id="snapshotListContainer" class="space-y-2 max-h-52 overflow-y-auto mb-3"></div>
 
@@ -281,6 +247,67 @@
           onchange="importBackupJson(event)"
           class="hidden"
         />
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Switch Apps Launcher Modal -->
+  <div
+    id="quickSwitchModal"
+    onclick="if(event.target===this) closeQuickSwitchModal()"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-sm bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Quick Switch Apps</h3>
+          <p class="text-[11px] text-[#9ca3af] mt-0.5">Jump directly into any of your apps</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeQuickSwitchModal()"
+          aria-label="Close Quick Switch"
+          class="w-7 h-7 rounded-lg bg-[#0f1115] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-xs font-bold"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <a
+          href="https://beaudaclous.github.io/operation-lena-moore/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeQuickSwitchModal()"
+          class="group flex flex-col items-center justify-center text-center gap-2 px-2.5 py-3.5 rounded-2xl bg-[#0f1115] hover:bg-[#10b981]/12 border border-[#2a2f3d] hover:border-[#10b981]/50 transition-all active:scale-95"
+        >
+          <span class="w-12 h-12 rounded-xl bg-[#181b22] border border-[#2a2f3d] group-hover:border-[#10b981]/40 flex items-center justify-center text-2xl leading-none">✈️</span>
+          <span class="text-[11px] font-extrabold text-[#e5e7eb] leading-tight">Lena Moore</span>
+        </a>
+        <a
+          href="https://beaudaclous.github.io/Elevate-PT-career-laucnhpad/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeQuickSwitchModal()"
+          class="group flex flex-col items-center justify-center text-center gap-2 px-2.5 py-3.5 rounded-2xl bg-[#0f1115] hover:bg-[#3b82f6]/12 border border-[#2a2f3d] hover:border-[#3b82f6]/50 transition-all active:scale-95"
+        >
+          <span class="w-12 h-12 rounded-xl bg-[#181b22] border border-[#2a2f3d] group-hover:border-[#3b82f6]/40 flex items-center justify-center text-2xl leading-none">🚀</span>
+          <span class="text-[11px] font-extrabold text-[#e5e7eb] leading-tight">Elevate PT</span>
+        </a>
+        <a
+          href="https://beaumoorephotography.com.au/?admin"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeQuickSwitchModal()"
+          class="group flex flex-col items-center justify-center text-center gap-2 px-2.5 py-3.5 rounded-2xl bg-[#0f1115] hover:bg-[#c89b6e]/12 border border-[#2a2f3d] hover:border-[#c89b6e]/55 transition-all active:scale-95"
+        >
+          <img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAY00lEQVR42u2da3BV15Xnf3vv87jvqydIIN4gMHYwYGzjGBs3bjt2nG4nds9MOqnpdCqVSU31dNd8mEpNJqnuykwmNVM1M1WdTndXTTKdSlem0zWdkJdjJ47jGGzHLwwGY4MQYARISEhCug/de89r7/lw7hUCY1sIGdLkrqqLAN06+5z133uttf9r7XUEsxdZ/6kB8vl8q5TyjiiKtmttbou0Wam1aQdSgOD6FANUpBTjSorjUoqXlVK7tNYvFAqFiUvp6b1EzPI7EogAWrPZD2rkp/woejAI9RJjwLYkCcci4Sgspa5r7YdRRM2PqPkhQagRAmxLnnKUekKivz1RKv26/nVVB8FcCQCygWQul7sNzZ97YfRQGBnyGZelC/JmeVeL7mrLiFw6IZKuJSwluZ4ljDRVLzTFqZoZPlc2J4Yn5cmRgihMeVhK4Frqp0i+XCwWX7lYh5cLgKrP+lQul/tKEOo/80OtFrdnzZZ13VHvkg7VnksJ17YwGMJQ44cRkdYYc30qXwhQUuJYCsuSCAReEDJeqJgjp8eiPYfPqMGxknBsGdmW/FqxWPwSUJmhy1kDYAFhJpNZJ4T8h5oXbsqmXXPPxuV64+oulU27GA0T5SqnzxYZHCsyOjlFqeIThNF1DYBtKbIph86WNIs7cvQsyNGaSSIklKY8Xjs6HD3z2glZmvJEwrX2GaM/US6XDzd0OhsAGsq/CyN/UPWD9vXLO8OH7ui1OlvSaG0YHC2yr/8Mh0+OMVGqEkYGKUBKgRDiujZBxhi0NmgDlhK0ZpOsW9rBpjXdLO7MIaVgdHKKn75wJHjzxKidcuwxI/Qj5XL52UuBIC5ldjKZzN0gnqj5UWr7zcui392yStmWYrJcZff+Afb2DVHxQhxbYSmJELGrMRe4q+tyDZz/U4AxsU/wg4hUwuKW3kXcdfNyWjIJgjDiqT3Hol37B1TCURUwD5bL5d0XmyN1scPNZrO9GPFULYhy99+6KrpvyyolpODo4Dm++9TrHBoYxbIUrqOQ9Zsw5vpV+TtFQw0zq6TAsRXGwLGhc/SdGqezJU17PsWannappIj6To27lpQfdRPuTt/3x+q6NjMBaISaCddNPFn1wuXbNy6P7tuyShlj2Nc/zD8+fZCqF5By7WmlN6VhluKfCceiXPXZf2yElkyCrrYMK7pbZRBG0dHBcynbUtt93/v2zKhIzTQ9uVzuf9S88OEblneGH912gyWkYF//MN975g0sJbGVRDc1/65ANMLwg8dHaMul6GrPsqK7VQ6fK4fD4+XuTDqZ8TzvibrOjWooP5/P3xKE+v+kE47+w3s/oLIpVxwdPMc/Pn0QS0mkFJim8mdlnqQUSCE4NDDK0oX5RsQkDr51VntBtDWdSj7med4gcH7XpCP9VT/QYvvG5SxoTYvJcpUfPXcYYwyqqfzLjpQaOvvRc4eZLFdZ2JoW2zcuww+00JH+6kzHG+VyuS1+qO9f3JHRG9d0qUgbdu8f4OxEGddWTbMzB9HG4NqKsxNldu8fINKGjWu61aKOjPZDfX8ul9sCRDJGTHw2jAy3rFuk8ymXwdEie/uGSLo2kW4qf64SaUPStdnbN8TgaJF8KsGWdYt0GBmMEZ8FkO3t7dkgij6ST7us7elQ2sDe/jNUvBB5nW+qroZIIah4IXv7z6CNYW1Ph8qnXYIo+kh7e3tWau1vC0O9aFlX3rTnU2KiVKXv5Fg9tm3O/vnwB46t6KuzBu35lFjWlTdhqBdprbfJKBA7jDEsW9iiXdvi9GiRiVIVS0ma6p+fqMhSkolSldOjRVzbYtnCFm2MIQqiHVJjttiWoqstIwyG06MFwsjQND7zS2CEUaxbg6GrLSNsS6ExW2SkzcqkY5HPJEQYakYnK0jZVNr8+wIYnawQhpp8JiGSjkWkzUqptelwHYuEYwk/jChXfaQQTfPzPmzOylUfP4xIOJZwHQutTYcEEpaSWEoSRXFSRTSjn/k3Q0JMJ6wa+gYS0nA+2jR1r33+X02ZvzUQ67ahXiHA0LT21943NFXQBKAJQFOaADQBaEoTgCYATbn6Yl3p7m6ue+YLN33zO57BXHHVxmxyIfORKbwiAPwg3lpfPnAghcRSYrqKYDaZtyCMCKP3Hs+xVJyTneNzaWOo+eGsxpFSXBsAtDZ0tWfIp1y0MXFZ4kXzUxvztlki6v9fqQVMlGoUyzUQkEm50797p/EWtKZpSSfecTyDQUnJ0FiJUsWbk3K0MaRcm96edrQx7/hMUgjOjJeoeMEVZQ7nBICSkqmpKv/+s/fy2Y9sYWSyTM0L4xLF+i1rY0g4FknXvsDUGKDqxcqfLFV5c2CUn75whGf2vYWQgkTMEl5yvH/7qe386aO3MzpZoeqFmLoiGt+OtKY1k+BbT+zjz7/5S3KZ5GWtUCUlU+UaD9y2mr/80w9TmKohZ7A1pg6OZUmSjs3Hv/xP/HLvcbIp5233/L4CoI3BTdh896nXGRgucMvabrauX0IYaaJ62ZzrWOw/Osyu104gpSCMNFIKFrZm2NzbzfrlC2jLJli7tIOP3nUDu/ef4C/+7mlOny2STNgXPJA2Bte1+d4zb3DqbIENq7q4Z+NyhJQEdfbWmBj6qVrAvZtX8vW2lylWanFm73J0Ywyb1nRj6qtOCDM9cVxLsbf/DHsOD3JypMDhk6MknCtL3c4JAGMMtiXZ23+GV948BULwB79zE//lMztAm3o1gMXLhwf52j/tApkAHU07gGTC4V/+zo18/hPbqHoh2hh2bFrB0v/4CP/6K99jdLKCPSMnbYzBtiUHjo2w9/AgILh70wr+1797gFQdLEsJwsjgBSE9C3LcffMyvverg/EqMLNbBaHWZDIJtqxdRKQ1qg6eNppcymXn7kP8h7/+WXxfBhJJG0vKK3L4cw5DjYGUa5PPpcikXXY++yZHTo9Pmxxj4lpJpRK0ZpPksqn6J4lSkm8//gpf3/ky+YyLEILRQoU1PW18/hPb8MOGObtwvKRrk8ulaMmn2L2vn7/54cu0ZpIMjZV4/uApUom4blVrw0N39KLU7GenlIJaLWDj6i5uWLaAkyMFan6IqvsRKQS/ePUYxhja8vFzzEfe/Ir2AdqYelQisJSiUgsuSOYYY4giTaRnfCKNAFKpFP/vVwc5OVLArZe5F8o17r55OSsWtVHzw7clhnTjepHGcRM8d+AkxYqHAb6/6w2iSKNkbIZuXbeYtcs6qPqzc5ICgdaah+7oJZ2w+eZjrzJZrk1Habo+qUTdnM7XSaB524gZY2adSdPGoOqVAn2nxnEdC2MgMoZM0mHpgnzdtr9znC+EoFT1KFU88mmXvUfiAyNJ1yYII/Jplw/duprQf+8MnxDgBSHdnTkeuG01B46P8OuDJ8kknbeFx/NdqXPNdsKi7uSKU159hsZ2VQiBbcn477MAXRsTr56pGk/uOYrrxG6t5ofcf+sqspnEe+4dpJB4tYB7Nq5g1eI2fvz8YcYKVWxL8X5nBq8ZAKaOwswCsEbedLxQRV5G9KK1IWFbPPnKMYpTNWxLUfFC1i7p4LYbFlOt+dO2/J1WpO1YPLxtHeOFCo+/2H/F0c1vPgAGHMtiYWuaSMf21bUVp84WODo4TsK2Zr3V18aQcG2Onhrj1b4h0gkbrTVKCR66o7cOpHhHyqFaC7hp5QK2fWApT+99i2OnY1Om9XUKgJICzw9ZujDP2iUdVL0AYwyZlMN3ntxPcYbzmz13AzqKePzFfpSUCBE7420blrFkYZ5aEF7SpwghiMKIh7b2kkrY7Hz2EEbrq1YZ8r4CIIRASYGU8U8lY+4njAyB7/O539tCOmkTaU1XW5bvPHmA7/7iAJl04rI5Jq0NluOwe/8Ag2NFXMfCDyK62jLs2LwCvxYghXybH/LDiPbWNB/54FpeP36WX79+Ettx5sRx/UYBIESDrIsjleKUR7Fco1CsIjB88VM7+MR9G7Atha0U//0fnuWL33gK27bm5PgMsQkbGivy7IGB+lk2QxBqHtzai+O+3aRJKanVfLZtWMa6pR386LlDTBQr00HAbzwd/W4zPwg1izuz3L5+JamUC0A+7bJ6cRv33rKSld2t7Okb5OVDg/zw2UO8eWKUdNKJg8w5PrypFzk9/mI/j25fj5KSSn1zddPKhew/OkzKtaeBMPVw+GPb1jFRqvL4i/3YtsXVPBLxvgAgRVyG9+GtvfzhvRvQWoMQWFIgpCAINC8dOs3OXW+ya/8AA8OTGOID0ErN/TiUNoZkwmZP3xBHTo2zenEb5apPPuPy4dvXsPfQICLhQJ3Eq3oBvUs7uGfTCp569ThHTo6RSbl4QfjPGwBtDJmEw4tvnOLxF47EpFkUIRHk0i5rl3awbcMy/uefPMDo5BRHTo/zo+cO871n3qBc9ckk3TnaYIOlFIVilV/sOcZNKxZQrgZUvZB7b1nJ3/zwZap+iBLxif4wiHjw9jXk0y47d79ZJ9+ubkDyvgBg6mzogWMjfOfnr9TJOH1ByNLVluFzv38rf/TARtYv62Rz7yL+xT038qVv/pK9R4bIphJzAsEYg2UrnnzlGJ95aDO2Jan5ASu6W7nzpqX85Pk+ctkEYRiRyyZ4+M51HHzrLM+/fpJk8uqEnlfFCTdAOE/GzfikE0yWa3z5757ir3/wEkpJzk6U6V3Szrf/0yPcdkMP5StIqCRdm8MDo+w9cqbOlsa/e+iDa6ePkFZqAVvXL+EDqxbyw2cPUShWsZW66hWx72sYekkyrv6xLUUmk+Kvvv8S+/rP0JJJUJjySDgW/+1z99GWS043RJpLEBCGEU+82I8l414WU7WAret7WLm4jWo9i/Wxu2+gOOXx2AtHsJxrcyTrmu2Edf0sbeCH/Pj5Pux6HrdU9VjT086j29dTq/pvi91nd22N69o8s/8EQ+MlXNsiCCPac0nuv3UVXq3Gqp42fnfLKn756nH6T8U0uv5tAqABgrQk/afG8fz4VKYSEj+MuOPGJShrbrMypjUshs4Wee7AwHSewAviHS9CcO/mlXTkUnx/V935XqNDWde2LqjO0XhBGNO+QoCAKDJ0tKRJuFac4pzTpQ1CwuMv9RPW8wRVL6B3SQcf3LCCD922mkMnR3n+YMP56t9CAETsJ5KujVLyArJdCN7T/jdmrayHlTOx0tqQdB1eOTxI/+lxEm6ccwi15gufvIsNq7quqfP9jQBAIDBas6gji2PVWyIYUEpwrlil6sUx+yWRA5SSyHr+wK337JnJelpKUirVeGrPMZLO+d52vUvaqXoBP/n1tXO+V4eMmwVfhIFb1y2+wC84luLVviGi4J2zWbqe+LdU3DIzl443b+ISe4Kfv3KUUsVHybjdjm0pXnjjFH0nR6+Z851XAEQ99Lt4JkXaTJuHi8VWkqmqz4rFbdy7eSVTNR+IE/nD58rs3P0mbuLSypEiBqo9l4r7lbo2K7tb0VFcyTATzERjT9B/ZrqCQgrBj58/jI4u7Xwb93vx8xjDvLdvuCIAYpo5nlVBGE1XRAgh0NqwuDOHNiFBGE1T0o3N1WS5hmMp/vNndtCSSVDzQiwlSSVsvvL3uzg5XMC1rQuU0LiGNhAFNe6+eRmuYxFGmoe3rcNoTbnqT9PgDf8Q+BE/e6kfJQSuozg6eI5nDwxc4HylECglsaTE8+N+eKlEPSds4qKtTNJGRwFSSlSjV961AkAQt2kslqtUvYBH7rqB3p72uFRPCooVj+0bl/PZh7ciBZQrPsVyjXLFRwB3fmAp3/7iI2y9cQmlqkd7PokUgs//7ZP88NlDZDMX8kFCNMbz0FrzBzs28cn7NjBV9alUY0r5K5+7j+UL8/hBSLFUm84ZuwmbZ147weBYiWzK5Wcv9TNZOO984+SNT7FYYbJUJeXa/MnHbifpWkRRTCRW/YA/fnATvcsWUijXKBYr+IG+YhDmxAUJIfCDiE89sImtN/awpDPP+hWdRJFB6obJiZf3X/zxPfzRh27m+NAEUzWfdMJh6cI8q3vasZWk5oc4luLJl4/xVztf5MDRYbKZxAWcTGO8T394M9s2LGVFVyure9rw/Dh8tS2F1oZPP7iJR7ffyLHT47x0aJCv73wJLwhxHYvTI5O82jfE6p42fvT8YWzHmi5trHkB99+2mh2bV5JJ2Ny0YiHLu1uo1AISrj1tjjasXMgP/usneK3/DKfHivz9z17jyKnxuJzSXMXSREFch3nXzcu486YlTJRqnBienOELzkfj2sQJ8/XLO6f9RC2I2Ns3xNB4iTfeOsuzBwY4cGwEKcUl6zkb4925YSl33LiEc4Uq/afPIcWF4w2OaqSUdLVn2bF5Jd947NXpdKdjK771xD5erpcVOvVGVEpKgiBi0+puPnbXDZwrxu0E+k+Po2ZUvQkRO34lBasWtbF57SKe2nOMN946S9K15pzAEU4ibRa2pvk3v7cFgP/9kz2cnZjCtt67KkFJiZRxOCmEaBw+viQnZBq9HkXc69IPo7jANtIoW5FK2GDeveZ+ery6YxdcOJ6g0UbTzCgaO7+KPD8kCEIyafdtzyalmA55RZ2wM5eYePG16zyXNrMKYYWAINQsuEjPIxNTV0ZHB1F0iWa8s1tCUggyKSeewdrMiga+rPHEhRGLmVGtfSmaO4o04WXOYiGvnMC4IgCkEIhGC9LLuZN6o9dY6eb9Ge8SzWT1uzQ8FULEfQNmee1G59xrnpC52q0l3s/xLuva8zR+85DeNZYmAE0AmgA0pQlAE4CmNAFoAtCUJgC/hQCIGfyXgBkZombryvmTOsk3o9lIfLAcLYFaGOm4dEPJZtPu90kauW6lJA19AzUphRjz/JCaHxrHUmSSTr1JRVPmc/4bHR/BdSxFzQ+N54dIKcakUuJ41Q8plGvGsiSdLSmuUY3Sdb4CoLMlhWVJCuWaqcan8I9LidgThBHD58pGIOjpzGOpZu/o+ZS4hX2sW4Fg+FzZBGGEROyRylZPCyEYGJmUXhDS05mjNZskjHTTDM2H+RHx2/Zas0l6OnN4QcjA8KQUQqBs87SUUj5nWXJwYLggxgsV05pNsnZpB37QbOI9P/Y/LihYu7SD1myS8ULFDIwUhGXJQSmd5+T4+HjJVuqnhSmPvtNjkRCweU03Kddqvj1pnqKflGuxeU03Qgj6To9FhSkPW6nHxsfHSzJeJuYblhLsOTwkixWPxZ05Nq9dRNUL3vWIf1PeXRoV2ZvXLmJxZ45ipcaew0PSUgIhzDcbO2FVLBb3OJZ8cmisLPf3D0dKCu6+eRkLWjN4QdR8m9KcdrgCL4hY0Jrh7puXoaTgtf7haGisLB1LPlksFvcw8016UskvOLbUz+w/wdmJKdOSSfLwtnXxUX5tmv7gshzveZ09vG0dLZkkZyemzK7XTuDYUkslvzC9SupRkvI8byiVTLRNVYM7JsrV6MblC2R7PkVLJsHB4yNx7aRshqezmflax7Wyj25fz/oVCwgjzc7db0ZDYyXLddTXisXit+q6j2a+T1h5nvdMOpX8/aGxUnekTbSmp112tWVoy6U4NDBaP1wnm6+yfReb74dxb7xHt69n05ouhBD8/JWj0Z7DQ1YyYb9eKhU/Xp/0urECZu6YA9d1fmlJ+cljQxNpJUW0ortVdrVnWbowz8BIgYlS3MhINp3zdJwfv2kWKrWAjnyaf7XjJtavWIAQgl/tfSt6et9bKulY54TgQ77vjzTYiYsBMIDyfX/McZ1fW0p+vO/UmBuEOlrR3So7W9KsX96JAYbPlajUwnoZuDzfRFWcL1G8Pj/x88UFYjF3HEaGmhfiWJLbb1zCx+5ez+KOHGGk+fkrR6On970Vv9JcmIfK5fK+us71zFl/sVhAmMlktmPEzqoftq1f3hk+tLXXWlBvrjQ4VmRfvUfbRKlKGBlkfSZc787amLiMUpuYXmjNJlm3tINNvd0s7sihpGBkYorHXzwSvnli1Eo61jmEeaRcLu9q6PZioo53AWGdEPL/1rxwczblmu0bl+mNa7pVPu2itWGiVOP0aJHTo0VGJ6coV32CMLpufYQQYFuKbNKhoyVNT2dumrqREgpTHq/1n4l2vTYgSxVPJFxrrzH6k+Vy+fCllP9uADTMUwQkc7ncV4NQ/5kfaLmoI2NuXbco6l3SodpzKeHa8eG3INQE9fdkXc8AKClxLIVlSUT9iO14sWL6To5Fe/qG1NBYWTi21LYl/7JYLH4RqM7QJZcDQGOjpgGy2eztwogveWH0kTAy5DMuyxbmzfKuFr2wNSPymYRIOJa43FZj/9wkjDQ1PzSFcs2MTJTNieFJOTBSEIWyh6UErqUeM8J8pVQqvXSxDucCQOM7soFgNpvdKpGf9qPowSDUS4wB25IkHQvXiU8tXq9ewNQB8PyQqh9O97KwLXnKUeoJjf5WqVR6cYYF0bxHGe/l6KoxtTVAPp9vFULcqbXerrXZHGmzSmvTDiQviq6uJ4mAqpRiXElxTEqxV0q5yxjzfKFQmLiUnt5L/j9rNHGospSjSAAAAABJRU5ErkJggg=="
+            alt="BM Photography Admin"
+            class="w-12 h-12 rounded-xl object-cover border border-[#2a2f3d] group-hover:border-[#c89b6e]/60"
+          />
+          <span class="text-[11px] font-extrabold text-[#e5e7eb] leading-tight">BM Admin</span>
+        </a>
       </div>
     </div>
   </div>
@@ -666,8 +693,8 @@
         <div class="w-full lg:w-auto lg:flex-1 text-left">
           <div class="flex items-start justify-between gap-2">
             <div class="flex flex-col items-start gap-1.5 min-w-0">
-              <div class="flex items-center gap-2 min-w-0">
-                <h1 class="text-xl font-extrabold tracking-tight text-white leading-none">Command Centre</h1>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <h1 class="text-xl font-extrabold tracking-tight text-white leading-none mr-0.5">Command Centre</h1>
                 <button
                   type="button"
                   onclick="forceSyncNow()"
@@ -680,39 +707,52 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-[#9ca3af]"></span>
                   </span>
                 </button>
+                <button
+                  type="button"
+                  onclick="openRecoveryModal()"
+                  title="Data Vault — Sync controls, snapshots & JSON backup"
+                  aria-label="Open Data Vault"
+                  class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#181b22] hover:bg-[#222630] text-[#9ca3af] hover:text-white border border-[#2a2f3d] hover:border-[#3b82f6] transition-all active:scale-90 shrink-0"
+                >
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+                    <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                    <line x1="10" y1="12" x2="14" y2="12"></line>
+                  </svg>
+                </button>
               </div>
               <div id="countdownPillsWrap" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
 
-            <!-- Mobile Report, Vault & Lock Controls Aligned Right on Title Row -->
-            <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+            <!-- Mobile Report & Quick Switch Apps Launcher Aligned Right on Title Row -->
+            <div class="flex lg:hidden items-center gap-2 shrink-0">
               <button
                 id="copyBtnMobile"
                 type="button"
                 onclick="handleReportOrResetClick()"
                 title="Copy Weekly Report, then tap again to Reset Week"
                 aria-label="Weekly progress report or reset week"
-                class="hidden items-center gap-1 bg-[#10b981] hover:bg-[#059669] active:scale-95 text-[#052e16] font-extrabold text-[11px] px-2 py-1.5 rounded-lg transition-all duration-150"
+                class="hidden items-center gap-1 bg-[#10b981] hover:bg-[#059669] active:scale-95 text-[#052e16] font-extrabold text-[11px] px-2.5 py-2 rounded-xl transition-all duration-150"
               >
                 <span id="copyBtnMobileText">Report</span>
               </button>
               <button
                 type="button"
-                onclick="openRecoveryModal()"
-                title="Restore from local snapshots or download JSON backup"
-                class="flex items-center gap-1 bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#9ca3af] hover:text-white border border-[#2a2f3d] font-bold text-[11px] px-2 py-1.5 rounded-lg transition-all duration-150"
+                onclick="openQuickSwitchModal()"
+                title="Quick Switch Apps"
+                aria-label="Open Quick Switch Apps"
+                class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#e5e7eb] hover:text-white border border-[#2a2f3d] hover:border-[#3b82f6] shadow-sm transition-all duration-150"
               >
-                <span>Vault</span>
-              </button>
-              <button
-                type="button"
-                onclick="lockApp()"
-                title="Lock Command Centre"
-                class="flex items-center gap-1 bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#9ca3af] hover:text-white border border-[#2a2f3d] font-bold text-[11px] px-2 py-1.5 rounded-lg transition-all duration-150"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+                  <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
                 </svg>
               </button>
             </div>
@@ -727,34 +767,32 @@
           id="dayTabs"
         ></nav>
 
-        <div class="order-3 hidden lg:flex items-center justify-end gap-2 shrink-0">
+        <div class="order-3 hidden lg:flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
-            onclick="openRecoveryModal()"
-            title="Restore from local snapshots or download JSON backup"
-            class="flex items-center gap-1 bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#9ca3af] hover:text-white border border-[#2a2f3d] font-bold text-xs px-2.5 py-2 rounded-xl transition-all duration-150"
+            onclick="openQuickSwitchModal()"
+            title="Quick Switch Apps"
+            aria-label="Open Quick Switch Apps"
+            class="flex items-center justify-center w-10 h-10 rounded-xl bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#e5e7eb] hover:text-white border border-[#2a2f3d] hover:border-[#3b82f6] shadow-sm transition-all duration-150"
           >
-            <span>Vault</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="lockApp()"
-            title="Lock Command Centre"
-            class="flex items-center gap-1 bg-[#181b22] hover:bg-[#222630] active:scale-95 text-[#9ca3af] hover:text-white border border-[#2a2f3d] font-bold text-xs px-2.5 py-2 rounded-xl transition-all duration-150"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+              <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
             </svg>
-            <span>Lock</span>
           </button>
 
           <button
             id="copyBtn"
             type="button"
             onclick="handleReportOrResetClick()"
-            class="hidden items-center justify-center gap-1.5 bg-[#10b981] hover:bg-[#059669] active:scale-95 text-[#052e16] font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition-all duration-150"
+            class="hidden items-center justify-center gap-1.5 bg-[#10b981] hover:bg-[#059669] active:scale-95 text-[#052e16] font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all duration-150"
             aria-label="Copy weekly progress report or reset week"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -5065,6 +5103,16 @@
 
     function closeRecoveryModal() {
       const modal = document.getElementById('recoveryModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openQuickSwitchModal() {
+      const modal = document.getElementById('quickSwitchModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeQuickSwitchModal() {
+      const modal = document.getElementById('quickSwitchModal');
       if (modal) modal.classList.add('hidden');
     }
 
@@ -11779,6 +11827,12 @@
       } else {
         const pinInput = document.getElementById('pinInput');
         if (pinInput) pinInput.focus();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickSwitchModal();
       }
     });
 
