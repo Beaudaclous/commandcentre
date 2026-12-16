@@ -749,10 +749,10 @@
       </div>
     </header>
 
-    <!-- Primary Workspace: Auto-Balancing Two Top Columns + Full-Width Master List & Timeline -->
-    <div id="workspaceColumnsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Primary Workspace: Symmetrical Two Top Columns + Full-Width Master List & Timeline -->
+    <div id="workspaceColumnsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       
-      <!-- Left Column (6/12 on Desktop): Daily Completion + Habit Checklist (+ Auto-Balanced Overflow Cards) -->
+      <!-- Left Column (6/12 on Desktop): Daily Completion + Auto-Lengthening Habit Checklist -->
       <div id="leftWorkspaceCol" class="lg:col-span-6 flex flex-col gap-3.5">
         <!-- Daily Progress Bar + Close Day + 7-Day Weekly Consistency -->
         <section id="dailyCompletionCard" class="bg-[#181b22] border border-[#ef4444]/40 rounded-2xl p-3.5 transition-colors">
@@ -824,8 +824,8 @@
           </div>
         </section>
 
-        <!-- Outer Card Box Wrapping All Daily Habit Boxes (Natural Height — No Dead Space Stretch) -->
-        <main id="dailyHabitsCard" class="bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-4 flex flex-col">
+        <!-- Outer Card Box Wrapping All Daily Habit Boxes (Auto-Lengthens to Match Right Column) -->
+        <main id="dailyHabitsCard" class="flex-1 bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-4 flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 class="text-sm font-bold text-white uppercase tracking-wider">Daily Routine &amp; Habits</h2>
@@ -1332,7 +1332,17 @@
           <!-- Add New Weekly Rhythm Panel (Visible Only in Edit Mode) -->
           <div id="addRhythmPanel" class="hidden mb-3 bg-[#0f1115] border border-[#3b82f6]/40 rounded-xl p-2.5 space-y-2">
             <span class="block text-[10px] font-bold uppercase tracking-wider text-white">Add Weekly Rhythm</span>
-            <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+              <button
+                id="newRhythmIconBtn"
+                type="button"
+                onclick="toggleRhythmEmojiPicker('__NEW__')"
+                title="Choose emoji icon"
+                aria-label="Choose emoji for new rhythm"
+                class="w-8 h-8 rounded-lg bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] hover:border-[#3b82f6] flex items-center justify-center text-sm transition-all shrink-0"
+              >
+                ✨
+              </button>
               <input
                 id="newRhythmLabelInput"
                 type="text"
@@ -1360,6 +1370,7 @@
                 </button>
               </div>
             </div>
+            <div id="newRhythmEmojiPicker" class="hidden pt-1.5 border-t border-[#2a2f3d]/70"></div>
           </div>
 
           <div id="weeklyRhythmsList" class="space-y-2"></div>
@@ -2247,7 +2258,7 @@
     const SUPABASE_URL = 'https://gddmuzdakwcfqsfhcexg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UA9_V_hhjF3PKmHQF88wmg_GIEWMKt_';
     const SYNC_ROW_ID = 'command_centre';
-    const SCHEMA_VERSION = 13;
+    const SCHEMA_VERSION = 14;
     const UI_PREFS_KEY = 'command_centre_ui_prefs_v1';
     const DEFAULT_SLEEP_GOAL = 8.0;
     const DEFAULT_WATER_GOAL = 3.6;
@@ -2340,8 +2351,13 @@
     let studyDiscardArmTimer = null;
     let isEditingSleepGoal = false;
     let isEditingFastingWindow = false;
+    const RHYTHM_EMOJI_OPTIONS = ['📷', '🎬', '📞', '📸', '🌿', '🏋️', '🧹', '🚗', '🛒', '❤️', '🎯', '⭐', '🔥', '📚', '💼', '✨'];
     let isMynetDiaryExpanded = false;
     let isEditingRhythms = false;
+    let newRhythmIcon = '✨';
+    let openRhythmEmojiPickerId = null;
+    let draggedRhythmIndex = null;
+    let touchDragRhythmIndex = null;
     let draggedTodoId = null;
     let touchDragTodoId = null;
     const DEFAULT_MASTER_CATEGORIES = ['Admin', 'Business', 'NDIS / Career', 'Health', 'Personal', 'Other'];
@@ -2426,8 +2442,6 @@
     let deleteArchivedWeekArmedId = null;
     let deleteArchivedWeekArmTimer = null;
     let collapsedSections = { master: false, timeline: false };
-    let balanceColumnsRaf = null;
-    let resizeBalanceTimer = null;
 
     // Shopping List Modal Handlers (Staples, Categorized Groceries, Other Buys)
     function openGroceryModal() {
@@ -2995,6 +3009,7 @@
           tag: DEFAULT_STUDY_CATEGORIES[0],
           updatedAt: 0,
         },
+        rhythmOrderUpdatedAt: 0,
         weeklyRhythms: createDefaultWeeklyRhythms(),
         deletedWeeklyRhythms: [],
         todos,
@@ -3191,7 +3206,7 @@
       const weeklyRhythms = Array.isArray(parsed.weeklyRhythms)
         ? parsed.weeklyRhythms
             .filter((r) => r && typeof r === 'object' && String(r.label || '').trim())
-            .map((r) => ({
+            .map((r, idx) => ({
               id: String(r.id || 'wr_' + Math.random().toString(36).slice(2, 8)),
               label: String(r.label || '').trim(),
               icon: String(r.icon || '✨'),
@@ -3201,9 +3216,12 @@
               focusDay: r.focusDay && DAYS.some((d) => d.key === r.focusDay) ? String(r.focusDay) : '',
               nudgeOnSun: Boolean(r.nudgeOnSun),
               focusTag: r.focusTag ? String(r.focusTag) : '',
+              order: typeof r.order === 'number' && !isNaN(r.order) ? r.order : idx,
               updatedAt: Number(r.updatedAt) || 0,
             }))
-        : DEFAULT_WEEKLY_RHYTHMS.filter((r) => !deletedWeeklyRhythms.includes(r.id)).map((r) => ({ ...r }));
+        : DEFAULT_WEEKLY_RHYTHMS.filter((r) => !deletedWeeklyRhythms.includes(r.id)).map((r, idx) => ({ ...r, order: idx }));
+      weeklyRhythms.sort((a, b) => (a.order - b.order));
+      weeklyRhythms.forEach((r, i) => { r.order = i; });
 
       const masterTodos = Array.isArray(parsed.masterTodos)
         ? parsed.masterTodos.map((m, idx) => ({
@@ -3375,6 +3393,7 @@
         studyByTag,
         studyUpdatedAt,
         studyTimer,
+        rhythmOrderUpdatedAt: Number(parsed.rhythmOrderUpdatedAt) || 0,
         weeklyRhythms,
         deletedWeeklyRhythms,
         todos,
@@ -4163,6 +4182,15 @@
         ...(Array.isArray(newer.deletedWeeklyRhythms) ? newer.deletedWeeklyRhythms : []),
       ]);
       merged.deletedWeeklyRhythms = Array.from(delRhythmIds).slice(-100);
+      const localRhythmOrderTs = Number(local.rhythmOrderUpdatedAt) || 0;
+      const remoteRhythmOrderTs = Number(remote.rhythmOrderUpdatedAt) || 0;
+      merged.rhythmOrderUpdatedAt = Math.max(localRhythmOrderTs, remoteRhythmOrderTs);
+      const rhythmOrderOwner = remoteRhythmOrderTs > localRhythmOrderTs ? remote : localRhythmOrderTs > remoteRhythmOrderTs ? local : newer;
+      const orderPosById = new Map();
+      (rhythmOrderOwner.weeklyRhythms || []).forEach((r, idx) => {
+        if (r && r.id) orderPosById.set(String(r.id), idx);
+      });
+
       const rhythmMap = new Map();
       if (resetEpochDiff) {
         (resetWinner.weeklyRhythms || []).forEach((r) => {
@@ -4181,7 +4209,13 @@
           }
         });
       }
-      merged.weeklyRhythms = Array.from(rhythmMap.values());
+      const mergedRhythms = Array.from(rhythmMap.values()).sort((a, b) => {
+        const pa = orderPosById.has(String(a.id)) ? orderPosById.get(String(a.id)) : (Number(a.order) ?? 999);
+        const pb = orderPosById.has(String(b.id)) ? orderPosById.get(String(b.id)) : (Number(b.order) ?? 999);
+        return pa - pb;
+      });
+      mergedRhythms.forEach((r, i) => { r.order = i; });
+      merged.weeklyRhythms = mergedRhythms;
 
       return merged;
     }
@@ -6361,13 +6395,36 @@
       const moved = list[idx];
       const nowTs = Date.now();
 
-      // Strictly purge this ID from ALL 7 days and Master List before placing in Master List
+      // Strictly purge this ID from ALL 7 days, Master List & Bin before re-placing
       DAYS.forEach((d) => {
         if (Array.isArray(appState.todos[d.key])) {
           appState.todos[d.key] = appState.todos[d.key].filter((t) => String(t.id) !== targetId);
         }
       });
       appState.masterTodos = (appState.masterTodos || []).filter((m) => String(m.id) !== targetId);
+      appState.masterBin = (appState.masterBin || []).filter((b) => String(b.id) !== targetId);
+
+      if (moved.done) {
+        // Completed daily to-dos go straight into Master List Bin stamped as Completed
+        if (!Array.isArray(appState.masterBin)) appState.masterBin = [];
+        appState.masterBin.unshift({
+          id: targetId,
+          text: moved.text,
+          priority: Boolean(moved.priority),
+          category: normalizeMasterCategory(moved.category),
+          reason: 'done',
+          binnedAt: nowTs,
+          updatedAt: nowTs,
+          locationUpdatedAt: nowTs,
+        });
+        saveState();
+        scheduleCloudPush(true);
+        renderTodos();
+        renderMasterTodos();
+        showToast('Completed task moved to Master Bin');
+        return;
+      }
+
       appState.masterTodos.unshift({
         id: targetId,
         text: moved.text,
@@ -8667,7 +8724,7 @@
         const isPriority = Boolean(todo.priority);
         const row = document.createElement('div');
         row.onclick = () => toggleTodo(todo.id);
-        row.className = `w-full flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-xl border cursor-pointer select-none transition-all active:scale-[0.99] ${
+        row.className = `w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border cursor-pointer select-none transition-all active:scale-[0.99] ${
           todo.done
             ? 'bg-[#10b981]/12 border-[#10b981]/45 opacity-80'
             : isPriority
@@ -8676,8 +8733,8 @@
         }`;
 
         row.innerHTML = `
-          <div class="flex items-start gap-2.5 min-w-0 flex-1">
-            <span class="w-5 h-5 mt-0.5 rounded-md flex items-center justify-center shrink-0 ${
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
               todo.done
                 ? 'bg-[#10b981] text-[#052e16]'
                 : isPriority
@@ -8718,14 +8775,16 @@
               }
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+          <div class="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onclick="moveTodoToMasterList('${safeTodoId}', event)"
-              title="Move back to Master List"
-              class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white transition-colors"
+              title="${todo.done ? 'Move completed task to Master List Bin' : 'Move back to Master List'}"
+              class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] ${
+                todo.done ? 'text-[#10b981] hover:border-[#10b981]/50' : 'text-[#9ca3af] hover:text-white'
+              } transition-colors"
             >
-              ↓ Master
+              ${todo.done ? '↓ Bin' : '↓ Master'}
             </button>
             <button
               type="button"
@@ -8925,19 +8984,19 @@
           }
 
           const card = document.createElement('div');
-          card.className = `flex items-start justify-between gap-2 px-3 py-2.5 rounded-xl border transition-all ${
+          card.className = `flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition-all ${
             isPriority
               ? 'bg-[#ef4444]/12 border-[#ef4444]/55'
               : 'bg-[#0f1115] border-[#2a2f3d] hover:border-[#3b4256]'
           }`;
 
           card.innerHTML = `
-            <div class="flex items-start gap-2 min-w-0 flex-1">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
               <button
                 type="button"
                 onclick="toggleMasterTodoPriority('${safeMasterId}')"
                 title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
-                class="w-6 h-6 mt-0.5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
                   isPriority
                     ? 'text-[#ef4444] bg-[#ef4444]/15 hover:bg-[#ef4444]/25'
                     : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
@@ -8963,7 +9022,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+            <div class="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onclick="moveMasterToSelectedDay('${safeMasterId}')"
@@ -8998,7 +9057,7 @@
             const safeBinId = escapeHtml(String(b.id));
             const bCat = normalizeMasterCategory(b.category);
             const row = document.createElement('div');
-            row.className = 'flex items-start justify-between gap-2 px-3 py-2 rounded-xl border border-[#2a2f3d] bg-[#0f1115]/80';
+            row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-[#2a2f3d] bg-[#0f1115]/80';
             row.innerHTML = `
               <div class="min-w-0 flex-1">
                 <span class="block text-xs leading-snug break-words whitespace-normal line-through text-[#9ca3af]">
@@ -9245,7 +9304,6 @@
 
       // Refresh Spend Analyser modal if currently open
       renderFinanceAnalyserModal();
-      scheduleColumnBalance();
     }
 
     function parseHHMMToMins(str, fallbackMins) {
@@ -9567,8 +9625,72 @@
     }
 
     // Weekly Rhythms Engine (Lena 3 Photos + 1 Video + Sat Night Call + Photography + Lawn Mow)
+    function buildRhythmEmojiPickerHtml(targetKey, activeIcon) {
+      const safeKey = escapeHtml(String(targetKey));
+      const chips = RHYTHM_EMOJI_OPTIONS.map((em) => {
+        const isSel = em === activeIcon;
+        return `
+          <button
+            type="button"
+            data-target="${safeKey}"
+            data-emoji="${escapeHtml(em)}"
+            onclick="selectRhythmEmoji(this.dataset.target, this.dataset.emoji)"
+            class="w-7 h-7 rounded-lg flex items-center justify-center text-sm border transition-all active:scale-90 ${
+              isSel
+                ? 'bg-[#3b82f6]/25 border-[#3b82f6]'
+                : 'bg-[#181b22] hover:bg-[#222630] border-[#2a2f3d] hover:border-[#3b82f6]/60'
+            }"
+          >${escapeHtml(em)}</button>
+        `;
+      }).join('');
+      return `
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap gap-1">${chips}</div>
+          <div class="flex items-center gap-1.5">
+            <input
+              type="text"
+              maxlength="4"
+              value="${escapeHtml(activeIcon || '✨')}"
+              data-target="${safeKey}"
+              placeholder="Any emoji..."
+              aria-label="Custom emoji"
+              onchange="selectRhythmEmoji(this.dataset.target, this.value)"
+              class="w-24 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-center text-xs text-white"
+            />
+            <span class="text-[10px] text-[#9ca3af]">Tap an emoji or type/paste your own</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleRhythmEmojiPicker(targetKey) {
+      const key = String(targetKey);
+      openRhythmEmojiPickerId = openRhythmEmojiPickerId === key ? null : key;
+      renderWeeklyRhythms();
+    }
+
+    function selectRhythmEmoji(targetKey, emojiVal) {
+      const clean = String(emojiVal || '').trim();
+      if (!clean) return;
+      const key = String(targetKey);
+      if (key === '__NEW__') {
+        newRhythmIcon = clean;
+        openRhythmEmojiPickerId = null;
+        renderWeeklyRhythms();
+        return;
+      }
+      const item = (appState.weeklyRhythms || []).find((r) => String(r.id) === key);
+      if (!item) return;
+      item.icon = clean;
+      item.updatedAt = Date.now();
+      openRhythmEmojiPickerId = null;
+      saveState();
+      renderWeeklyRhythms();
+    }
+
     function toggleEditRhythmsMode() {
       isEditingRhythms = !isEditingRhythms;
+      openRhythmEmojiPickerId = null;
       const btn = document.getElementById('editRhythmsBtn');
       const panel = document.getElementById('addRhythmPanel');
       if (btn) {
@@ -9606,21 +9728,27 @@
       if (!label) return;
       const target = Math.max(1, Math.min(7, Math.round(Number(targetEl?.value) || 1)));
       if (!Array.isArray(appState.weeklyRhythms)) appState.weeklyRhythms = [];
+      const nowTs = Date.now();
       appState.weeklyRhythms.push({
-        id: 'wr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        id: 'wr_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
         label,
-        icon: '✨',
+        icon: newRhythmIcon || '✨',
         target,
         count: 0,
         nudgeFromDay: 4,
         focusDay: '',
         nudgeOnSun: false,
         focusTag: '',
-        updatedAt: Date.now(),
+        order: appState.weeklyRhythms.length,
+        updatedAt: nowTs,
       });
+      appState.rhythmOrderUpdatedAt = nowTs;
       if (labelEl) labelEl.value = '';
       if (targetEl) targetEl.value = '1';
+      newRhythmIcon = '✨';
+      openRhythmEmojiPickerId = null;
       saveState();
+      scheduleCloudPush(true);
       renderWeeklyRhythms();
       showToast('Weekly rhythm added');
     }
@@ -9635,10 +9763,128 @@
       } else if (field === 'target') {
         item.target = Math.max(1, Math.min(7, Math.round(Number(value) || 1)));
         item.count = Math.min(item.count, item.target);
+      } else if (field === 'icon') {
+        const ic = String(value || '').trim();
+        if (!ic) return;
+        item.icon = ic;
       }
       item.updatedAt = Date.now();
       saveState();
       renderWeeklyRhythms();
+    }
+
+    function reorderWeeklyRhythms(fromIdx, toIdx) {
+      const list = Array.isArray(appState.weeklyRhythms) ? appState.weeklyRhythms : [];
+      if (
+        fromIdx === null ||
+        toIdx === null ||
+        fromIdx === toIdx ||
+        fromIdx < 0 ||
+        toIdx < 0 ||
+        fromIdx >= list.length ||
+        toIdx >= list.length
+      ) {
+        return;
+      }
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+      const nowTs = Date.now();
+      appState.rhythmOrderUpdatedAt = nowTs;
+      list.forEach((r, i) => {
+        r.order = i;
+        r.updatedAt = nowTs;
+      });
+      saveState();
+      scheduleCloudPush(true);
+      renderWeeklyRhythms();
+    }
+
+    function moveWeeklyRhythmRow(index, direction) {
+      reorderWeeklyRhythms(index, index + direction);
+    }
+
+    function handleRhythmDragStart(event, index) {
+      draggedRhythmIndex = index;
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = 'move';
+        try { event.dataTransfer.setData('text/plain', String(index)); } catch (e) {}
+      }
+      if (event.currentTarget) event.currentTarget.classList.add('opacity-50');
+    }
+
+    function handleRhythmDragOver(event, index) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+      const card = event.currentTarget;
+      if (card && draggedRhythmIndex !== null && draggedRhythmIndex !== index) {
+        card.classList.add('border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      }
+    }
+
+    function handleRhythmDragLeave(event) {
+      if (event.currentTarget) {
+        event.currentTarget.classList.remove('border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      }
+    }
+
+    function handleRhythmDrop(event, targetIndex) {
+      event.preventDefault();
+      if (event.currentTarget) {
+        event.currentTarget.classList.remove('border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      }
+      const fromIdx = draggedRhythmIndex;
+      draggedRhythmIndex = null;
+      if (fromIdx !== null && fromIdx !== targetIndex) {
+        reorderWeeklyRhythms(fromIdx, targetIndex);
+      }
+    }
+
+    function handleRhythmDragEnd(event) {
+      draggedRhythmIndex = null;
+      if (event.currentTarget) {
+        event.currentTarget.classList.remove('opacity-50', 'border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      }
+    }
+
+    function handleRhythmTouchStart(event, index) {
+      touchDragRhythmIndex = index;
+      const card = event.currentTarget.closest('[data-rhythm-edit-index]');
+      if (card) card.classList.add('opacity-60', 'border-[#3b82f6]');
+    }
+
+    function handleRhythmTouchMove(event) {
+      if (touchDragRhythmIndex === null || !event.touches || !event.touches[0]) return;
+      event.preventDefault();
+      const touch = event.touches[0];
+      const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+      const targetCard = targetEl ? targetEl.closest('[data-rhythm-edit-index]') : null;
+      document.querySelectorAll('[data-rhythm-edit-index]').forEach((el) => {
+        if (Number(el.dataset.rhythmEditIndex) !== touchDragRhythmIndex) {
+          el.classList.remove('border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+        }
+      });
+      if (targetCard && Number(targetCard.dataset.rhythmEditIndex) !== touchDragRhythmIndex) {
+        targetCard.classList.add('border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      }
+    }
+
+    function handleRhythmTouchEnd(event) {
+      if (touchDragRhythmIndex === null) return;
+      const fromIdx = touchDragRhythmIndex;
+      touchDragRhythmIndex = null;
+      let targetIndex = null;
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (touch) {
+        const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+        const targetCard = targetEl ? targetEl.closest('[data-rhythm-edit-index]') : null;
+        if (targetCard) targetIndex = Number(targetCard.dataset.rhythmEditIndex);
+      }
+      document.querySelectorAll('[data-rhythm-edit-index]').forEach((el) => {
+        el.classList.remove('opacity-60', 'border-[#3b82f6]', 'ring-1', 'ring-[#3b82f6]/50');
+      });
+      if (targetIndex !== null && !isNaN(targetIndex) && targetIndex !== fromIdx) {
+        reorderWeeklyRhythms(fromIdx, targetIndex);
+      }
     }
 
     function deleteWeeklyRhythm(rhythmId) {
@@ -9646,6 +9892,10 @@
       if (!Array.isArray(appState.deletedWeeklyRhythms)) appState.deletedWeeklyRhythms = [];
       if (!appState.deletedWeeklyRhythms.includes(targetId)) appState.deletedWeeklyRhythms.push(targetId);
       appState.weeklyRhythms = (appState.weeklyRhythms || []).filter((r) => String(r.id) !== targetId);
+      const nowTs = Date.now();
+      appState.rhythmOrderUpdatedAt = nowTs;
+      appState.weeklyRhythms.forEach((r, i) => { r.order = i; });
+      if (openRhythmEmojiPickerId === targetId) openRhythmEmojiPickerId = null;
       saveState();
       scheduleCloudPush(true);
       renderWeeklyRhythms();
@@ -9683,48 +9933,107 @@
         if (card) card.className = 'bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-4 transition-colors';
       }
 
+      // Sync Add-Rhythm Emoji Button & Picker when in Edit Mode
+      const newIconBtn = document.getElementById('newRhythmIconBtn');
+      const newEmojiPicker = document.getElementById('newRhythmEmojiPicker');
+      if (newIconBtn) newIconBtn.textContent = newRhythmIcon || '✨';
+      if (newEmojiPicker) {
+        const showNewPicker = isEditingRhythms && openRhythmEmojiPickerId === '__NEW__';
+        newEmojiPicker.classList.toggle('hidden', !showNewPicker);
+        newEmojiPicker.innerHTML = showNewPicker ? buildRhythmEmojiPickerHtml('__NEW__', newRhythmIcon) : '';
+      }
+
       listEl.innerHTML = '';
       if (items.length === 0) {
         listEl.innerHTML = '<p class="text-[11px] text-[#6b7280] text-center py-2">No weekly rhythms set — tap Edit to add one.</p>';
         return;
       }
 
-      items.forEach((r) => {
+      items.forEach((r, idx) => {
         const safeId = escapeHtml(String(r.id));
         const target = Math.max(1, Number(r.target) || 1);
         const count = Math.max(0, Math.min(target, Number(r.count) || 0));
         const isDone = count >= target;
 
         if (isEditingRhythms) {
+          const isPickerOpen = openRhythmEmojiPickerId === String(r.id);
           const editRow = document.createElement('div');
-          editRow.className = 'flex items-center gap-1.5 bg-[#0f1115] border border-[#2a2f3d] rounded-xl px-2.5 py-2';
+          editRow.className = 'bg-[#0f1115] border border-[#2a2f3d] rounded-xl px-2.5 py-2 space-y-2 transition-all';
+          editRow.setAttribute('draggable', 'true');
+          editRow.dataset.rhythmEditIndex = String(idx);
+          editRow.ondragstart = (e) => handleRhythmDragStart(e, idx);
+          editRow.ondragover = (e) => handleRhythmDragOver(e, idx);
+          editRow.ondragleave = (e) => handleRhythmDragLeave(e);
+          editRow.ondrop = (e) => handleRhythmDrop(e, idx);
+          editRow.ondragend = (e) => handleRhythmDragEnd(e);
+
           editRow.innerHTML = `
-            <span class="text-sm shrink-0">${escapeHtml(r.icon || '✨')}</span>
-            <input
-              type="text"
-              value="${escapeHtml(r.label)}"
-              onchange="updateWeeklyRhythmField('${safeId}', 'label', this.value)"
-              class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-xs font-semibold text-white"
-            />
-            <div class="flex items-center gap-1 shrink-0">
-              <span class="text-[10px] text-[#9ca3af]">×</span>
-              <input
-                type="number"
-                min="1"
-                max="7"
-                value="${target}"
-                onchange="updateWeeklyRhythmField('${safeId}', 'target', this.value)"
-                class="w-11 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1.5 py-1 text-center text-xs font-bold text-white tabular-nums"
-              />
+            <div class="flex items-center gap-1.5">
+              <div
+                title="Drag to reorder"
+                ontouchstart="handleRhythmTouchStart(event, ${idx})"
+                ontouchmove="handleRhythmTouchMove(event)"
+                ontouchend="handleRhythmTouchEnd(event)"
+                class="w-6 h-7 rounded-lg bg-[#181b22] border border-[#2a2f3d] text-[#9ca3af] hover:text-white cursor-grab active:cursor-grabbing flex items-center justify-center text-xs font-extrabold select-none shrink-0 touch-none"
+              >
+                ⋮⋮
+              </div>
               <button
                 type="button"
-                onclick="deleteWeeklyRhythm('${safeId}')"
-                aria-label="Delete weekly rhythm"
-                class="w-6 h-6 rounded-lg bg-[#ef4444]/15 hover:bg-[#ef4444]/25 border border-[#ef4444]/40 text-[#fca5a5] text-xs font-bold"
+                onclick="toggleRhythmEmojiPicker('${safeId}')"
+                title="Choose emoji"
+                aria-label="Choose emoji for ${escapeHtml(r.label)}"
+                class="w-7 h-7 rounded-lg bg-[#181b22] hover:bg-[#222630] border ${
+                  isPickerOpen ? 'border-[#3b82f6] bg-[#3b82f6]/15' : 'border-[#2a2f3d] hover:border-[#3b82f6]'
+                } flex items-center justify-center text-sm transition-all shrink-0"
               >
-                ×
+                ${escapeHtml(r.icon || '✨')}
               </button>
+              <input
+                type="text"
+                value="${escapeHtml(r.label)}"
+                onchange="updateWeeklyRhythmField('${safeId}', 'label', this.value)"
+                class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-xs font-semibold text-white"
+              />
+              <div class="flex items-center gap-1 shrink-0">
+                <input
+                  type="number"
+                  min="1"
+                  max="7"
+                  value="${target}"
+                  title="Times per week"
+                  onchange="updateWeeklyRhythmField('${safeId}', 'target', this.value)"
+                  class="w-10 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1 py-1 text-center text-xs font-bold text-white tabular-nums"
+                />
+                <button
+                  type="button"
+                  onclick="moveWeeklyRhythmRow(${idx}, -1)"
+                  ${idx === 0 ? 'disabled' : ''}
+                  title="Move up"
+                  class="w-6 h-6 rounded-md bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-bold disabled:opacity-30 disabled:pointer-events-none"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onclick="moveWeeklyRhythmRow(${idx}, 1)"
+                  ${idx === items.length - 1 ? 'disabled' : ''}
+                  title="Move down"
+                  class="w-6 h-6 rounded-md bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-bold disabled:opacity-30 disabled:pointer-events-none"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteWeeklyRhythm('${safeId}')"
+                  aria-label="Delete weekly rhythm"
+                  class="w-6 h-6 rounded-md bg-[#ef4444]/15 hover:bg-[#ef4444]/25 border border-[#ef4444]/40 text-[#fca5a5] text-xs font-bold"
+                >
+                  ×
+                </button>
+              </div>
             </div>
+            ${isPickerOpen ? `<div class="pt-1.5 border-t border-[#2a2f3d]/70">${buildRhythmEmojiPickerHtml(r.id, r.icon)}</div>` : ''}
           `;
           listEl.appendChild(editRow);
           return;
@@ -9950,109 +10259,6 @@
       applyCollapsedSectionVisuals();
     }
 
-    // Auto-Balancing Two-Column Desktop Layout (eliminates dead space when expenses or lists grow long)
-    function balanceDesktopColumns() {
-      const leftCol = document.getElementById('leftWorkspaceCol');
-      const rightCol = document.getElementById('rightWorkspaceCol');
-      const compCard = document.getElementById('dailyCompletionCard');
-      const habitsCard = document.getElementById('dailyHabitsCard');
-      const todoCard = document.getElementById('todoCard');
-      const rhythmsCard = document.getElementById('weeklyRhythmsCard');
-      const cashFlowCard = document.getElementById('weeklyCashFlowCard');
-      const bodyCard = document.getElementById('bodyWeightCard');
-      if (!leftCol || !rightCol || !compCard || !habitsCard || !todoCard || !rhythmsCard || !cashFlowCard || !bodyCard) {
-        return;
-      }
-
-      const movables = [
-        { el: rhythmsCard, id: 'rhythms' },
-        { el: cashFlowCard, id: 'cashflow' },
-        { el: bodyCard, id: 'body' },
-      ];
-
-      // Below Tailwind lg (1024px): keep natural single-column mobile order
-      if (window.innerWidth < 1024) {
-        movables.forEach(({ el }) => {
-          if (el.parentElement !== rightCol) rightCol.appendChild(el);
-        });
-        // Ensure exact order inside rightCol on mobile
-        [todoCard, rhythmsCard, cashFlowCard, bodyCard].forEach((el) => {
-          if (el.parentElement === rightCol) rightCol.appendChild(el);
-        });
-        return;
-      }
-
-      // Guard: if an input/select/textarea inside a movable card currently has focus, defer re-parenting so typing isn't interrupted
-      const activeEl = document.activeElement;
-      if (activeEl && movables.some(({ el }) => el.contains(activeEl))) {
-        return;
-      }
-
-      const gapPx = 14;
-      const baseLeftH = (compCard.offsetHeight || 0) + gapPx + (habitsCard.offsetHeight || 0);
-      const baseRightH = todoCard.offsetHeight || 0;
-      const heights = movables.map(({ el }) => el.offsetHeight || 0);
-
-      // Default desktop placement: all 3 movable cards on the right column
-      const defaultLeftH = baseLeftH;
-      const defaultRightH = baseRightH + heights.reduce((acc, h) => acc + gapPx + h, 0);
-      const defaultDiff = Math.abs(defaultLeftH - defaultRightH);
-
-      // Only shift cards to left column when default right column is meaningfully taller (>140px)
-      let bestMask = 0; // bit i = 1 means movable[i] goes to leftCol
-      let bestScore = defaultDiff;
-
-      if (defaultRightH - defaultLeftH > 140) {
-        for (let mask = 1; mask < 8; mask++) {
-          let lh = baseLeftH;
-          let rh = baseRightH;
-          let movedCount = 0;
-          for (let i = 0; i < 3; i++) {
-            if ((mask >> i) & 1) {
-              lh += gapPx + heights[i];
-              movedCount++;
-            } else {
-              rh += gapPx + heights[i];
-            }
-          }
-          const diff = Math.abs(lh - rh);
-          // Slight tie-breaker favoring moving fewer cards (e.g. moving just Body Weight or Cash Flow)
-          const score = diff + movedCount * 12;
-          if (score + 20 < bestScore) {
-            bestScore = score;
-            bestMask = mask;
-          }
-        }
-      }
-
-      const desiredLeft = [];
-      const desiredRight = [];
-      for (let i = 0; i < 3; i++) {
-        if ((bestMask >> i) & 1) desiredLeft.push(movables[i].el);
-        else desiredRight.push(movables[i].el);
-      }
-
-      // Check if current DOM placement already matches desired placement to avoid unnecessary repaints
-      const curLeftMovables = Array.from(leftCol.children).filter((el) => movables.some((m) => m.el === el));
-      const curRightMovables = Array.from(rightCol.children).filter((el) => movables.some((m) => m.el === el));
-      const sameLeft =
-        curLeftMovables.length === desiredLeft.length && curLeftMovables.every((el, idx) => el === desiredLeft[idx]);
-      const sameRight =
-        curRightMovables.length === desiredRight.length && curRightMovables.every((el, idx) => el === desiredRight[idx]);
-      if (sameLeft && sameRight) return;
-
-      desiredLeft.forEach((el) => leftCol.appendChild(el));
-      desiredRight.forEach((el) => rightCol.appendChild(el));
-    }
-
-    function scheduleColumnBalance() {
-      if (balanceColumnsRaf) cancelAnimationFrame(balanceColumnsRaf);
-      balanceColumnsRaf = requestAnimationFrame(() => {
-        balanceColumnsRaf = null;
-        balanceDesktopColumns();
-      });
-    }
-
     function renderAll() {
       const dayObj = DAYS.find((d) => d.key === selectedDay) || DAYS[6];
       document.getElementById('activeDaySubtitle').textContent = `${dayObj.full}, ${dayObj.dateHint} • Week Overview`;
@@ -10066,7 +10272,6 @@
       renderFinance();
       renderBody();
       renderTimeline();
-      scheduleColumnBalance();
     }
 
     // Timeline Roadmap Actions & Rendering
@@ -10957,11 +11162,6 @@
         document.body.removeChild(ta);
       }
     }
-
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeBalanceTimer);
-      resizeBalanceTimer = setTimeout(scheduleColumnBalance, 140);
-    });
 
     window.addEventListener('DOMContentLoaded', () => {
       loadUiPrefs();
