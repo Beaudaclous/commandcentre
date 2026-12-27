@@ -118,6 +118,102 @@
     .study-pulse-red {
       animation: studyPulseRed 2s ease-in-out infinite;
     }
+    /* Light Mode Theme Overrides */
+    html.light-theme,
+    html.light-theme body {
+      background-color: #f3f5f8 !important;
+      color: #0f172a !important;
+    }
+    html.light-theme header {
+      background-color: rgba(243, 245, 248, 0.94) !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-theme .bg-\[\#0f1115\],
+    html.light-theme .bg-\[\#0f1115\]\/95,
+    html.light-theme .bg-\[\#0f1115\]\/80,
+    html.light-theme .bg-\[\#0f1115\]\/55,
+    html.light-theme .bg-\[\#0f1115\]\/50 {
+      background-color: #f8fafc !important;
+    }
+    html.light-theme .bg-\[\#181b22\],
+    html.light-theme .bg-\[\#181b22\]\/80 {
+      background-color: #ffffff !important;
+    }
+    html.light-theme .hover\:bg-\[\#222630\]:hover,
+    html.light-theme .hover\:bg-\[\#131720\]:hover,
+    html.light-theme .hover\:bg-\[\#1f232c\]:hover {
+      background-color: #eef2f7 !important;
+    }
+    html.light-theme .border-\[\#2a2f3d\],
+    html.light-theme .border-\[\#2a2f3d\]\/80,
+    html.light-theme .border-\[\#2a2f3d\]\/70,
+    html.light-theme .border-\[\#2a2f3d\]\/60,
+    html.light-theme .border-\[\#2a2f3d\]\/50 {
+      border-color: #d5dce6 !important;
+    }
+    html.light-theme .divide-\[\#2a2f3d\]\/70 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e2e8f0 !important;
+    }
+    html.light-theme .text-white:not(.bg-\[\#3b82f6\]):not(.bg-\[\#ef4444\]):not(.bg-\[\#10b981\]):not(.bg-\[\#2563eb\]):not(.bg-\[\#6366f1\]) {
+      color: #0f172a !important;
+    }
+    html.light-theme .text-\[\#f3f4f6\],
+    html.light-theme .text-\[\#e5e7eb\],
+    html.light-theme .text-\[\#d1d5db\] {
+      color: #1e293b !important;
+    }
+    html.light-theme .text-\[\#9ca3af\] {
+      color: #475569 !important;
+    }
+    html.light-theme .text-\[\#6b7280\] {
+      color: #64748b !important;
+    }
+    html.light-theme .text-\[\#93c5fd\] {
+      color: #1d4ed8 !important;
+    }
+    html.light-theme .text-\[\#fca5a5\] {
+      color: #dc2626 !important;
+    }
+    html.light-theme .text-\[\#fcd34d\],
+    html.light-theme .text-amber-100 {
+      color: #b45309 !important;
+    }
+    html.light-theme .text-\[\#10b981\] {
+      color: #047857 !important;
+    }
+    html.light-theme .text-\[\#c4b5fd\] {
+      color: #6d28d9 !important;
+    }
+    html.light-theme .text-\[\#6ee7b7\] {
+      color: #047857 !important;
+    }
+    html.light-theme input[type="time"]::-webkit-calendar-picker-indicator,
+    html.light-theme input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: none;
+    }
+    html.light-theme #toast {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #3b82f6 !important;
+    }
+    html.light-theme #toast span {
+      color: #ffffff !important;
+    }
+    html.light-theme input[type="range"].water-slider::-webkit-slider-thumb {
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+    html.light-theme input[type="range"].water-slider::-moz-range-thumb {
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+    html.light-theme #dailyCompletionCard .rounded-full.overflow-hidden,
+    html.light-theme #sleepTrackerBox .rounded-full.overflow-hidden,
+    html.light-theme #budgetRunwayBox .rounded-full.overflow-hidden,
+    html.light-theme #weeklySpendCard .rounded-full.overflow-hidden,
+    html.light-theme #fastingWindowBox .rounded-full.overflow-hidden,
+    html.light-theme #cert4UnitsDrawer .rounded-full.overflow-hidden,
+    html.light-theme #analyserTaxHeadroomCard .rounded-full.overflow-hidden {
+      background-color: #e2e8f0 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#0f1115] text-[#f3f4f6] pb-12 selection:bg-[#3b82f6] selection:text-white">
@@ -210,6 +306,32 @@
             class="bg-[#f59e0b] hover:bg-[#d97706] active:scale-95 text-[#451a03] text-[11px] font-extrabold px-3 py-1.5 rounded-lg transition-all shrink-0"
           >
             Undo Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Appearance Theme Toggle (Dark / Light) -->
+      <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl px-3 py-2.5 mb-3 flex items-center justify-between gap-2">
+        <div>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">Appearance</span>
+          <span id="themeModeLabel" class="text-xs font-extrabold text-white">Dark Mode</span>
+        </div>
+        <div class="inline-flex bg-[#181b22] border border-[#2a2f3d] rounded-lg p-0.5 gap-0.5 shrink-0">
+          <button
+            id="themeBtnDark"
+            type="button"
+            onclick="setThemeMode('dark')"
+            class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-[#3b82f6] text-white transition-all"
+          >
+            🌙 Dark
+          </button>
+          <button
+            id="themeBtnLight"
+            type="button"
+            onclick="setThemeMode('light')"
+            class="px-2.5 py-1 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all"
+          >
+            ☀️ Light
           </button>
         </div>
       </div>
@@ -602,22 +724,84 @@
 
         <div id="analyserControlsRow" class="flex flex-wrap items-center justify-between gap-2">
           <!-- Week Picker (Live + Any Archived Week) -->
-          <div id="analyserWeekControls" class="flex items-center gap-1.5 w-full">
-            <select
-              id="analyserWeekSelect"
-              onchange="selectAnalyserWeek(this.value)"
-              aria-label="Select week to analyse"
-              class="flex-1 min-w-0 bg-[#0f1115] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-xl px-2.5 py-1.5 text-xs font-bold text-white"
-            ></select>
-            <button
-              id="analyserDeleteWeekBtn"
-              type="button"
-              onclick="deleteSelectedArchivedWeek()"
-              title="Delete this archived week from history"
-              class="hidden px-2.5 py-1.5 rounded-xl bg-[#ef4444]/15 hover:bg-[#ef4444]/25 border border-[#ef4444]/40 text-[#fca5a5] text-[11px] font-bold transition-all shrink-0"
-            >
-              Delete Wk
-            </button>
+          <div id="analyserWeekControls" class="space-y-1.5 w-full">
+            <div class="flex items-center gap-1.5 w-full">
+              <select
+                id="analyserWeekSelect"
+                onchange="selectAnalyserWeek(this.value)"
+                aria-label="Select week to analyse"
+                class="flex-1 min-w-0 bg-[#0f1115] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-xl px-2.5 py-1.5 text-xs font-bold text-white"
+              ></select>
+              <button
+                id="analyserEditWeekBtn"
+                type="button"
+                onclick="toggleEditArchivedWeekDate()"
+                title="Rename or shift this archived week's date range"
+                class="hidden px-2.5 py-1.5 rounded-xl bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/40 text-[#93c5fd] text-[11px] font-bold transition-all shrink-0"
+              >
+                Edit Date
+              </button>
+              <button
+                id="analyserDeleteWeekBtn"
+                type="button"
+                onclick="deleteSelectedArchivedWeek()"
+                title="Delete this archived week from history"
+                class="hidden px-2.5 py-1.5 rounded-xl bg-[#ef4444]/15 hover:bg-[#ef4444]/25 border border-[#ef4444]/40 text-[#fca5a5] text-[11px] font-bold transition-all shrink-0"
+              >
+                Delete Wk
+              </button>
+            </div>
+            <div id="analyserEditWeekRow" class="hidden bg-[#0f1115] border border-[#3b82f6]/45 rounded-xl p-2 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="shiftArchivedWeekEdit(-7)"
+                  title="Shift week back 1 week"
+                  class="px-2 py-1 rounded-lg bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] text-[10px] font-extrabold text-[#93c5fd] shrink-0"
+                >
+                  ← -1 Wk
+                </button>
+                <button
+                  type="button"
+                  onclick="shiftArchivedWeekEdit(7)"
+                  title="Shift week forward 1 week"
+                  class="px-2 py-1 rounded-lg bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] text-[10px] font-extrabold text-[#93c5fd] shrink-0"
+                >
+                  +1 Wk →
+                </button>
+                <input
+                  id="analyserEditWeekStartInput"
+                  type="date"
+                  aria-label="Week start Monday"
+                  onchange="handleArchivedWeekStartDatePick(this.value)"
+                  class="bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-[11px] font-bold text-white shrink-0"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="analyserEditWeekLabelInput"
+                  type="text"
+                  maxlength="40"
+                  placeholder="e.g. Dec 14 – Dec 20"
+                  onkeydown="if(event.key==='Enter') saveArchivedWeekDateEdit()"
+                  class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1 text-xs font-bold text-white placeholder-[#6b7280]"
+                />
+                <button
+                  type="button"
+                  onclick="saveArchivedWeekDateEdit()"
+                  class="px-3 py-1 rounded-lg bg-[#10b981] hover:bg-[#059669] text-[#052e16] text-[11px] font-extrabold shrink-0"
+                >
+                  Save
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleEditArchivedWeekDate(false)"
+                  class="px-2 py-1 rounded-lg bg-[#181b22] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-bold shrink-0"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Month Picker -->
@@ -854,7 +1038,17 @@
               </button>
             </div>
           </div>
-          <p id="activeDaySubtitle" class="text-xs font-medium text-[#9ca3af] mt-0.5 text-left">Monday, Dec 7 • Week Overview</p>
+          <div class="flex items-center gap-2 mt-0.5">
+            <p id="activeDaySubtitle" class="text-xs font-medium text-[#9ca3af] text-left">Monday, Dec 7 • Week Overview</p>
+            <button
+              id="backToTodayBtn"
+              type="button"
+              onclick="selectDay(getTodayDayKey())"
+              class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/45 text-[#93c5fd] transition-all active:scale-95 shrink-0"
+            >
+              ↩ Today
+            </button>
+          </div>
         </div>
 
         <!-- MON - SUN Day Switcher Bar -->
@@ -930,7 +1124,7 @@
                 id="priorityStatusPill"
                 class="hidden text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#ef4444]/20 text-[#fca5a5] border border-[#ef4444]/45"
               >
-                0 ★ Left
+                0 ! Left
               </span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -990,7 +1184,7 @@
               <h2 class="text-sm font-bold text-white uppercase tracking-wider">Daily Routine &amp; Habits</h2>
               <p class="text-[11px] text-[#9ca3af] mt-0.5">Priority items stay highlighted red until completed</p>
             </div>
-            <span class="text-[10px] font-bold text-[#9ca3af]">Tap ✓ / ✕ / ★</span>
+            <span class="text-[10px] font-bold text-[#9ca3af]">Tap ✓ / ✕ / !</span>
           </div>
 
           <!-- Combined Sleep Section: Bedtime Night Prior + Wake Time Next Day -> Editable Goal Bar -->
@@ -1155,41 +1349,44 @@
                 <span class="w-0.5 h-4 rounded-full bg-[#f59e0b] shadow-[0_0_6px_rgba(245,158,11,0.9)]"></span>
               </div>
             </div>
-            <div id="waterTicksRow" class="flex justify-between text-[9px] font-bold text-[#6b7280] mt-1 tabular-nums">
-              <span>0.0L</span>
-              <span>0.8L</span>
-              <span>1.6L</span>
-              <span>2.4L</span>
-              <span>3.2L</span>
-              <span>3.6L</span>
-            </div>
+            <div id="waterTicksRow" class="relative h-6 mt-0.5 select-none tabular-nums"></div>
             <div id="waterPaceStatusRow" class="hidden flex items-center justify-between gap-2 mt-1.5 pt-1.5 border-t border-[#2a2f3d]/50 text-[10px] tabular-nums">
               <span id="waterPaceWindowLabel" class="font-semibold text-[#9ca3af]">Pace: 8:00 AM → 5:00 PM</span>
               <span id="waterPaceBadge" class="font-extrabold text-[#10b981]">On Pace ✓</span>
             </div>
-            <!-- Bottle Quick-Add & Editable Water Goal/Bottle/End-Time Settings (Visible Only in Adjust Mode) -->
+            <!-- Bottle Quick-Add, 100ml Stepper & Editable Water Settings (Visible Only in Adjust Mode) -->
             <div id="waterAdjustControls" class="hidden mt-2 pt-2 border-t border-[#2a2f3d]/70 space-y-2">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-1.5">
+                <button
+                  type="button"
+                  onclick="stepWaterMl(-100)"
+                  title="Subtract 100ml"
+                  class="px-2 py-1.5 rounded-lg bg-[#181b22] hover:bg-[#222630] active:scale-95 border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-extrabold transition-all shrink-0 tabular-nums"
+                >
+                  −100ml
+                </button>
+                <button
+                  type="button"
+                  onclick="stepWaterMl(100)"
+                  title="Add 100ml"
+                  class="px-2 py-1.5 rounded-lg bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 active:scale-95 border border-[#3b82f6]/40 text-[#93c5fd] hover:text-white text-[11px] font-extrabold transition-all shrink-0 tabular-nums"
+                >
+                  +100ml
+                </button>
                 <button
                   id="waterBottleAddBtn"
                   type="button"
                   onclick="addWaterBottle()"
                   title="Add one water bottle"
-                  class="flex-1 flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 active:scale-[0.98] border border-[#3b82f6]/45 text-[#93c5fd] hover:text-white text-xs font-extrabold transition-all"
+                  class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 active:scale-[0.98] border border-[#3b82f6]/45 text-[#93c5fd] hover:text-white text-[11px] font-extrabold transition-all min-w-0"
                 >
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 2h6"></path>
-                    <path d="M10 2v3l-2 2.5A3 3 0 0 0 7 9.5V19a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V9.5a3 3 0 0 0-1-2L14 5V2"></path>
-                    <path d="M12 12v4"></path>
-                    <path d="M10 14h4"></path>
-                  </svg>
-                  <span id="waterBottleBtnLabel">+ 0.8L Bottle (800ml)</span>
+                  <span id="waterBottleBtnLabel" class="truncate">+0.8L Bottle</span>
                 </button>
                 <button
                   type="button"
                   onclick="resetWaterIntake()"
                   title="Reset water intake to 0.0L"
-                  class="px-2.5 py-1.5 rounded-lg bg-[#181b22] hover:bg-[#ef4444]/20 border border-[#2a2f3d] hover:border-[#ef4444]/40 text-[10px] font-bold text-[#9ca3af] hover:text-[#fca5a5] transition-colors shrink-0"
+                  class="px-2 py-1.5 rounded-lg bg-[#181b22] hover:bg-[#ef4444]/20 border border-[#2a2f3d] hover:border-[#ef4444]/40 text-[10px] font-bold text-[#9ca3af] hover:text-[#fca5a5] transition-colors shrink-0"
                 >
                   Reset
                 </button>
@@ -1572,9 +1769,9 @@
               type="button"
               onclick="toggleNewTodoPriority()"
               title="Mark new task as Priority"
-              class="px-2.5 py-2 rounded-xl text-xs font-extrabold border transition-all bg-[#0f1115] border-[#2a2f3d] text-[#9ca3af] hover:text-white shrink-0"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold border transition-all bg-[#0f1115] border-[#2a2f3d] text-[#9ca3af] hover:text-white shrink-0"
             >
-              ★
+              !
             </button>
             <button
               type="button"
@@ -1659,6 +1856,21 @@
                 class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-[#6b7280]"
               />
               <div class="flex items-center gap-1.5 shrink-0">
+                <select
+                  id="newRhythmDaySelect"
+                  aria-label="Scheduled day for new rhythm"
+                  title="Scheduled day (optional)"
+                  class="bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1.5 py-1.5 text-[11px] font-bold text-white"
+                >
+                  <option value="">Any Day</option>
+                  <option value="MON">Mon</option>
+                  <option value="TUE">Tue</option>
+                  <option value="WED">Wed</option>
+                  <option value="THU">Thu</option>
+                  <option value="FRI">Fri</option>
+                  <option value="SAT">Sat</option>
+                  <option value="SUN">Sun</option>
+                </select>
                 <input
                   id="newRhythmTargetInput"
                   type="number"
@@ -1667,7 +1879,7 @@
                   value="1"
                   title="Times per week"
                   aria-label="Times per week"
-                  class="w-12 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1.5 text-center text-xs font-bold text-white tabular-nums"
+                  class="w-11 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1.5 py-1.5 text-center text-xs font-bold text-white tabular-nums"
                 />
                 <button
                   type="button"
@@ -1720,15 +1932,15 @@
             </div>
           </button>
 
-          <!-- Plan-in-Danger Runway Bar + No-Spend / Earn-to-Spend Accountability Strip -->
+          <!-- Weekly Everyday Cap, No-Spend Earned Unlock & Necessities/Non-Essentials Envelopes -->
           <div id="budgetRunwayBox" class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-3 mb-2.5 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span id="budgetRunwayStatusBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">
-                  Runway Safe
+                  On Track ✓
                 </span>
                 <span id="noSpendStreakBadge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#181b22] text-[#93c5fd] border border-[#2a2f3d] tabular-nums">
-                  🛡️ 0 No-Spend
+                  🛡️ 0d No-Spend
                 </span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -1736,7 +1948,7 @@
                   id="budgetCapsToggleBtn"
                   type="button"
                   onclick="toggleBudgetCapsEdit()"
-                  title="Edit Safety Floor, Envelope Caps & Earn Unlock %"
+                  title="Edit Envelope Caps & Earned Unlock %"
                   class="text-[10px] font-bold px-2 py-0.5 rounded-md border bg-[#181b22] border-[#2a2f3d] text-[#9ca3af] hover:text-white transition-all"
                 >
                   Caps
@@ -1752,32 +1964,44 @@
               </div>
             </div>
             <div class="w-full h-1.5 bg-[#181b22] rounded-full overflow-hidden border border-[#2a2f3d]/70 mb-1.5">
-              <div id="budgetRunwayBarFill" class="h-full bg-[#10b981] rounded-full transition-all duration-300" style="width: 100%"></div>
+              <div id="budgetRunwayBarFill" class="h-full bg-[#10b981] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#9ca3af] tabular-nums">
-              <span id="budgetRunwayDetailText">Projected cash vs floor</span>
+              <span id="budgetRunwayDetailText">Everyday cap: $0 / $200</span>
               <span id="earnToSpendUnlockText" class="font-bold text-[#93c5fd]"></span>
             </div>
-            <!-- Weekly Envelopes Breakdown (Food, Fuel, Discretionary) -->
-            <div id="budgetEnvelopesRow" class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-[#2a2f3d]/60 text-[9px] tabular-nums"></div>
+            <!-- Weekly Envelopes Breakdown (Necessities vs Non-Essentials) -->
+            <div id="budgetEnvelopesRow" class="grid grid-cols-2 gap-1.5 mt-2 pt-2 border-t border-[#2a2f3d]/60 text-[10px] tabular-nums"></div>
 
-            <!-- Inline Editable Safety Floor, Envelopes & Earn Unlock % -->
-            <div id="budgetCapsEditPanel" class="hidden mt-2 pt-2 border-t border-[#2a2f3d]/70 space-y-1.5 text-[10px]">
-              <div class="grid grid-cols-2 gap-1.5">
+            <!-- Inline Editable Envelopes & Earn Unlock % (No Safety Floor) -->
+            <div id="budgetCapsEditPanel" class="hidden mt-2 pt-2 border-t border-[#2a2f3d]/70 text-[10px]">
+              <div class="grid grid-cols-3 gap-1.5">
                 <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
-                  <label for="safetyFloorInput" class="font-bold text-[#9ca3af]">Floor $</label>
+                  <label for="envNecessitiesCapInput" class="font-bold text-[#9ca3af]">Nec $</label>
                   <input
-                    id="safetyFloorInput"
+                    id="envNecessitiesCapInput"
                     type="number"
                     min="0"
-                    step="50"
-                    value="2000"
-                    onchange="updateBudgetCapField('safetyFloor', this.value)"
-                    class="w-16 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
+                    step="5"
+                    value="170"
+                    onchange="updateBudgetCapField('necessities', this.value)"
+                    class="w-11 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
                   />
                 </div>
                 <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
-                  <label for="earnUnlockPctInput" class="font-bold text-[#9ca3af]">Unlock %</label>
+                  <label for="envNonEssCapInput" class="font-bold text-[#9ca3af]">Non $</label>
+                  <input
+                    id="envNonEssCapInput"
+                    type="number"
+                    min="0"
+                    step="5"
+                    value="30"
+                    onchange="updateBudgetCapField('nonEssentials', this.value)"
+                    class="w-11 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
+                  />
+                </div>
+                <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
+                  <label for="earnUnlockPctInput" class="font-bold text-[#9ca3af]">Earn%</label>
                   <input
                     id="earnUnlockPctInput"
                     type="number"
@@ -1786,45 +2010,7 @@
                     step="1"
                     value="15"
                     onchange="updateBudgetCapField('earnUnlockPct', this.value)"
-                    class="w-12 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
-                  />
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
-                  <label for="envFoodCapInput" class="font-bold text-[#9ca3af]">Food $</label>
-                  <input
-                    id="envFoodCapInput"
-                    type="number"
-                    min="0"
-                    step="5"
-                    value="120"
-                    onchange="updateBudgetCapField('food', this.value)"
-                    class="w-11 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
-                  />
-                </div>
-                <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
-                  <label for="envFuelCapInput" class="font-bold text-[#9ca3af]">Fuel $</label>
-                  <input
-                    id="envFuelCapInput"
-                    type="number"
-                    min="0"
-                    step="5"
-                    value="50"
-                    onchange="updateBudgetCapField('fuel', this.value)"
-                    class="w-11 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
-                  />
-                </div>
-                <div class="flex items-center justify-between bg-[#181b22] border border-[#2a2f3d] rounded-lg px-2 py-1">
-                  <label for="envDiscCapInput" class="font-bold text-[#9ca3af]">Fun $</label>
-                  <input
-                    id="envDiscCapInput"
-                    type="number"
-                    min="0"
-                    step="5"
-                    value="30"
-                    onchange="updateBudgetCapField('discretionary', this.value)"
-                    class="w-11 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
+                    class="w-10 bg-transparent text-right font-extrabold text-white focus:outline-none tabular-nums"
                   />
                 </div>
               </div>
@@ -1858,26 +2044,20 @@
             </div>
           </div>
 
-          <!-- 3-Column Weekly Summary Metrics -->
-          <div class="grid grid-cols-3 gap-2 mb-3">
-            <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-2.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">Wk Interest</span>
-              <div id="weeklyInterestDisplay" class="text-sm font-extrabold text-[#10b981] mt-1 tabular-nums">$0.00</div>
-              <span id="dailyInterestCardSub" class="text-[10px] text-[#6b7280] block mt-0.5">$0.00/day</span>
-            </div>
-
+          <!-- 2-Column Weekly Summary Metrics (Spend + Combined Income incl. Interest) -->
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
             <div id="weeklySpendCard" class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-2.5 transition-colors">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">Wk Spend</span>
-                <span id="weeklyBudgetPctBadge" title="Variable spend % of weekly cap" class="text-[9px] font-extrabold text-[#10b981] tabular-nums">0%</span>
+                <span id="weeklyBudgetPctBadge" title="Everyday spend % of weekly cap" class="text-[9px] font-extrabold text-[#10b981] tabular-nums">0%</span>
               </div>
               <div id="weeklySpendTotal" class="text-sm font-extrabold text-white mt-1 tabular-nums">$0.00</div>
-              <span id="weeklySpendSplitSub" class="hidden text-[9px] text-[#9ca3af] block mt-0.5 tabular-nums">Var $0 • Fix $0</span>
+              <span id="weeklySpendSplitSub" class="hidden text-[9px] text-[#9ca3af] block mt-0.5 tabular-nums">Everyday $0 • Bills $0</span>
               <div class="w-full h-1.5 bg-[#181b22] rounded-full overflow-hidden my-1.5">
                 <div id="weeklyBudgetBarFill" class="h-full bg-[#10b981] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
               <div class="flex items-center justify-between text-[10px] text-[#9ca3af]">
-                <span>Var Cap:</span>
+                <span>Everyday Cap:</span>
                 <div class="flex items-center">
                   <span>$</span>
                   <input
@@ -1886,7 +2066,7 @@
                     step="1"
                     min="1"
                     value="200"
-                    aria-label="Weekly variable spending budget cap"
+                    aria-label="Weekly everyday spending budget cap"
                     onchange="updateWeeklyBudgetCap(this.value)"
                     class="w-11 bg-transparent text-right text-[10px] font-bold text-white focus:outline-none border-b border-[#2a2f3d] focus:border-[#3b82f6] tabular-nums"
                   />
@@ -1894,10 +2074,24 @@
               </div>
             </div>
 
-            <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-2.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">Income</span>
-              <div id="weeklyOtherIncomeTotal" class="text-sm font-extrabold text-[#3b82f6] mt-1 tabular-nums">$0.00</div>
-              <span id="weeklyDeductibleSub" class="text-[9px] text-[#6b7280] block mt-1 tabular-nums">Tax $0.00</span>
+            <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-2.5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">Wk Income</span>
+                  <span id="weeklyDeductibleSub" class="text-[9px] text-[#6b7280] tabular-nums">Tax $0.00</span>
+                </div>
+                <div id="weeklyOtherIncomeTotal" class="text-sm font-extrabold text-[#10b981] mt-1 tabular-nums">$0.00</div>
+              </div>
+              <div class="mt-1.5 pt-1.5 border-t border-[#2a2f3d]/60 space-y-0.5 text-[10px] tabular-nums">
+                <div class="flex items-center justify-between text-[#9ca3af]">
+                  <span>Earned</span>
+                  <span id="weeklyEarnedOnlyDisplay" class="font-bold text-[#93c5fd]">$0.00</span>
+                </div>
+                <div class="flex items-center justify-between text-[#9ca3af]">
+                  <span>Interest</span>
+                  <span id="weeklyInterestDisplay" class="font-bold text-[#10b981]">$0.00</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1928,14 +2122,26 @@
             </div>
 
             <div class="flex gap-1.5 mb-2">
-              <input
-                id="txNoteInput"
-                type="text"
-                placeholder="Description (e.g. Woolies, BP, WWCC)"
-                oninput="handleTxNoteInput(this.value)"
-                onkeydown="if(event.key==='Enter') addTransaction()"
-                class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-[#6b7280]"
-              />
+              <div class="flex items-center flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus-within:border-[#3b82f6] rounded-lg pr-1">
+                <input
+                  id="txNoteInput"
+                  type="text"
+                  placeholder="Description (e.g. Woolies, WWCC)"
+                  oninput="handleTxNoteInput(this.value)"
+                  onkeydown="if(event.key==='Enter') addTransaction()"
+                  class="flex-1 min-w-0 bg-transparent focus:outline-none px-2.5 py-1.5 text-xs text-white placeholder-[#6b7280]"
+                />
+                <button
+                  id="txGroceriesQuickBtn"
+                  type="button"
+                  onclick="quickPopulateGroceriesTx()"
+                  title="Quick-fill Groceries"
+                  aria-label="Quick-fill Groceries expense"
+                  class="w-6 h-6 rounded-md bg-[#0f1115] hover:bg-[#10b981]/20 border border-[#2a2f3d] hover:border-[#10b981]/50 text-xs flex items-center justify-center transition-all active:scale-90 shrink-0"
+                >
+                  🛒
+                </button>
+              </div>
               <input
                 id="txAmountInput"
                 type="number"
@@ -1954,7 +2160,7 @@
               </button>
             </div>
 
-            <!-- Smart Ledger Controls: Category (+ Custom Cat) + Variable/Fixed + Tax Deductible -->
+            <!-- Smart Ledger Controls: Category (+ Custom Cat) + Everyday/Bill + Tax Deductible -->
             <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
               <div class="flex items-center gap-1 flex-1 min-w-[140px]">
                 <select
@@ -1980,19 +2186,19 @@
                     id="txCostTypeVarBtn"
                     type="button"
                     onclick="setTxCostType('variable')"
-                    title="Everyday variable spending (counts toward weekly cap)"
+                    title="Everyday flexible spending (counts toward weekly cap)"
                     class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#3b82f6]/25 text-[#93c5fd] transition-all"
                   >
-                    Var
+                    Everyday
                   </button>
                   <button
                     id="txCostTypeFixedBtn"
                     type="button"
                     onclick="setTxCostType('fixed')"
-                    title="Fixed bill / subscription / one-off (insulated from variable weekly cap)"
+                    title="Recurring bill / subscription / one-off (excluded from everyday weekly cap)"
                     class="px-2 py-0.5 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all"
                   >
-                    Fixed
+                    Bill
                   </button>
                 </div>
                 <button
@@ -2447,9 +2653,9 @@
               type="button"
               onclick="toggleNewMasterTodoPriority()"
               title="Mark new master task as Priority"
-              class="px-2.5 py-2 rounded-xl text-xs font-extrabold border transition-all bg-[#0f1115] border-[#2a2f3d] text-[#9ca3af] hover:text-white shrink-0"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold border transition-all bg-[#0f1115] border-[#2a2f3d] text-[#9ca3af] hover:text-white shrink-0"
             >
-              ★
+              !
             </button>
             <button
               type="button"
@@ -2506,20 +2712,20 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <div class="inline-flex bg-[#0f1115] border border-[#2a2f3d] rounded-lg p-0.5 gap-0.5">
               <button
-                id="tlViewRoadmapBtn"
-                type="button"
-                onclick="setTimelineViewMode('roadmap')"
-                class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-[#3b82f6] text-white transition-all"
-              >
-                Roadmap
-              </button>
-              <button
                 id="tlViewCalendarBtn"
                 type="button"
                 onclick="setTimelineViewMode('calendar')"
-                class="px-2 py-1 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all"
+                class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-[#3b82f6] text-white transition-all"
               >
                 Calendar
+              </button>
+              <button
+                id="tlViewRoadmapBtn"
+                type="button"
+                onclick="setTimelineViewMode('roadmap')"
+                class="px-2 py-1 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all"
+              >
+                Roadmap
               </button>
             </div>
             <button
@@ -2572,11 +2778,11 @@
           </button>
         </div>
 
-        <!-- Calendar Grid View (Toggleable with Roadmap Table) -->
-        <div id="timelineCalendarWrap" class="hidden space-y-2"></div>
+        <!-- Calendar Grid View (Standard Default View) -->
+        <div id="timelineCalendarWrap" class="space-y-2"></div>
 
         <!-- Clean Ordered Full-Width Non-Scrolling Timeline Table -->
-        <div id="timelineTableWrap" class="overflow-x-auto rounded-xl border border-[#2a2f3d]">
+        <div id="timelineTableWrap" class="hidden overflow-x-auto rounded-xl border border-[#2a2f3d]">
           <table class="w-full min-w-[640px] table-fixed text-left border-collapse">
             <colgroup>
               <col class="w-14" />
@@ -2611,7 +2817,7 @@
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#181b22] border border-[#3b82f6]/50 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl pointer-events-none opacity-0 transition-opacity duration-200 whitespace-nowrap"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#181b22] border border-[#3b82f6]/50 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl pointer-events-none opacity-0 transition-opacity duration-200 flex items-center gap-2.5 max-w-[92vw]"
   ></div>
 
   <!-- Hidden File Input for To-Do Note Image Upload (Supabase Storage 'todo-images') -->
@@ -2728,14 +2934,24 @@
           <span id="calDayBillsTotal" class="text-[10px] font-extrabold text-[#fca5a5] tabular-nums">$0.00</span>
         </div>
         <div id="calDayBillsList" class="space-y-1.5 mb-2.5"></div>
-        <div class="flex gap-1.5">
+        <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
           <input
             id="calDayNewBillLabel"
             type="text"
             placeholder="Bill (e.g. Power, Gym)..."
             onkeydown="if(event.key==='Enter') addCalendarDayBill()"
-            class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-[#6b7280]"
+            class="flex-1 min-w-[110px] bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-[#6b7280]"
           />
+          <select
+            id="calDayNewBillRepeat"
+            aria-label="Bill recurrence"
+            title="Repeat schedule when marked paid"
+            class="bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1.5 py-1.5 text-[10px] font-bold text-[#93c5fd] shrink-0"
+          >
+            <option value="once">Once</option>
+            <option value="fortnightly">2wk</option>
+            <option value="monthly">1mo</option>
+          </select>
           <input
             id="calDayNewBillAmount"
             type="number"
@@ -2743,7 +2959,7 @@
             min="0"
             placeholder="$0"
             onkeydown="if(event.key==='Enter') addCalendarDayBill()"
-            class="w-20 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1.5 text-right text-xs font-bold text-white placeholder-[#6b7280] tabular-nums"
+            class="w-16 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1.5 text-right text-xs font-bold text-white placeholder-[#6b7280] tabular-nums shrink-0"
           />
           <button
             type="button"
@@ -2970,10 +3186,19 @@
     class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
   >
     <div class="w-full max-w-md bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-5 shadow-2xl my-auto space-y-3.5">
-      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#2a2f3d]">
-        <div class="min-w-0">
-          <h3 id="taskDetailsTitle" class="text-sm font-extrabold text-white uppercase tracking-wider truncate">Task Details</h3>
-          <p id="taskDetailsScopeSub" class="text-[11px] text-[#9ca3af] mt-0.5">Route date, attach image, or return to Master List</p>
+      <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#2a2f3d]">
+        <div class="min-w-0 flex-1 space-y-1">
+          <label for="taskDetailsTitleInput" class="block text-[9px] font-extrabold uppercase tracking-wider text-[#9ca3af]">Task Title</label>
+          <input
+            id="taskDetailsTitleInput"
+            type="text"
+            placeholder="Task title..."
+            oninput="updateActiveDetailsTaskTitle(this.value, false)"
+            onchange="updateActiveDetailsTaskTitle(this.value, true)"
+            onkeydown="if(event.key==='Enter'){this.blur();}"
+            class="w-full bg-[#0f1115] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-white placeholder-[#6b7280]"
+          />
+          <p id="taskDetailsScopeSub" class="text-[10px] text-[#9ca3af]">Route date, attach image, or return to Master List</p>
         </div>
         <button
           type="button"
@@ -2991,48 +3216,22 @@
         <div id="taskDetailsDayPills" class="grid grid-cols-7 gap-1"></div>
       </div>
 
-      <!-- Date Routing (Current Week -> Day To-Do's; Beyond Current Week -> Calendar) -->
+      <!-- Always-Open Calendar Date Picker (Sole Date Option) -->
       <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <label for="taskDetailsDateInput" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#9ca3af]">
-            Route to Specific Date
-          </label>
-          <button
-            type="button"
-            onclick="openTaskDetailsCalendarPopup()"
-            class="px-2 py-0.5 rounded-md bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/40 text-[#93c5fd] text-[10px] font-extrabold transition-all"
-          >
-            📅 Pick Date
-          </button>
-        </div>
-        <div class="flex gap-2">
-          <input
-            id="taskDetailsDateInput"
-            type="date"
-            onclick="if(typeof this.showPicker==='function') this.showPicker()"
-            class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2.5 py-2 text-xs font-bold text-white cursor-pointer"
-          />
-          <button
-            type="button"
-            onclick="applyTaskDetailsDateRoute()"
-            class="bg-[#3b82f6] hover:bg-[#2563eb] active:scale-95 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg transition-all shrink-0"
-          >
-            Route
-          </button>
-        </div>
-        <div id="taskDetailsMiniCalPopup" class="hidden mt-2 pt-2 border-t border-[#2a2f3d]/80 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="shiftDetailsMiniCalMonth(-1)" class="px-2 py-1 rounded bg-[#181b22] border border-[#2a2f3d] text-xs font-bold text-[#9ca3af] hover:text-white">‹</button>
-            <span id="taskDetailsMiniCalLabel" class="text-[11px] font-extrabold text-white tabular-nums"></span>
-            <button type="button" onclick="shiftDetailsMiniCalMonth(1)" class="px-2 py-1 rounded bg-[#181b22] border border-[#2a2f3d] text-xs font-bold text-[#9ca3af] hover:text-white">›</button>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#9ca3af]">📅 Pick a Date</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shiftDetailsMiniCalMonth(-1)" aria-label="Previous month" class="px-2 py-0.5 rounded bg-[#181b22] border border-[#2a2f3d] text-xs font-bold text-[#9ca3af] hover:text-white">‹</button>
+            <span id="taskDetailsMiniCalLabel" class="text-[11px] font-extrabold text-white tabular-nums min-w-[96px] text-center"></span>
+            <button type="button" onclick="shiftDetailsMiniCalMonth(1)" aria-label="Next month" class="px-2 py-0.5 rounded bg-[#181b22] border border-[#2a2f3d] text-xs font-bold text-[#9ca3af] hover:text-white">›</button>
           </div>
-          <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-extrabold text-[#6b7280]">
-            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-          </div>
-          <div id="taskDetailsMiniCalGrid" class="grid grid-cols-7 gap-1"></div>
         </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-extrabold text-[#6b7280]">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div id="taskDetailsMiniCalGrid" class="grid grid-cols-7 gap-1"></div>
         <p id="taskDetailsDateHint" class="text-[10px] text-[#6b7280]">
-          In this Mon–Sun week → drops into that day's To-Do's. Beyond this week → scheduled on Calendar.
+          Tap any date: this week → drops into that day's To-Do's; future date → scheduled on Calendar.
         </p>
       </div>
 
@@ -3225,7 +3424,10 @@
     const SUPABASE_URL = 'https://gddmuzdakwcfqsfhcexg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UA9_V_hhjF3PKmHQF88wmg_GIEWMKt_';
     const SYNC_ROW_ID = 'command_centre';
-    const SCHEMA_VERSION = 33;
+    const SCHEMA_VERSION = 35;
+    let isEditingArchivedWeekDate = false;
+    let currentThemeMode = 'dark';
+    let activeToastActionFn = null;
     let activeMasterScheduleFilter = 'all'; // 'all' | 'scheduled' | 'unscheduled'
     const DEFAULT_CALORIE_TARGET = 2000;
     const DEFAULT_PROTEIN_TARGET = 170;
@@ -3240,7 +3442,7 @@
     const DEFAULT_EARN_UNLOCK_PCT = 15;
     let activeSavingsLedgerAction = 'add'; // 'add' | 'sub' | 'to_inv' | 'from_inv'
     const TODO_IMAGE_BUCKET = 'todo-images';
-    let timelineViewMode = 'roadmap'; // 'roadmap' | 'calendar'
+    let timelineViewMode = 'calendar'; // 'calendar' | 'roadmap'
     let activeCalendarDayDate = '';
     let activeTodoImageUploadId = '';
     let activeTodoImageViewId = '';
@@ -3282,7 +3484,7 @@
     const DEFAULT_HABITS = [];
     const DEFAULT_TIMELINE = [];
 
-    function buildWeekDays() {
+    function buildWeekDays(mondayIso = null) {
       const meta = [
         { key: 'MON', short: 'MON', full: 'Monday' },
         { key: 'TUE', short: 'TUE', full: 'Tuesday' },
@@ -3292,10 +3494,16 @@
         { key: 'SAT', short: 'SAT', full: 'Saturday' },
         { key: 'SUN', short: 'SUN', full: 'Sunday' },
       ];
-      const now = new Date();
-      const jsDay = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
-      const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
-      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      let monday;
+      if (mondayIso && /^\d{4}-\d{2}-\d{2}$/.test(String(mondayIso))) {
+        const [y, m, d] = String(mondayIso).split('-').map(Number);
+        monday = new Date(y, m - 1, d);
+      } else {
+        const now = new Date();
+        const jsDay = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+        const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
+        monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      }
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       return meta.map((m, idx) => {
         const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + idx);
@@ -3308,8 +3516,26 @@
 
     const DAYS = buildWeekDays();
 
+    function getActiveWeekMondayIso(st = appState) {
+      const saved = String(st?.activeWeekStart || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(saved)) return saved;
+      const now = new Date();
+      const jsDay = now.getDay();
+      const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      return `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatWeekLabelFromMonday(mondayIso) {
+      const wk = buildWeekDays(mondayIso);
+      return `${wk[0].dateHint} – ${wk[6].dateHint}`;
+    }
+
     function refreshWeekDays() {
-      const fresh = buildWeekDays();
+      const monIso = appState && /^\d{4}-\d{2}-\d{2}$/.test(String(appState.activeWeekStart || ''))
+        ? appState.activeWeekStart
+        : null;
+      const fresh = buildWeekDays(monIso);
       DAYS.splice(0, DAYS.length, ...fresh);
     }
 
@@ -3356,8 +3582,8 @@
       { id: 'wr_lena_photos', label: 'Send Lena 3 Photos', icon: '📷', target: 3, count: 0, nudgeFromDay: 3, focusDay: '', nudgeOnSun: false, focusTag: '' },
       { id: 'wr_lena_video', label: 'Send Lena 1 Video', icon: '🎬', target: 1, count: 0, nudgeFromDay: 4, focusDay: '', nudgeOnSun: false, focusTag: '' },
       { id: 'wr_lena_call', label: 'Sat Night Video Call w/ Lena', icon: '📞', target: 1, count: 0, nudgeFromDay: 5, focusDay: 'SAT', nudgeOnSun: false, focusTag: '' },
-      { id: 'wr_photography', label: 'Photography Session / Edit', icon: '📸', target: 1, count: 0, nudgeFromDay: 3, focusDay: '', nudgeOnSun: false, focusTag: 'Photography' },
-      { id: 'wr_mow_lawn', label: 'Mow the Lawn (Sat Rest Day)', icon: '🌿', target: 1, count: 0, nudgeFromDay: 5, focusDay: 'SAT', nudgeOnSun: true, focusTag: '' },
+      { id: 'wr_photography', label: 'Photography Session / Edit', icon: '📸', target: 1, count: 0, nudgeFromDay: 3, focusDay: '', nudgeOnSun: false, focusTag: '' },
+      { id: 'wr_mow_lawn', label: 'Mow the Lawn', icon: '🌿', target: 1, count: 0, nudgeFromDay: 0, focusDay: 'MON', nudgeOnSun: false, focusTag: '' },
     ];
     let studyTimerInterval = null;
     let studyDiscardArmed = false;
@@ -4055,6 +4281,7 @@
             id: String(item.id),
             text: String(item.text || ''),
             done: Boolean(item.done),
+            notDone: Boolean(item.notDone) && !Boolean(item.done),
             priority: Boolean(item.priority),
             rolledOver: Boolean(item.rolledOver),
             category: item.category ? normalizeMasterCategory(item.category, st) : undefined,
@@ -4128,6 +4355,7 @@
         schemaVersion: SCHEMA_VERSION,
         _localUpdatedAt: 0,
         weekResetAt: 0,
+        activeWeekStart: getActiveWeekMondayIso(null),
         habitOrderUpdatedAt: 0,
         habits: DEFAULT_HABITS.map((h) => ({ ...h })),
         habitStreaksEnabled: true,
@@ -4190,7 +4418,7 @@
           lastInterestCreditedMonth: '',
           ledgerLog: [],
           merchantRules: {},
-          envelopes: { food: 120, fuel: 50, discretionary: 30 },
+          envelopes: { necessities: 170, nonEssentials: 30 },
           creditCardUsed: 0,
           weeklyBudget: DEFAULT_WEEKLY_BUDGET,
           fyTaxBase: DEFAULT_FY_TAX_BASE,
@@ -4349,6 +4577,7 @@
               id: String(t.id || 't_' + Math.random().toString(36).slice(2, 8)),
               text: String(t.text || ''),
               done: Boolean(t.done),
+              notDone: Boolean(t.notDone) && !Boolean(t.done),
               priority: Boolean(t.priority),
               rolledOver: Boolean(t.rolledOver),
               category: t.category ? normalizeMasterCategory(t.category, catNormCtx) : undefined,
@@ -4551,6 +4780,7 @@
               const mk = /^\d{4}-\d{2}$/.test(String(w.monthKey || '')) ? String(w.monthKey) : getLocalDateStamp(0).slice(0, 7);
               return {
                 id: String(w.id || 'wk_' + Math.random().toString(36).slice(2, 8)),
+                weekStart: /^\d{4}-\d{2}-\d{2}$/.test(String(w.weekStart || '')) ? String(w.weekStart) : '',
                 monthKey: mk,
                 fyKey: w.fyKey ? String(w.fyKey) : getAustralianFyKeyForMonth(mk),
                 calYear: w.calYear ? String(w.calYear) : mk.slice(0, 4),
@@ -4574,6 +4804,9 @@
         schemaVersion: SCHEMA_VERSION,
         _localUpdatedAt: Number(parsed._localUpdatedAt) || 0,
         weekResetAt: Number(parsed.weekResetAt) || 0,
+        activeWeekStart: /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.activeWeekStart || ''))
+          ? String(parsed.activeWeekStart)
+          : getActiveWeekMondayIso(null),
         habitOrderUpdatedAt: Number(parsed.habitOrderUpdatedAt) || 0,
         habits: savedHabits,
         habitStreaksEnabled:
@@ -4644,12 +4877,16 @@
           ledgerLog: Array.isArray(parsed.finance?.ledgerLog) ? parsed.finance.ledgerLog.slice(0, 60) : [],
           merchantRules: parsed.finance?.merchantRules && typeof parsed.finance.merchantRules === 'object' ? { ...parsed.finance.merchantRules } : {},
           envelopes: parsed.finance?.envelopes && typeof parsed.finance.envelopes === 'object'
-            ? {
-                food: Number(parsed.finance.envelopes.food) >= 0 ? Number(parsed.finance.envelopes.food) : 120,
-                fuel: Number(parsed.finance.envelopes.fuel) >= 0 ? Number(parsed.finance.envelopes.fuel) : 50,
-                discretionary: Number(parsed.finance.envelopes.discretionary) >= 0 ? Number(parsed.finance.envelopes.discretionary) : 30,
-              }
-            : { food: 120, fuel: 50, discretionary: 30 },
+            ? (() => {
+                const rawEnv = parsed.finance.envelopes;
+                const legacyNec = (Number(rawEnv.food) >= 0 ? Number(rawEnv.food) : 120) + (Number(rawEnv.fuel) >= 0 ? Number(rawEnv.fuel) : 50);
+                const legacyNon = Number(rawEnv.discretionary) >= 0 ? Number(rawEnv.discretionary) : 30;
+                return {
+                  necessities: rawEnv.necessities !== undefined && Number(rawEnv.necessities) >= 0 ? Number(rawEnv.necessities) : legacyNec,
+                  nonEssentials: rawEnv.nonEssentials !== undefined && Number(rawEnv.nonEssentials) >= 0 ? Number(rawEnv.nonEssentials) : legacyNon,
+                };
+              })()
+            : { necessities: 170, nonEssentials: 30 },
           creditCardUsed: Math.max(0, Number(parsed.finance?.creditCardUsed) || 0),
           weeklyBudget: validBudget,
           fyTaxBase:
@@ -4986,6 +5223,9 @@
       const resetEpochDiff = localResetAt !== remoteResetAt;
       const resetWinner = remoteResetAt > localResetAt ? remote : localResetAt > remoteResetAt ? local : newer;
       merged.weekResetAt = Math.max(localResetAt, remoteResetAt);
+      merged.activeWeekStart = resetEpochDiff
+        ? getActiveWeekMondayIso(resetWinner)
+        : (newer.activeWeekStart || older.activeWeekStart || getActiveWeekMondayIso(null));
       merged.lastRolloverDate = resetWinner.lastRolloverDate || newer.lastRolloverDate || older.lastRolloverDate;
       merged.prevSundayBedTime = resetEpochDiff
         ? (resetWinner.prevSundayBedTime || '')
@@ -5210,6 +5450,7 @@
             id: String(resolvedItem.id),
             text: String(resolvedItem.text || ''),
             done: Boolean(resolvedItem.done),
+            notDone: Boolean(resolvedItem.notDone) && !Boolean(resolvedItem.done),
             priority: Boolean(resolvedItem.priority),
             rolledOver: Boolean(resolvedItem.rolledOver),
             category: resolvedItem.category ? mergedCatStr : undefined,
@@ -5245,7 +5486,7 @@
       const oIntM = String(older.finance?.lastInterestCreditedMonth || '');
       const nIntM = String(newer.finance?.lastInterestCreditedMonth || '');
       merged.finance.lastInterestCreditedMonth = nIntM >= oIntM ? nIntM : oIntM;
-      merged.finance.envelopes = { ...(older.finance?.envelopes || { food: 120, fuel: 50, discretionary: 30 }), ...(newer.finance?.envelopes || {}) };
+      merged.finance.envelopes = { ...(older.finance?.envelopes || { necessities: 170, nonEssentials: 30 }), ...(newer.finance?.envelopes || {}) };
       merged.finance.merchantRules = { ...(older.finance?.merchantRules || {}), ...(newer.finance?.merchantRules || {}) };
       const ledgerMap = new Map();
       (older.finance?.ledgerLog || []).forEach((e) => { if (e && e.id) ledgerMap.set(String(e.id), e); });
@@ -6502,17 +6743,61 @@
       return countedDays > 0 ? Math.round(sumPct / countedDays) : 0;
     }
 
+    function sweepUnfinishedTodosToNextDay(sourceDayKey) {
+      const srcIdx = DAYS.findIndex((d) => d.key === sourceDayKey);
+      if (srcIdx === -1) return;
+      const targetDayObj = DAYS[(srcIdx + 1) % DAYS.length];
+      const targetKey = targetDayObj.key;
+      const srcList = appState.todos[sourceDayKey] || [];
+      const unfinished = srcList.filter((t) => !t.done && !t.notDone);
+      if (unfinished.length === 0) return;
+
+      const nowTs = Date.now();
+      appState.todos[sourceDayKey] = sortTodosArray(srcList.filter((t) => t.done || t.notDone));
+      if (!Array.isArray(appState.todos[targetKey])) appState.todos[targetKey] = [];
+      unfinished.forEach((t) => {
+        const tid = String(t.id);
+        if (!appState.todos[targetKey].some((x) => String(x.id) === tid)) {
+          appState.todos[targetKey].push({
+            ...t,
+            rolledOver: true,
+            locationUpdatedAt: nowTs,
+            updatedAt: nowTs,
+          });
+        }
+      });
+      appState.todos[targetKey] = sortTodosArray(appState.todos[targetKey]);
+      saveState();
+      scheduleCloudPush(true);
+      renderTodos();
+      showToast(`Moved ${unfinished.length} task${unfinished.length === 1 ? '' : 's'} → ${targetDayObj.short} ✓`);
+    }
+
     function toggleCloseDay() {
       if (!appState.closedDays || typeof appState.closedDays !== 'object') appState.closedDays = {};
       if (!appState.closedDaysUpdatedAt || typeof appState.closedDaysUpdatedAt !== 'object') appState.closedDaysUpdatedAt = {};
-      const nextClosed = !Boolean(appState.closedDays[selectedDay]);
-      appState.closedDays[selectedDay] = nextClosed;
-      appState.closedDaysUpdatedAt[selectedDay] = Date.now();
+      const curDayKey = selectedDay;
+      const nextClosed = !Boolean(appState.closedDays[curDayKey]);
+      appState.closedDays[curDayKey] = nextClosed;
+      appState.closedDaysUpdatedAt[curDayKey] = Date.now();
       saveState();
       renderDayTabs();
       renderHabits();
-      const dayObj = DAYS.find((d) => d.key === selectedDay) || { full: selectedDay };
-      showToast(nextClosed ? `${dayObj.full} closed out ✓` : `${dayObj.full} reopened`);
+      const dayIdx = DAYS.findIndex((d) => d.key === curDayKey);
+      const dayObj = DAYS[dayIdx] || { full: curDayKey };
+      const nextDayObj = DAYS[(dayIdx + 1) % DAYS.length];
+      const unfinishedCount = (appState.todos?.[curDayKey] || []).filter((t) => !t.done && !t.notDone).length;
+
+      if (nextClosed && unfinishedCount > 0 && nextDayObj) {
+        showToast(
+          `${dayObj.full} closed ✓ (${unfinishedCount} open)`,
+          `Move → ${nextDayObj.short}`,
+          () => sweepUnfinishedTodosToNextDay(curDayKey),
+          6000
+        );
+      } else {
+        showToast(nextClosed ? `${dayObj.full} closed out ✓` : `${dayObj.full} reopened`);
+      }
       if (nextClosed) {
         const noteInput = document.getElementById('dayReflectionInput');
         if (noteInput && !noteInput.value) {
@@ -7302,28 +7587,49 @@
       const goalL = getWaterGoalLitres();
       const bottleMl = getWaterBottleMl();
       const bottleL = Math.round((bottleMl / 1000) * 100) / 100;
-      const pct = Math.min(100, Math.max(0, (litres / goalL) * 100));
+      const clampedRatio = Math.min(1, Math.max(0, litres / Math.max(0.1, goalL)));
       const goalMet = litres >= goalL;
       const fillColor = goalMet ? '#10b981' : '#3b82f6';
+      const thumbPosCss = `calc(9px + (100% - 18px) * ${clampedRatio.toFixed(5)})`;
 
       slider.max = String(goalL);
       display.textContent = `${litres.toFixed(1)} / ${goalL.toFixed(1)} L`;
       slider.value = String(Math.min(goalL, litres));
-      slider.style.background = `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${pct}%, #181b22 ${pct}%, #181b22 100%)`;
+      const trackBg = getSliderTrackBg();
+      slider.style.background = `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${thumbPosCss}, ${trackBg} ${thumbPosCss}, ${trackBg} 100%)`;
 
       if (bottleLabel) {
-        bottleLabel.textContent = `+ ${bottleL.toFixed(bottleL * 10 % 1 === 0 ? 1 : 2)}L Bottle (${bottleMl}ml)`;
+        bottleLabel.textContent = `+${bottleL.toFixed(bottleL * 10 % 1 === 0 ? 1 : 2)}L Bottle`;
       }
 
       if (ticksRow) {
-        const ticks = [0];
-        let step = bottleL;
-        while (step < goalL - 0.05 && ticks.length < 5) {
-          ticks.push(Math.round(step * 10) / 10);
-          step += bottleL;
+        const totalSteps = Math.max(1, Math.round(goalL * 10)); // 100ml steps
+        const majorSet = new Set([0, totalSteps]);
+        const bottleSteps = Math.max(1, Math.round(bottleL * 10));
+        for (let s = bottleSteps; s < totalSteps - 1; s += bottleSteps) {
+          majorSet.add(s);
         }
-        ticks.push(goalL);
-        ticksRow.innerHTML = ticks.map((t) => `<span>${t.toFixed(1)}L</span>`).join('');
+        const pieces = [];
+        for (let s = 0; s <= totalSteps; s++) {
+          const r = s / totalSteps;
+          const posCss = `calc(9px + (100% - 18px) * ${r.toFixed(5)})`;
+          const isMajor = majorSet.has(s);
+          const isHalfLitre = s % 5 === 0;
+          const isLitre = s % 10 === 0;
+          const isReached = (s / 10) <= litres + 0.001;
+          const tickH = isMajor ? 'h-2.5' : isLitre ? 'h-2' : isHalfLitre ? 'h-1.5' : 'h-1';
+          const tickCol = isMajor
+            ? (isReached ? 'bg-[#93c5fd]' : 'bg-[#6b7280]')
+            : (isReached ? 'bg-[#3b82f6]/70' : 'bg-[#2a2f3d]');
+          pieces.push(`<span style="left:${posCss}" class="absolute top-0 -translate-x-1/2 w-[1px] ${tickH} ${tickCol}"></span>`);
+          if (isMajor) {
+            const valL = (s / 10).toFixed(1);
+            const alignCls = s === 0 ? 'translate-x-0' : s === totalSteps ? '-translate-x-full' : '-translate-x-1/2';
+            const lblLeft = s === 0 ? '0px' : s === totalSteps ? '100%' : posCss;
+            pieces.push(`<span style="left:${lblLeft}" class="absolute top-2.5 ${alignCls} text-[9px] font-bold ${isReached && s > 0 ? 'text-[#93c5fd]' : 'text-[#6b7280]'} leading-none">${valL}L</span>`);
+          }
+        }
+        ticksRow.innerHTML = pieces.join('');
       }
 
       // Live Waterline Pace (Wake Time -> Water Finish Target, e.g. 5:00 PM) when viewing Today
@@ -7351,7 +7657,7 @@
 
           if (nowMins > startMins && !goalMet) {
             paceMarker.classList.remove('hidden');
-            paceMarker.style.left = `${(ratio * 100).toFixed(1)}%`;
+            paceMarker.style.left = `calc(9px + (100% - 18px) * ${ratio.toFixed(5)})`;
             paceMarker.title = `Waterline target now: ${expectedL.toFixed(1)}L`;
           } else {
             paceMarker.classList.add('hidden');
@@ -7416,6 +7722,20 @@
       appState.waterUpdatedAt[selectedDay] = Date.now();
       applyWaterVisuals(clamped);
       saveState();
+    }
+
+    function stepWaterMl(deltaMl) {
+      if (!isWaterSliderUnlocked) return;
+      if (!appState.water || typeof appState.water !== 'object') appState.water = {};
+      if (!appState.waterUpdatedAt || typeof appState.waterUpdatedAt !== 'object') appState.waterUpdatedAt = {};
+      const goalL = getWaterGoalLitres();
+      const current = clampWaterLitres(appState.water[selectedDay] || 0);
+      const next = clampWaterLitres(current + (Number(deltaMl) || 0) / 1000);
+      appState.water[selectedDay] = next;
+      appState.waterUpdatedAt[selectedDay] = Date.now();
+      applyWaterVisuals(next);
+      saveState();
+      showToast(next >= goalL ? `${goalL.toFixed(1)}L water goal hit ✓` : `Water: ${next.toFixed(1)} / ${goalL.toFixed(1)} L`);
     }
 
     function addWaterBottle() {
@@ -7724,7 +8044,8 @@
       slider.max = String(sliderMax);
       display.textContent = `${hours.toFixed(1)} / ${goalH.toFixed(1)} h`;
       slider.value = String(Math.min(sliderMax, hours));
-      slider.style.background = `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${trackPct}%, #181b22 ${trackPct}%, #181b22 100%)`;
+      const trackBg = getSliderTrackBg();
+      slider.style.background = `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${trackPct}%, ${trackBg} ${trackPct}%, ${trackBg} 100%)`;
 
       if (ticksRow) {
         const fmtTick = (v) => {
@@ -8209,9 +8530,23 @@
       const item = list.find((t) => String(t.id) === String(todoId));
       if (!item) return;
       item.done = !item.done;
+      if (item.done) item.notDone = false;
       item.updatedAt = Date.now();
       // Completed drops cleanly to bottom; unchecked returns cleanly to its bucket
       item.order = item.done ? 999999 : item.priority ? -1 : 999998;
+      sortTodosArray(list);
+      saveState();
+      renderTodos();
+    }
+
+    function toggleTodoNotDone(todoId, event) {
+      if (event) event.stopPropagation();
+      const list = appState.todos[selectedDay] || [];
+      const item = list.find((t) => String(t.id) === String(todoId));
+      if (!item) return;
+      item.notDone = !Boolean(item.notDone);
+      if (item.notDone) item.done = false;
+      item.updatedAt = Date.now();
       sortTodosArray(list);
       saveState();
       renderTodos();
@@ -8379,21 +8714,50 @@
     function deleteTodo(todoId) {
       if (!Array.isArray(appState.deletedTodos)) appState.deletedTodos = [];
       const targetId = String(todoId);
-      if (!appState.deletedTodos.includes(targetId)) {
-        appState.deletedTodos.push(targetId);
-      }
-      // Remove from every day & master list so no ghost copy can survive
+      let removedTask = null;
+      let removedDayKey = '';
       DAYS.forEach((d) => {
         if (Array.isArray(appState.todos[d.key])) {
+          const hit = appState.todos[d.key].find((t) => String(t.id) === targetId);
+          if (hit && !removedTask) {
+            removedTask = { ...hit };
+            removedDayKey = d.key;
+          }
           appState.todos[d.key] = appState.todos[d.key].filter((t) => String(t.id) !== targetId);
         }
       });
+      if (!removedTask) {
+        const mHit = (appState.masterTodos || []).find((m) => String(m.id) === targetId);
+        if (mHit) removedTask = { ...mHit };
+      }
       appState.masterTodos = (appState.masterTodos || []).filter((m) => String(m.id) !== targetId);
+      if (!appState.deletedTodos.includes(targetId)) {
+        appState.deletedTodos.push(targetId);
+      }
       saveState();
       scheduleCloudPush(true);
       renderTodos();
       renderMasterTodos();
-      showToast('Task deleted');
+      if (removedTask) {
+        showToast('Task deleted', 'Undo', () => {
+          appState.deletedTodos = (appState.deletedTodos || []).filter((id) => String(id) !== targetId);
+          const nowTs = Date.now();
+          if (removedDayKey) {
+            if (!Array.isArray(appState.todos[removedDayKey])) appState.todos[removedDayKey] = [];
+            appState.todos[removedDayKey].push({ ...removedTask, updatedAt: nowTs, locationUpdatedAt: nowTs });
+            sortTodosArray(appState.todos[removedDayKey]);
+          } else {
+            appState.masterTodos.unshift({ ...removedTask, updatedAt: nowTs, locationUpdatedAt: nowTs });
+          }
+          saveState();
+          scheduleCloudPush(true);
+          renderTodos();
+          renderMasterTodos();
+          showToast('Task restored ✓');
+        }, 5000);
+      } else {
+        showToast('Task deleted');
+      }
     }
 
     function moveTodoToMasterList(todoId, event) {
@@ -8626,7 +8990,7 @@
         >
           <div class="min-w-0 flex-1">
             <span class="block text-[11px] font-semibold truncate ${m.done ? 'line-through text-[#9ca3af]' : 'text-white'}">
-              ${m.priority ? '★ ' : ''}${escapeHtml(m.text)}
+              ${m.priority ? '! ' : ''}${escapeHtml(m.text)}
             </span>
             <span class="block text-[9px] text-[#9ca3af]">${escapeHtml(m.sub)}</span>
           </div>
@@ -8918,7 +9282,12 @@
       saveState();
       scheduleCloudPush(true);
       renderMasterTodos();
-      showToast(reason === 'done' ? 'Completed → moved to Bin' : 'Moved to Bin');
+      showToast(
+        reason === 'done' ? 'Completed → moved to Bin' : 'Moved to Bin',
+        'Undo',
+        () => restoreMasterTodoFromBin(targetId),
+        5000
+      );
     }
 
     function restoreMasterTodoFromBin(binId) {
@@ -9139,13 +9508,33 @@
       showToast(tx.taxDeductible ? 'Flagged as tax deductible' : 'Removed tax flag');
     }
 
+    function quickPopulateGroceriesTx() {
+      if (activeTxType !== 'spend') setTxType('spend');
+      const noteIn = document.getElementById('txNoteInput');
+      const catSel = document.getElementById('txCategorySelect');
+      const amtIn = document.getElementById('txAmountInput');
+      if (noteIn) noteIn.value = 'Groceries';
+      if (catSel) {
+        const opts = Array.from(catSel.options).map((o) => o.value);
+        if (opts.includes('Groceries')) catSel.value = 'Groceries';
+      }
+      activeTxCostType = 'variable';
+      activeTxTaxDeductible = false;
+      txCategoryManuallySet = true;
+      txFlagsManuallySet = true;
+      renderTxEntryFlagControls();
+      if (amtIn) amtIn.focus();
+    }
+
     function renderTxEntryFlagControls() {
       const wrap = document.getElementById('txSpendFlagsWrap');
+      const grocBtn = document.getElementById('txGroceriesQuickBtn');
       const varBtn = document.getElementById('txCostTypeVarBtn');
       const fixBtn = document.getElementById('txCostTypeFixedBtn');
       const taxBtn = document.getElementById('txTaxToggleBtn');
 
       if (wrap) wrap.classList.toggle('hidden', activeTxType === 'income');
+      if (grocBtn) grocBtn.classList.toggle('hidden', activeTxType === 'income');
       if (varBtn && fixBtn) {
         if (activeTxCostType === 'fixed') {
           varBtn.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all';
@@ -9469,8 +9858,12 @@
       const currentMonthKey = getLocalDateStamp(0).slice(0, 7);
       const live = computeWeeklyFinanceTotals();
 
+      const liveMonIso = getActiveWeekMondayIso();
+      const liveMonthKey = liveMonIso.slice(0, 7);
+      const liveRangeLabel = formatWeekLabelFromMonday(liveMonIso);
+
       const archivedRecords = history.map((w) => {
-        const mk = /^\d{4}-\d{2}$/.test(String(w.monthKey || '')) ? String(w.monthKey) : currentMonthKey;
+        const mk = /^\d{4}-\d{2}$/.test(String(w.monthKey || '')) ? String(w.monthKey) : liveMonthKey;
         const spend = Number(w.spend) || 0;
         const variableSpend = w.variableSpend !== undefined ? (Number(w.variableSpend) || 0) : spend;
         const fixedSpend = Number(w.fixedSpend) || 0;
@@ -9478,6 +9871,7 @@
         const interest = Number(w.interest) || 0;
         return {
           id: String(w.id || ''),
+          weekStart: String(w.weekStart || ''),
           isLive: false,
           monthKey: mk,
           fyKey: w.fyKey || getAustralianFyKeyForMonth(mk),
@@ -9499,11 +9893,12 @@
 
       const liveRecord = {
         id: '__LIVE__',
+        weekStart: liveMonIso,
         isLive: true,
-        monthKey: currentMonthKey,
-        fyKey: getAustralianFyKeyForMonth(currentMonthKey),
-        calYear: currentMonthKey.slice(0, 4),
-        label: `This Week (${DAYS[0].dateHint} – ${DAYS[6].dateHint}) [Live]`,
+        monthKey: liveMonthKey,
+        fyKey: getAustralianFyKeyForMonth(liveMonthKey),
+        calYear: liveMonthKey.slice(0, 4),
+        label: `This Week (${liveRangeLabel}) [Live]`,
         spend: live.totalSpend,
         variableSpend: live.variableSpend,
         fixedSpend: live.fixedSpend,
@@ -9598,9 +9993,104 @@
 
     function selectAnalyserWeek(weekId) {
       selectedAnalyserWeekId = weekId || '__LIVE__';
+      isEditingArchivedWeekDate = false;
       deleteArchivedWeekArmedId = null;
       clearTimeout(deleteArchivedWeekArmTimer);
       renderFinanceAnalyserModal();
+    }
+
+    function inferMondayIsoForArchivedWeek(rec) {
+      if (rec && /^\d{4}-\d{2}-\d{2}$/.test(String(rec.weekStart || ''))) {
+        return String(rec.weekStart);
+      }
+      const mk = String(rec?.monthKey || getLocalDateStamp(0).slice(0, 7));
+      const baseYear = Number(mk.slice(0, 4)) || new Date().getFullYear();
+      const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      const m = String(rec?.weekLabel || '').match(/^([A-Za-z]{3})\s+(\d{1,2})/);
+      if (m) {
+        const monIdx = months.indexOf(m[1].toLowerCase());
+        const dayNum = parseInt(m[2], 10);
+        if (monIdx >= 0 && !isNaN(dayNum)) {
+          const dt = new Date(baseYear, monIdx, dayNum);
+          return getMondayStampForDate(dt);
+        }
+      }
+      if (rec?.archivedAt) {
+        return getMondayStampForDate(new Date(Number(rec.archivedAt)));
+      }
+      return getMondayStampForDate(new Date());
+    }
+
+    function toggleEditArchivedWeekDate(forceState = null) {
+      if (selectedAnalyserWeekId === '__LIVE__') {
+        isEditingArchivedWeekDate = false;
+        renderFinanceAnalyserModal();
+        return;
+      }
+      isEditingArchivedWeekDate = forceState !== null ? Boolean(forceState) : !isEditingArchivedWeekDate;
+      const row = document.getElementById('analyserEditWeekRow');
+      if (row) row.classList.toggle('hidden', !isEditingArchivedWeekDate);
+      if (isEditingArchivedWeekDate) {
+        const rec = (appState.finance?.monthlyHistory || []).find((w) => String(w.id) === String(selectedAnalyserWeekId));
+        if (rec) {
+          const startIn = document.getElementById('analyserEditWeekStartInput');
+          const lblIn = document.getElementById('analyserEditWeekLabelInput');
+          const monIso = inferMondayIsoForArchivedWeek(rec);
+          if (startIn) startIn.value = monIso;
+          if (lblIn) lblIn.value = rec.weekLabel || formatWeekLabelFromMonday(monIso);
+        }
+      }
+      renderFinanceAnalyserModal();
+    }
+
+    function handleArchivedWeekStartDatePick(isoVal) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(isoVal || ''))) return;
+      const [y, m, d] = String(isoVal).split('-').map(Number);
+      const monIso = getMondayStampForDate(new Date(y, m - 1, d));
+      const startIn = document.getElementById('analyserEditWeekStartInput');
+      const lblIn = document.getElementById('analyserEditWeekLabelInput');
+      if (startIn) startIn.value = monIso;
+      if (lblIn) lblIn.value = formatWeekLabelFromMonday(monIso);
+    }
+
+    function shiftArchivedWeekEdit(deltaDays) {
+      const startIn = document.getElementById('analyserEditWeekStartInput');
+      const lblIn = document.getElementById('analyserEditWeekLabelInput');
+      const curIso = /^\d{4}-\d{2}-\d{2}$/.test(String(startIn?.value || ''))
+        ? String(startIn.value)
+        : getMondayStampForDate(new Date());
+      const nextMon = addDaysToIso(curIso, deltaDays);
+      if (startIn) startIn.value = nextMon;
+      if (lblIn) lblIn.value = formatWeekLabelFromMonday(nextMon);
+    }
+
+    function saveArchivedWeekDateEdit() {
+      const rec = (appState.finance?.monthlyHistory || []).find((w) => String(w.id) === String(selectedAnalyserWeekId));
+      if (!rec) return;
+      const startIn = document.getElementById('analyserEditWeekStartInput');
+      const lblIn = document.getElementById('analyserEditWeekLabelInput');
+      const rawStart = String(startIn?.value || '').trim();
+      const rawLabel = String(lblIn?.value || '').trim();
+      if (!rawLabel) {
+        showToast('Enter a week date label');
+        return;
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rawStart)) {
+        const [y, m, d] = rawStart.split('-').map(Number);
+        const monIso = getMondayStampForDate(new Date(y, m - 1, d));
+        const mk = monIso.slice(0, 7);
+        rec.weekStart = monIso;
+        rec.monthKey = mk;
+        rec.fyKey = getAustralianFyKeyForMonth(mk);
+        rec.calYear = mk.slice(0, 4);
+      }
+      rec.weekLabel = rawLabel;
+      isEditingArchivedWeekDate = false;
+      saveState();
+      scheduleCloudPush(true);
+      renderFinance();
+      renderFinanceAnalyserModal();
+      showToast(`Renamed archived week → ${rawLabel} ✓`);
     }
 
     function selectAnalyserMonth(monthKey) {
@@ -9814,8 +10304,17 @@
           .map((w) => `<option value="${escapeHtml(w.id)}" ${w.id === selectedAnalyserWeekId ? 'selected' : ''}>${escapeHtml(w.label)}</option>`)
           .join('');
       }
+      const editWeekBtn = document.getElementById('analyserEditWeekBtn');
+      const editWeekRow = document.getElementById('analyserEditWeekRow');
+      const isArchivedSel = activeAnalyserView === 'week' && selectedAnalyserWeekId !== '__LIVE__';
+      if (editWeekBtn) {
+        editWeekBtn.classList.toggle('hidden', !isArchivedSel);
+      }
+      if (editWeekRow) {
+        if (!isArchivedSel) isEditingArchivedWeekDate = false;
+        editWeekRow.classList.toggle('hidden', !isArchivedSel || !isEditingArchivedWeekDate);
+      }
       if (delWeekBtn) {
-        const isArchivedSel = activeAnalyserView === 'week' && selectedAnalyserWeekId !== '__LIVE__';
         delWeekBtn.classList.toggle('hidden', !isArchivedSel);
         delWeekBtn.textContent = deleteArchivedWeekArmedId === selectedAnalyserWeekId ? 'Confirm?' : 'Delete Wk';
       }
@@ -10024,9 +10523,9 @@
       if (snap.mode === 'week') {
         const capDiff = Math.round((budgetCap - snap.variableSpend) * 100) / 100;
         if (capDiff >= 0) {
-          insights.push(`Variable spend ($${snap.variableSpend.toFixed(2)}) is <strong class="text-[#10b981]">$${capDiff.toFixed(2)} under</strong> your $${budgetCap.toFixed(0)} weekly cap${snap.fixedSpend > 0 ? ` ($${snap.fixedSpend.toFixed(2)} Fixed bills insulated).` : '.'}`);
+          insights.push(`Everyday spend ($${snap.variableSpend.toFixed(2)}) is <strong class="text-[#10b981]">$${capDiff.toFixed(2)} under</strong> your $${budgetCap.toFixed(0)} weekly cap${snap.fixedSpend > 0 ? ` ($${snap.fixedSpend.toFixed(2)} in Bills excluded).` : '.'}`);
         } else {
-          insights.push(`Variable spend ($${snap.variableSpend.toFixed(2)}) is <strong class="text-[#fca5a5]">$${Math.abs(capDiff).toFixed(2)} over</strong> your $${budgetCap.toFixed(0)} weekly cap${snap.fixedSpend > 0 ? ` (plus $${snap.fixedSpend.toFixed(2)} Fixed).` : '.'}`);
+          insights.push(`Everyday spend ($${snap.variableSpend.toFixed(2)}) is <strong class="text-[#fca5a5]">$${Math.abs(capDiff).toFixed(2)} over</strong> your $${budgetCap.toFixed(0)} weekly cap${snap.fixedSpend > 0 ? ` (plus $${snap.fixedSpend.toFixed(2)} in Bills).` : '.'}`);
         }
         if (snap.isLiveWeek && archivedRecords.length > 0) {
           const prevWk = archivedRecords[archivedRecords.length - 1];
@@ -10040,11 +10539,11 @@
       } else if (snap.spend > 0) {
         const varPct = Math.round((snap.variableSpend / snap.spend) * 100);
         const avgWkSpend = snap.weekCount > 0 ? snap.spend / snap.weekCount : snap.spend;
-        insights.push(`Period split: <strong class="text-white">${varPct}% Variable</strong> ($${snap.variableSpend.toFixed(2)}) vs <strong class="text-white">${100 - varPct}% Fixed</strong> ($${snap.fixedSpend.toFixed(2)}) • Avg <strong class="text-white">$${avgWkSpend.toFixed(2)}/wk</strong>.`);
+        insights.push(`Period split: <strong class="text-white">${varPct}% Everyday</strong> ($${snap.variableSpend.toFixed(2)}) vs <strong class="text-white">${100 - varPct}% Bills</strong> ($${snap.fixedSpend.toFixed(2)}) • Avg <strong class="text-white">$${avgWkSpend.toFixed(2)}/wk</strong>.`);
       }
 
       if (snap.deductible > 0) {
-        insights.push(`Logged <strong class="text-[#93c5fd]">$${snap.deductible.toFixed(2)}</strong> in Tax ✓ deductibles (est. ~$${(snap.deductible * margRate).toFixed(2)} refund shield at ${(margRate * 100).toFixed(1)}%).`);
+        insights.push(`Logged <strong class="text-[#93c5fd]">$${snap.deductible.toFixed(2)}</strong> in Tax deductibles (est. ~$${(snap.deductible * margRate).toFixed(2)} refund shield at ${(margRate * 100).toFixed(1)}%).`);
       }
 
       if (tax.remaining < 0) {
@@ -10173,13 +10672,16 @@
     function deleteTransaction(txId) {
       if (!Array.isArray(appState.deletedTxs)) appState.deletedTxs = [];
       const targetId = String(txId);
+      const dayKey = selectedDay;
       if (!appState.deletedTxs.includes(targetId)) {
         appState.deletedTxs.push(targetId);
       }
-      const list = appState.finance.transactions[selectedDay] || [];
+      const list = appState.finance.transactions[dayKey] || [];
       const idx = list.findIndex((tx) => String(tx.id) === targetId);
+      let removedCopy = null;
       if (idx !== -1) {
         const [removed] = list.splice(idx, 1);
+        removedCopy = { ...removed };
         if (removed && removed.type === 'spend') {
           appState.finance.creditCardUsed = Math.max(
             0,
@@ -10189,7 +10691,21 @@
       }
       saveState();
       renderFinance();
-      showToast('Entry deleted');
+      if (removedCopy) {
+        showToast('Entry deleted', 'Undo', () => {
+          appState.deletedTxs = (appState.deletedTxs || []).filter((id) => String(id) !== targetId);
+          if (!Array.isArray(appState.finance.transactions[dayKey])) appState.finance.transactions[dayKey] = [];
+          appState.finance.transactions[dayKey].push(removedCopy);
+          if (removedCopy.type === 'spend') {
+            appState.finance.creditCardUsed = Math.round(((Number(appState.finance.creditCardUsed) || 0) + (Number(removedCopy.amount) || 0)) * 100) / 100;
+          }
+          saveState();
+          renderFinance();
+          showToast('Entry restored ✓');
+        }, 5000);
+      } else {
+        showToast('Entry deleted');
+      }
     }
 
     function replenishCreditCardFromSavings() {
@@ -10296,14 +10812,10 @@
     function getDateStampForDayKey(dayKey) {
       const idx = DAYS.findIndex((d) => d.key === dayKey);
       if (idx === -1) return '';
-      const now = new Date();
-      const jsDay = now.getDay();
-      const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
-      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday + idx);
-      const y = target.getFullYear();
-      const m = String(target.getMonth() + 1).padStart(2, '0');
-      const d = String(target.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const monIso = getActiveWeekMondayIso();
+      const [y, m, d] = monIso.split('-').map(Number);
+      const target = new Date(y, m - 1, d + idx);
+      return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`;
     }
 
     function prepareMyNetDiaryScanCanvases(file) {
@@ -10778,7 +11290,7 @@
 
       if (prioPill) {
         if (stats.priorityRemaining > 0 && !isClosed) {
-          prioPill.textContent = `${stats.priorityRemaining} ★ Left`;
+          prioPill.textContent = `${stats.priorityRemaining} ! Left`;
           prioPill.classList.remove('hidden');
         } else {
           prioPill.classList.add('hidden');
@@ -10906,13 +11418,13 @@
                 type="button"
                 onclick="toggleHabitPriority('${safeHabitId}', event)"
                 title="Toggle Priority"
-                class="px-2 py-1.5 rounded-lg text-xs font-extrabold border transition-all shrink-0 ${
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-all shrink-0 ${
                   h.priority
                     ? 'bg-[#ef4444]/20 border-[#ef4444]/50 text-[#fca5a5]'
                     : 'bg-[#181b22] border-[#2a2f3d] text-[#6b7280]'
                 }"
               >
-                ★
+                !
               </button>
               <button
                 type="button"
@@ -10983,18 +11495,22 @@
                 onchange="updateSleepTime('${field}', this.value)"
                 class="bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-xs font-bold text-white"
               />
-              <button
-                type="button"
-                onclick="toggleHabitPriority('${safeHabitId}', event)"
-                title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
-                class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold transition-colors ${
-                  isPriority
-                    ? 'text-[#ef4444] bg-[#ef4444]/15 hover:bg-[#ef4444]/25'
-                    : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
-                }"
-              >
-                ${isPriority ? '★' : '☆'}
-              </button>
+              ${
+                isFilled && !isPriority
+                  ? ''
+                  : `<button
+                      type="button"
+                      onclick="toggleHabitPriority('${safeHabitId}', event)"
+                      title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
+                      class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold transition-colors ${
+                        isFilled && isPriority
+                          ? 'text-[#fbbf24] bg-[#f59e0b]/20 border border-[#f59e0b]/45'
+                          : isPriority
+                          ? 'text-[#ef4444] bg-[#ef4444]/20 border border-[#ef4444]/45 hover:bg-[#ef4444]/30'
+                          : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
+                      }"
+                    >!</button>`
+              }
             </div>
           `;
           listEl.appendChild(row);
@@ -11008,15 +11524,14 @@
 
         const row = document.createElement('div');
         row.setAttribute('role', 'listitem');
-        row.onclick = () => toggleHabit(h.id);
-        row.className = `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border cursor-pointer select-none transition-all active:scale-[0.99] ${
+        row.className = `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border select-none transition-all ${
           isChecked
             ? 'bg-[#10b981]/12 border-[#10b981]/45'
             : isNotDone
-            ? 'bg-[#181b22]/80 border-[#ef4444]/35 opacity-80'
+            ? 'bg-[#ef4444]/10 border-[#ef4444]/50 opacity-85'
             : isPriority
-            ? 'bg-[#ef4444]/15 border-[#ef4444]/65 hover:border-[#ef4444]'
-            : 'bg-[#0f1115] border-[#2a2f3d] hover:border-[#3b4256]'
+            ? 'bg-[#ef4444]/15 border-[#ef4444]/65'
+            : 'bg-[#0f1115] border-[#2a2f3d]'
         }`;
 
         let accountabilityBadge = '';
@@ -11028,29 +11543,55 @@
           accountabilityBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#fca5a5] border border-[#ef4444]/40 shrink-0">${missedLabel}</span>`;
         }
 
+        const habitPriorityBtnHtml = isNotDone
+          ? ''
+          : isChecked
+          ? isPriority
+            ? `<button
+                type="button"
+                onclick="toggleHabitPriority('${safeHabitId}', event)"
+                title="Priority completed"
+                class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold transition-colors text-[#fbbf24] bg-[#f59e0b]/20 border border-[#f59e0b]/45"
+              >!</button>`
+            : ''
+          : `<button
+              type="button"
+              onclick="toggleHabitPriority('${safeHabitId}', event)"
+              title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
+              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold transition-colors ${
+                isPriority
+                  ? 'text-[#ef4444] bg-[#ef4444]/20 border border-[#ef4444]/45 hover:bg-[#ef4444]/30'
+                  : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
+              }"
+            >!</button>`;
+
         row.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
-              isChecked
-                ? 'bg-[#10b981] text-[#052e16]'
-                : isNotDone
-                ? 'bg-[#ef4444]/25 border border-[#ef4444]/60 text-[#fca5a5]'
-                : isPriority
-                ? 'bg-[#ef4444]/25 border-2 border-[#ef4444]'
-                : 'bg-[#181b22] border border-[#2a2f3d]'
-            }">
+            <button
+              type="button"
+              onclick="toggleHabit('${safeHabitId}')"
+              aria-label="${isChecked ? 'Mark habit incomplete' : 'Complete habit'}"
+              title="${isChecked ? 'Tap to uncheck' : 'Tap tick to complete'}"
+              class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-all active:scale-90 ${
+                isChecked
+                  ? 'bg-[#10b981] text-[#052e16]'
+                  : isNotDone
+                  ? 'bg-[#ef4444]/25 border border-[#ef4444] text-[#ef4444]'
+                  : isPriority
+                  ? 'bg-[#ef4444]/25 border-2 border-[#ef4444] text-transparent hover:text-[#10b981]'
+                  : 'bg-[#181b22] border border-[#2a2f3d] hover:border-[#10b981]/70 text-transparent hover:text-[#10b981]'
+              }"
+            >
               ${
                 isChecked
                   ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>'
                   : isNotDone
-                  ? '<span class="text-[11px] font-extrabold leading-none">✕</span>'
-                  : ''
+                  ? '<span class="text-xs font-extrabold leading-none text-[#ef4444]">✕</span>'
+                  : '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>'
               }
-            </span>
+            </button>
             <span class="text-xs truncate ${
-              isChecked
-                ? 'line-through font-semibold text-[#9ca3af]'
-                : isNotDone
+              isChecked || isNotDone
                 ? 'line-through font-semibold text-[#9ca3af]'
                 : isPriority
                 ? 'font-extrabold text-white'
@@ -11063,7 +11604,7 @@
             ${accountabilityBadge}
             ${
               isNotDone
-                ? '<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ef4444]/15 text-[#fca5a5] border border-[#ef4444]/35">Not Done</span>'
+                ? '<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#fca5a5] border border-[#ef4444]/45">Not Done</span>'
                 : ''
             }
             ${
@@ -11083,26 +11624,13 @@
               aria-label="Mark habit as Not Done"
               class="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-extrabold transition-colors ${
                 isNotDone
-                  ? 'bg-[#ef4444]/25 text-[#fca5a5] border border-[#ef4444]/50'
-                  : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#ef4444]/15'
+                  ? 'bg-[#ef4444]/25 text-[#ef4444] border border-[#ef4444]/60'
+                  : 'text-[#6b7280] hover:text-[#ef4444] hover:bg-[#ef4444]/15'
               }"
             >
               ✕
             </button>
-            <button
-              type="button"
-              onclick="toggleHabitPriority('${safeHabitId}', event)"
-              title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
-              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold transition-colors ${
-                isChecked
-                  ? 'text-[#f59e0b] bg-[#f59e0b]/15 hover:bg-[#f59e0b]/25'
-                  : isPriority
-                  ? 'text-[#ef4444] bg-[#ef4444]/15 hover:bg-[#ef4444]/25'
-                  : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
-              }"
-            >
-              ${isPriority || isChecked ? '★' : '☆'}
-            </button>
+            ${habitPriorityBtnHtml}
           </div>
         `;
         listEl.appendChild(row);
@@ -11225,7 +11753,7 @@
                       : 'bg-[#181b22] border-[#2a2f3d] text-[#6b7280]'
                   }"
                 >
-                  ★
+                  !
                 </button>
                 <button
                   type="button"
@@ -11244,34 +11772,68 @@
         }
 
         const isPriority = Boolean(todo.priority);
+        const isNotDone = Boolean(todo.notDone) && !todo.done;
         const row = document.createElement('div');
-        row.onclick = () => toggleTodo(todo.id);
-        row.className = `w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border cursor-pointer select-none transition-all active:scale-[0.99] ${
+        row.className = `w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border select-none transition-all ${
           todo.done
             ? 'bg-[#10b981]/12 border-[#10b981]/45 opacity-80'
+            : isNotDone
+            ? 'bg-[#ef4444]/10 border-[#ef4444]/50 opacity-85'
             : isPriority
-            ? 'bg-[#ef4444]/15 border-[#ef4444]/65 hover:border-[#ef4444]'
-            : 'bg-[#ef4444]/8 border-[#ef4444]/40 hover:border-[#ef4444]/70'
+            ? 'bg-[#ef4444]/15 border-[#ef4444]/65'
+            : 'bg-[#ef4444]/8 border-[#ef4444]/40'
         }`;
+
+        const todoPriorityBtnHtml = isNotDone
+          ? ''
+          : todo.done
+          ? isPriority
+            ? `<button
+                type="button"
+                onclick="toggleTodoPriority('${safeTodoId}', event)"
+                title="Priority completed"
+                class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold transition-colors text-[#fbbf24] bg-[#f59e0b]/20 border border-[#f59e0b]/45"
+              >!</button>`
+            : ''
+          : `<button
+              type="button"
+              onclick="toggleTodoPriority('${safeTodoId}', event)"
+              title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
+              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold transition-colors ${
+                isPriority
+                  ? 'text-[#ef4444] bg-[#ef4444]/20 border border-[#ef4444]/45 hover:bg-[#ef4444]/30'
+                  : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
+              }"
+            >!</button>`;
 
         row.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
-            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
-              todo.done
-                ? 'bg-[#10b981] text-[#052e16]'
-                : isPriority
-                ? 'bg-[#ef4444]/25 border-2 border-[#ef4444]'
-                : 'bg-[#181b22] border border-[#ef4444]/55'
-            }">
+            <button
+              type="button"
+              onclick="toggleTodo('${safeTodoId}')"
+              aria-label="${todo.done ? 'Mark task incomplete' : 'Complete task'}"
+              title="${todo.done ? 'Tap to uncheck' : 'Tap tick to complete'}"
+              class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-all active:scale-90 ${
+                todo.done
+                  ? 'bg-[#10b981] text-[#052e16]'
+                  : isNotDone
+                  ? 'bg-[#ef4444]/25 border border-[#ef4444] text-[#ef4444]'
+                  : isPriority
+                  ? 'bg-[#ef4444]/25 border-2 border-[#ef4444] text-transparent hover:text-[#10b981]'
+                  : 'bg-[#181b22] border border-[#ef4444]/55 hover:border-[#10b981]/70 text-transparent hover:text-[#10b981]'
+              }"
+            >
               ${
                 todo.done
                   ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-                  : ''
+                  : isNotDone
+                  ? '<span class="text-xs font-extrabold leading-none text-[#ef4444]">✕</span>'
+                  : '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>'
               }
-            </span>
+            </button>
             <div class="min-w-0 flex-1">
               <span class="block text-xs leading-snug break-words whitespace-normal ${
-                todo.done
+                todo.done || isNotDone
                   ? 'line-through font-semibold text-[#9ca3af]'
                   : isPriority
                   ? 'font-extrabold text-white'
@@ -11280,15 +11842,20 @@
                 ${escapeHtml(todo.text)}
               </span>
               ${
-                (todo.rolledOver && !todo.done) || (isPriority && !todo.done)
+                (todo.rolledOver && !todo.done && !isNotDone) || (isPriority && !todo.done && !isNotDone) || isNotDone
                   ? `<div class="flex flex-wrap items-center gap-1 mt-1">
                       ${
-                        todo.rolledOver && !todo.done
+                        isNotDone
+                          ? '<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#fca5a5] border border-[#ef4444]/45">Not Done</span>'
+                          : ''
+                      }
+                      ${
+                        todo.rolledOver && !todo.done && !isNotDone
                           ? '<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#fcd34d] border border-[#f59e0b]/40">Rolled Over</span>'
                           : ''
                       }
                       ${
-                        isPriority && !todo.done
+                        isPriority && !todo.done && !isNotDone
                           ? '<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ef4444] text-white">Priority</span>'
                           : ''
                       }
@@ -11298,7 +11865,6 @@
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-
             ${
               todo.imagePath
                 ? `<button
@@ -11314,7 +11880,7 @@
             <button
               type="button"
               onclick="event.stopPropagation(); openTaskDetailsModal('${safeTodoId}', 'daily')"
-              title="Task details (move to day, date route, image, Master List)"
+              title="Task details (edit title, move to day, calendar date, image)"
               aria-label="Task details"
               class="w-6 h-6 rounded-md bg-[#181b22] hover:bg-[#222630] border border-[#2a2f3d] hover:border-[#3b82f6]/50 text-[#9ca3af] hover:text-white flex items-center justify-center transition-colors shrink-0"
             >
@@ -11322,18 +11888,18 @@
             </button>
             <button
               type="button"
-              onclick="toggleTodoPriority('${safeTodoId}', event)"
-              title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
-              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold transition-colors ${
-                todo.done
-                  ? 'text-[#f59e0b] bg-[#f59e0b]/15 hover:bg-[#f59e0b]/25'
-                  : isPriority
-                  ? 'text-[#ef4444] bg-[#ef4444]/15 hover:bg-[#ef4444]/25'
-                  : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
+              onclick="toggleTodoNotDone('${safeTodoId}', event)"
+              title="${isNotDone ? 'Clear Not Done' : 'Mark as Not Done'}"
+              aria-label="Mark task as Not Done"
+              class="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-extrabold transition-colors ${
+                isNotDone
+                  ? 'bg-[#ef4444]/25 text-[#ef4444] border border-[#ef4444]/60'
+                  : 'text-[#6b7280] hover:text-[#ef4444] hover:bg-[#ef4444]/15'
               }"
             >
-              ${isPriority || todo.done ? '★' : '☆'}
+              ✕
             </button>
+            ${todoPriorityBtnHtml}
           </div>
         `;
 
@@ -11579,13 +12145,13 @@
                   type="button"
                   onclick="toggleMasterTodoPriority('${safeMasterId}')"
                   title="Toggle Priority"
-                  class="px-2 py-1 rounded-lg text-xs font-extrabold border transition-all ${
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition-all ${
                     isPriority
                       ? 'bg-[#ef4444]/20 border-[#ef4444]/50 text-[#fca5a5]'
                       : 'bg-[#181b22] border-[#2a2f3d] text-[#6b7280]'
                   }"
                 >
-                  ★
+                  !
                 </button>
                 <button
                   type="button"
@@ -11614,13 +12180,13 @@
               type="button"
               onclick="toggleMasterTodoPriority('${safeMasterId}')"
               title="${isPriority ? 'Remove Priority' : 'Mark as Priority'}"
-              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+              class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${
                 isPriority
-                  ? 'text-[#ef4444] bg-[#ef4444]/15 hover:bg-[#ef4444]/25'
+                  ? 'text-[#ef4444] bg-[#ef4444]/20 border border-[#ef4444]/45 hover:bg-[#ef4444]/30'
                   : 'text-[#6b7280] hover:text-[#fca5a5] hover:bg-[#181b22]'
               }"
             >
-              ${isPriority ? '★' : '☆'}
+              !
             </button>
             <div class="min-w-0 flex-1">
               <span class="block text-xs leading-snug break-words whitespace-normal ${
@@ -12102,13 +12668,11 @@
       }
       const fin = appState.finance;
       if (!fin.envelopes || typeof fin.envelopes !== 'object') {
-        fin.envelopes = { food: 120, fuel: 50, discretionary: 30 };
+        fin.envelopes = { necessities: 170, nonEssentials: 30 };
       }
-      if (field === 'safetyFloor') {
-        fin.safetyFloor = Math.round(num);
-      } else if (field === 'earnUnlockPct') {
+      if (field === 'earnUnlockPct') {
         fin.earnUnlockPct = Math.max(0, Math.min(100, Math.round(num)));
-      } else if (field === 'food' || field === 'fuel' || field === 'discretionary') {
+      } else if (field === 'necessities' || field === 'nonEssentials') {
         fin.envelopes[field] = Math.round(num);
       }
       saveState();
@@ -12120,7 +12684,7 @@
       appState.finance.noSpendWeekMode = !Boolean(appState.finance.noSpendWeekMode);
       saveState();
       renderFinance();
-      showToast(appState.finance.noSpendWeekMode ? 'No-Spend Week Mode ON — Discretionary locked' : 'No-Spend Week Mode turned off');
+      showToast(appState.finance.noSpendWeekMode ? 'No-Spend Mode ON — Non-Essentials tied to earned %' : 'No-Spend Mode turned off');
     }
 
     function getUpcomingCalendarBillsTotal(daysAhead = 14) {
@@ -12140,8 +12704,26 @@
 
     function computeNoSpendStreakDays() {
       const todayIdx = DAYS.findIndex((d) => d.key === getTodayDayKey());
+      if (todayIdx < 0) return 0;
+
+      // Never count days earlier in the same Mon–Sun week that were wiped by a Reset Week
+      let minIdx = 0;
+      const resetTs = Number(appState?.weekResetAt) || 0;
+      if (resetTs > 0) {
+        const now = new Date();
+        const jsDay = now.getDay();
+        const diffToMon = jsDay === 0 ? -6 : 1 - jsDay;
+        const thisMonMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon).getTime();
+        if (resetTs >= thisMonMidnight) {
+          const resetDate = new Date(resetTs);
+          const resetJsDay = resetDate.getDay();
+          const resetIdx = resetJsDay === 0 ? 6 : resetJsDay - 1;
+          minIdx = Math.min(todayIdx, Math.max(0, resetIdx));
+        }
+      }
+
       let streak = 0;
-      for (let i = todayIdx; i >= 0; i--) {
+      for (let i = todayIdx; i >= minIdx; i--) {
         const k = DAYS[i].key;
         const spendToday = (appState.finance?.transactions?.[k] || [])
           .filter((t) => t.type !== 'income')
@@ -12164,14 +12746,37 @@
       if (!box) return;
 
       const fin = appState.finance;
-      const sav = Number(fin.bankwestBalance) || 0;
-      const floor = Number(fin.safetyFloor) >= 0 ? Number(fin.safetyFloor) : DEFAULT_SAFETY_FLOOR;
-      const upcomingBills = getUpcomingCalendarBillsTotal(14);
-      const projected = Math.round((sav + totals.totalOtherIncome + totals.weeklyInterest - totals.totalSpend - upcomingBills) * 100) / 100;
-      const inDanger = projected < floor;
       const budgetCap = Number(fin.weeklyBudget) > 0 ? Number(fin.weeklyBudget) : DEFAULT_WEEKLY_BUDGET;
-      const overCap = totals.variableSpend > budgetCap;
       const noSpendOn = Boolean(fin.noSpendWeekMode);
+
+      const env = fin.envelopes || { necessities: 170, nonEssentials: 30 };
+      const necCap = Number(env.necessities) >= 0 ? Number(env.necessities) : 170;
+      const baseNonEssCap = Number(env.nonEssentials) >= 0 ? Number(env.nonEssentials) : 30;
+      const necessityCats = new Set(['Groceries', 'Fuel / Transport', 'Health / Fitness', 'Bills / Subscriptions']);
+      let necSpend = 0;
+      let nonEssSpend = 0;
+      Object.entries(totals.byCategory || {}).forEach(([cat, amt]) => {
+        if (necessityCats.has(cat)) necSpend += Number(amt) || 0;
+        else nonEssSpend += Number(amt) || 0;
+      });
+      necSpend = Math.round(necSpend * 100) / 100;
+      nonEssSpend = Math.round(nonEssSpend * 100) / 100;
+
+      const unlockPct = Number(fin.earnUnlockPct) >= 0 ? Number(fin.earnUnlockPct) : DEFAULT_EARN_UNLOCK_PCT;
+      const earnedUnlockAmt = Math.round(((totals.totalOtherIncome * unlockPct) / 100) * 100) / 100;
+      const activeNonEssCap = noSpendOn ? earnedUnlockAmt : baseNonEssCap;
+
+      const overCap = noSpendOn ? (nonEssSpend > earnedUnlockAmt) : (totals.variableSpend > budgetCap);
+
+      // Dynamic Gauge: Weekly Everyday Spend vs Cap (or Non-Essential Spend vs Earned Unlock % when No-Spend is ON)
+      let gaugePct = 0;
+      if (noSpendOn) {
+        gaugePct = earnedUnlockAmt > 0 ? (nonEssSpend / earnedUnlockAmt) * 100 : (nonEssSpend > 0 ? 100 : 0);
+      } else {
+        gaugePct = budgetCap > 0 ? (totals.variableSpend / budgetCap) * 100 : 0;
+      }
+      const clampedGauge = Math.min(100, Math.max(0, gaugePct));
+      const nearLimit = !overCap && gaugePct >= 80;
 
       const capsBtn = document.getElementById('budgetCapsToggleBtn');
       const capsPanel = document.getElementById('budgetCapsEditPanel');
@@ -12183,21 +12788,16 @@
           : 'text-[10px] font-bold px-2 py-0.5 rounded-md border bg-[#181b22] border-[#2a2f3d] text-[#9ca3af] hover:text-white transition-all';
       }
       if (isEditingBudgetCaps) {
-        const envObj = fin.envelopes || { food: 120, fuel: 50, discretionary: 30 };
-        const sfEl = document.getElementById('safetyFloorInput');
         const euEl = document.getElementById('earnUnlockPctInput');
-        const efEl = document.getElementById('envFoodCapInput');
-        const eflEl = document.getElementById('envFuelCapInput');
-        const edEl = document.getElementById('envDiscCapInput');
-        if (sfEl && document.activeElement !== sfEl) sfEl.value = String(floor);
-        if (euEl && document.activeElement !== euEl) euEl.value = String(Number(fin.earnUnlockPct) >= 0 ? Number(fin.earnUnlockPct) : DEFAULT_EARN_UNLOCK_PCT);
-        if (efEl && document.activeElement !== efEl) efEl.value = String(Number(envObj.food) || 0);
-        if (eflEl && document.activeElement !== eflEl) eflEl.value = String(Number(envObj.fuel) || 0);
-        if (edEl && document.activeElement !== edEl) edEl.value = String(Number(envObj.discretionary) || 0);
+        const necEl = document.getElementById('envNecessitiesCapInput');
+        const nonEl = document.getElementById('envNonEssCapInput');
+        if (euEl && document.activeElement !== euEl) euEl.value = String(unlockPct);
+        if (necEl && document.activeElement !== necEl) necEl.value = String(necCap);
+        if (nonEl && document.activeElement !== nonEl) nonEl.value = String(baseNonEssCap);
       }
 
       const streak = computeNoSpendStreakDays();
-      if (streakEl) streakEl.textContent = `🛡️ ${streak} No-Spend`;
+      if (streakEl) streakEl.textContent = `🛡️ ${streak}d No-Spend`;
       if (modeBtn) {
         modeBtn.textContent = noSpendOn ? 'No-Spend: ON' : 'No-Spend: Off';
         modeBtn.className = noSpendOn
@@ -12205,58 +12805,68 @@
           : 'text-[10px] font-extrabold px-2 py-0.5 rounded-md border bg-[#181b22] border-[#2a2f3d] text-[#9ca3af] hover:text-white transition-all shrink-0';
       }
 
-      if (inDanger || overCap) {
+      if (overCap) {
         box.className = 'bg-[#ef4444]/10 border border-[#ef4444]/55 rounded-xl p-3 mb-2.5 transition-colors';
         if (badge) {
-          badge.textContent = inDanger ? 'Plan in Danger' : 'Over Weekly Cap';
+          badge.textContent = noSpendOn ? 'Over Earned Unlock' : 'Over Weekly Cap';
           badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ef4444]/25 text-[#fca5a5] border border-[#ef4444]/55';
         }
         if (barFill) {
           barFill.className = 'h-full bg-[#ef4444] rounded-full transition-all duration-300';
-          barFill.style.width = `${Math.max(12, Math.min(100, (projected / Math.max(1, floor)) * 100))}%`;
+          barFill.style.width = `${Math.max(8, clampedGauge)}%`;
+        }
+      } else if (nearLimit) {
+        box.className = 'bg-[#0f1115] border border-[#f59e0b]/55 rounded-xl p-3 mb-2.5 transition-colors';
+        if (badge) {
+          badge.textContent = noSpendOn ? 'Near Unlock Cap' : 'Near Weekly Cap';
+          badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#fcd34d] border border-[#f59e0b]/45';
+        }
+        if (barFill) {
+          barFill.className = 'h-full bg-[#f59e0b] rounded-full transition-all duration-300';
+          barFill.style.width = `${clampedGauge}%`;
         }
       } else {
         box.className = 'bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-3 mb-2.5 transition-colors';
         if (badge) {
-          badge.textContent = 'Runway Safe ✓';
+          badge.textContent = noSpendOn ? 'Earn-to-Spend ✓' : 'On Track ✓';
           badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35';
         }
         if (barFill) {
           barFill.className = 'h-full bg-[#10b981] rounded-full transition-all duration-300';
-          barFill.style.width = `${Math.min(100, Math.max(15, floor > 0 ? (projected / (floor * 1.5)) * 100 : 100))}%`;
+          barFill.style.width = `${clampedGauge}%`;
         }
       }
 
       if (detailEl) {
-        detailEl.textContent = `14d Proj: $${projected.toFixed(0)} (Bills -$${upcomingBills.toFixed(0)} • Floor $${floor.toFixed(0)})`;
+        if (noSpendOn) {
+          detailEl.textContent = `Earned Unlock (${unlockPct}%): $${earnedUnlockAmt.toFixed(0)} available`;
+        } else {
+          detailEl.textContent = `Everyday Cap: $${totals.variableSpend.toFixed(0)} / $${budgetCap.toFixed(0)} (${Math.round(gaugePct)}%)`;
+        }
       }
       if (unlockEl) {
         if (noSpendOn) {
-          const pct = Number(fin.earnUnlockPct) >= 0 ? Number(fin.earnUnlockPct) : DEFAULT_EARN_UNLOCK_PCT;
-          const unlocked = Math.round(((totals.totalOtherIncome * pct) / 100) * 100) / 100;
-          unlockEl.textContent = `Unlocked: $${unlocked.toFixed(0)} (${pct}% earned)`;
+          unlockEl.textContent = `Non-Ess: $${nonEssSpend.toFixed(0)} / $${earnedUnlockAmt.toFixed(0)}`;
+          unlockEl.className = 'font-bold text-[#93c5fd]';
         } else {
-          unlockEl.textContent = '';
+          const left = budgetCap - totals.variableSpend;
+          unlockEl.textContent = left >= 0 ? `$${left.toFixed(0)} left` : `$${Math.abs(left).toFixed(0)} over`;
+          unlockEl.className = left >= 0 ? 'font-bold text-[#10b981]' : 'font-bold text-[#fca5a5]';
         }
       }
 
       if (envRow) {
-        const env = fin.envelopes || { food: 120, fuel: 50, discretionary: 30 };
-        const foodSpend = Number(totals.byCategory?.['Groceries']) || 0;
-        const fuelSpend = Number(totals.byCategory?.['Fuel / Transport']) || 0;
-        const discSpend = Math.max(0, totals.variableSpend - foodSpend - fuelSpend);
         const makeEnv = (lbl, spent, cap) => {
           const left = cap - spent;
           const over = left < 0;
-          return `<div class="bg-[#181b22] border ${over ? 'border-[#ef4444]/50' : 'border-[#2a2f3d]'} rounded-lg px-2 py-1 text-center">
-            <span class="block text-[#9ca3af] font-bold">${lbl}</span>
+          return `<div class="bg-[#181b22] border ${over ? 'border-[#ef4444]/50' : 'border-[#2a2f3d]'} rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-1">
+            <span class="text-[#9ca3af] font-bold">${lbl}</span>
             <span class="font-extrabold ${over ? 'text-[#fca5a5]' : 'text-white'}">${over ? '-' : ''}$${Math.abs(left).toFixed(0)} left</span>
           </div>`;
         };
         envRow.innerHTML =
-          makeEnv('Food', foodSpend, Number(env.food) || 120) +
-          makeEnv('Fuel', fuelSpend, Number(env.fuel) || 50) +
-          makeEnv('Fun', discSpend, noSpendOn ? Math.round((totals.totalOtherIncome * (Number(fin.earnUnlockPct) || DEFAULT_EARN_UNLOCK_PCT)) / 100) : (Number(env.discretionary) || 30));
+          makeEnv('Necessities', necSpend, necCap) +
+          makeEnv('Non-Essentials', nonEssSpend, activeNonEssCap);
       }
     }
 
@@ -12276,23 +12886,26 @@
       const totals = computeWeeklyFinanceTotals();
       document.getElementById('dailyInterestSub').textContent = `$${totals.dailyInterest.toFixed(2)}/day • $${totals.weeklyInterest.toFixed(2)}/wk`;
       renderBudgetRunwayAndNoSpend(totals);
-      document.getElementById('weeklyInterestDisplay').textContent = `$${totals.weeklyInterest.toFixed(2)}`;
-      document.getElementById('dailyInterestCardSub').textContent = `$${totals.dailyInterest.toFixed(2)}/day`;
+      const combinedWeeklyIncome = Math.round((totals.totalOtherIncome + totals.weeklyInterest) * 100) / 100;
       document.getElementById('weeklySpendTotal').textContent = `$${totals.totalSpend.toFixed(2)}`;
-      document.getElementById('weeklyOtherIncomeTotal').textContent = `$${totals.totalOtherIncome.toFixed(2)}`;
+      document.getElementById('weeklyOtherIncomeTotal').textContent = `$${combinedWeeklyIncome.toFixed(2)}`;
+      const earnedOnlyEl = document.getElementById('weeklyEarnedOnlyDisplay');
+      if (earnedOnlyEl) earnedOnlyEl.textContent = `$${totals.totalOtherIncome.toFixed(2)}`;
+      const wkIntEl = document.getElementById('weeklyInterestDisplay');
+      if (wkIntEl) wkIntEl.textContent = `$${totals.weeklyInterest.toFixed(2)} ($${totals.dailyInterest.toFixed(2)}/d)`;
 
       const dedSubEl = document.getElementById('weeklyDeductibleSub');
       if (dedSubEl) {
         dedSubEl.textContent = `Tax $${totals.deductibleTotal.toFixed(2)}`;
         dedSubEl.className = totals.deductibleTotal > 0
-          ? 'text-[9px] font-bold text-[#10b981] block mt-1 tabular-nums'
-          : 'text-[9px] text-[#6b7280] block mt-1 tabular-nums';
+          ? 'text-[9px] font-bold text-[#10b981] tabular-nums'
+          : 'text-[9px] text-[#6b7280] tabular-nums';
       }
 
       const splitSubEl = document.getElementById('weeklySpendSplitSub');
       if (splitSubEl) {
         if (totals.fixedSpend > 0) {
-          splitSubEl.textContent = `Var $${totals.variableSpend.toFixed(0)} • Fix $${totals.fixedSpend.toFixed(0)}`;
+          splitSubEl.textContent = `Everyday $${totals.variableSpend.toFixed(0)} • Bills $${totals.fixedSpend.toFixed(0)}`;
           splitSubEl.classList.remove('hidden');
         } else {
           splitSubEl.classList.add('hidden');
@@ -12416,13 +13029,13 @@
                       ? `<button
                           type="button"
                           onclick="toggleTransactionCostType('${safeTxId}')"
-                          title="Tap to toggle Variable vs Fixed"
+                          title="Tap to toggle Everyday vs Bill"
                           class="text-[9px] font-extrabold px-1.5 py-0.5 rounded border transition-all active:scale-95 ${
                             isFixed
                               ? 'bg-[#8b5cf6]/20 text-[#c4b5fd] border-[#8b5cf6]/45'
                               : 'bg-[#0f1115] text-[#9ca3af] border-[#2a2f3d] hover:text-white'
                           }"
-                        >${isFixed ? 'Fixed' : 'Var'}</button>
+                        >${isFixed ? 'Bill' : 'Everyday'}</button>
                         <button
                           type="button"
                           onclick="toggleTransactionTax('${safeTxId}')"
@@ -12899,9 +13512,12 @@
     function addWeeklyRhythm() {
       const labelEl = document.getElementById('newRhythmLabelInput');
       const targetEl = document.getElementById('newRhythmTargetInput');
+      const dayEl = document.getElementById('newRhythmDaySelect');
       const label = String(labelEl?.value || '').trim();
       if (!label) return;
       const target = Math.max(1, Math.min(7, Math.round(Number(targetEl?.value) || 1)));
+      const focusDay = dayEl && DAYS.some((d) => d.key === dayEl.value) ? dayEl.value : '';
+      const dayIdx = focusDay ? DAYS.findIndex((d) => d.key === focusDay) : 4;
       if (!Array.isArray(appState.weeklyRhythms)) appState.weeklyRhythms = [];
       const nowTs = Date.now();
       appState.weeklyRhythms.push({
@@ -12910,8 +13526,8 @@
         icon: newRhythmIcon || '✨',
         target,
         count: 0,
-        nudgeFromDay: 4,
-        focusDay: '',
+        nudgeFromDay: dayIdx >= 0 ? dayIdx : 4,
+        focusDay,
         nudgeOnSun: false,
         focusTag: '',
         order: appState.weeklyRhythms.length,
@@ -12920,6 +13536,7 @@
       appState.rhythmOrderUpdatedAt = nowTs;
       if (labelEl) labelEl.value = '';
       if (targetEl) targetEl.value = '1';
+      if (dayEl) dayEl.value = '';
       newRhythmIcon = '✨';
       openRhythmEmojiPickerId = null;
       saveState();
@@ -12952,6 +13569,15 @@
         const ic = String(value || '').trim();
         if (!ic) return;
         item.icon = ic;
+      } else if (field === 'focusDay') {
+        const cleanDay = DAYS.some((d) => d.key === value) ? String(value) : '';
+        item.focusDay = cleanDay;
+        if (cleanDay) {
+          item.nudgeFromDay = Math.max(0, DAYS.findIndex((d) => d.key === cleanDay));
+          item.nudgeOnSun = false;
+        } else {
+          item.nudgeFromDay = 3;
+        }
       }
       item.updatedAt = Date.now();
       saveState();
@@ -13182,6 +13808,15 @@
                 class="flex-1 min-w-0 bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-2 py-1 text-xs font-semibold text-white"
               />
               <div class="flex items-center gap-1 shrink-0">
+                <select
+                  aria-label="Scheduled day for ${escapeHtml(r.label)}"
+                  title="Scheduled day"
+                  onchange="updateWeeklyRhythmField('${safeId}', 'focusDay', this.value)"
+                  class="bg-[#181b22] border border-[#2a2f3d] focus:border-[#3b82f6] focus:outline-none rounded-lg px-1 py-1 text-[10px] font-bold text-[#93c5fd]"
+                >
+                  <option value="" ${!r.focusDay ? 'selected' : ''}>Any</option>
+                  ${DAYS.map((d) => `<option value="${d.key}" ${r.focusDay === d.key ? 'selected' : ''}>${d.short}</option>`).join('')}
+                </select>
                 <input
                   type="number"
                   min="1"
@@ -13225,22 +13860,29 @@
           return;
         }
 
-        const isFocusDay = Boolean(r.focusDay && (selectedDay === r.focusDay || todayKey === r.focusDay));
+        const focusDayObj = r.focusDay ? DAYS.find((d) => d.key === r.focusDay) : null;
+        const focusDayIdx = focusDayObj ? DAYS.findIndex((d) => d.key === focusDayObj.key) : -1;
+        const isFocusDay = Boolean(focusDayObj && (selectedDay === focusDayObj.key || todayKey === focusDayObj.key));
+        const isPastFocusDay = Boolean(focusDayObj && !isDone && focusDayIdx >= 0 && refIdx > focusDayIdx);
         const isSunOverdue = Boolean(r.nudgeOnSun && !isDone && (selectedDay === 'SUN' || todayKey === 'SUN'));
-        const photoHrsThisWeek = r.focusTag ? getWeeklyHoursForStudyCategory(r.focusTag) : 0;
-        const isBehindPace = !isDone && !r.focusDay && refIdx >= (Number(r.nudgeFromDay) || 3) && (r.focusTag ? photoHrsThisWeek === 0 : true);
+        const activeStudyCats = getStudyCategories();
+        const hasValidFocusTag = Boolean(r.focusTag && activeStudyCats.includes(r.focusTag));
+        const photoHrsThisWeek = hasValidFocusTag ? getWeeklyHoursForStudyCategory(r.focusTag) : 0;
+        const isBehindPace = !isDone && !r.focusDay && refIdx >= (Number(r.nudgeFromDay) || 3) && (hasValidFocusTag ? photoHrsThisWeek === 0 : true);
 
         let reminderPill = '';
         if (isDone) {
           reminderPill = '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#10b981]/20 text-[#10b981] border border-[#10b981]/35">Done ✓</span>';
         } else if (isFocusDay) {
-          reminderPill = '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#3b82f6]/20 text-[#93c5fd] border border-[#3b82f6]/45">Today • Sat</span>';
-        } else if (isSunOverdue) {
-          reminderPill = '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#fcd34d] border border-[#f59e0b]/45">Catch up Sun</span>';
+          reminderPill = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#3b82f6]/20 text-[#93c5fd] border border-[#3b82f6]/45">Today • ${escapeHtml(focusDayObj.short)}</span>`;
+        } else if (isPastFocusDay || isSunOverdue) {
+          reminderPill = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#fcd34d] border border-[#f59e0b]/45">Catch up (${escapeHtml(focusDayObj ? focusDayObj.short : 'Sun')})</span>`;
+        } else if (focusDayObj) {
+          reminderPill = `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#181b22] text-[#9ca3af] border border-[#2a2f3d]">${escapeHtml(focusDayObj.short)}</span>`;
         } else if (isBehindPace) {
           const left = target - count;
           reminderPill = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#fcd34d] border border-[#f59e0b]/45">${left} left this wk</span>`;
-        } else if (r.focusTag && photoHrsThisWeek > 0) {
+        } else if (hasValidFocusTag && photoHrsThisWeek > 0) {
           reminderPill = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#3b82f6]/15 text-[#93c5fd] border border-[#3b82f6]/35">${formatStudyShortDuration(photoHrsThisWeek)} logged</span>`;
         }
 
@@ -13250,7 +13892,7 @@
             ? 'bg-[#10b981]/12 border-[#10b981]/45'
             : isFocusDay
             ? 'bg-[#3b82f6]/12 border-[#3b82f6]/55'
-            : isSunOverdue || isBehindPace
+            : isPastFocusDay || isSunOverdue || isBehindPace
             ? 'bg-[#f59e0b]/10 border-[#f59e0b]/45'
             : 'bg-[#0f1115] border-[#2a2f3d]'
         }`;
@@ -13291,16 +13933,7 @@
           `;
         }
 
-        const focusBtnHtml = r.focusTag
-          ? `<button
-              type="button"
-              onclick="focusStudyCategoryFromRhythm('${escapeHtml(r.focusTag)}')"
-              title="Switch Focus Tracker to ${escapeHtml(r.focusTag)}"
-              class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/45 text-[#93c5fd] hover:text-white transition-all active:scale-95 shrink-0"
-            >
-              ▶ Focus
-            </button>`
-          : '';
+        const focusBtnHtml = '';
 
         row.innerHTML = `
           <div class="flex items-center justify-between gap-2">
@@ -13404,6 +14037,44 @@
       showToast(`Moved ${rolled.length} tasks to Master List`);
     }
 
+    function getSliderTrackBg() {
+      return currentThemeMode === 'light' ? '#cbd5e1' : '#181b22';
+    }
+
+    function applyThemeMode(mode) {
+      currentThemeMode = mode === 'light' ? 'light' : 'dark';
+      const root = document.documentElement;
+      if (root) {
+        root.classList.toggle('light-theme', currentThemeMode === 'light');
+        root.classList.toggle('dark', currentThemeMode !== 'light');
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', currentThemeMode === 'light' ? '#f3f5f8' : '#0f1115');
+      const lbl = document.getElementById('themeModeLabel');
+      const darkBtn = document.getElementById('themeBtnDark');
+      const lightBtn = document.getElementById('themeBtnLight');
+      if (lbl) lbl.textContent = currentThemeMode === 'light' ? 'Light Mode' : 'Dark Mode';
+      if (darkBtn && lightBtn) {
+        if (currentThemeMode === 'light') {
+          lightBtn.className = 'px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-[#3b82f6] text-white transition-all';
+          darkBtn.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all';
+        } else {
+          darkBtn.className = 'px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-[#3b82f6] text-white transition-all';
+          lightBtn.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all';
+        }
+      }
+    }
+
+    function setThemeMode(mode) {
+      applyThemeMode(mode);
+      saveUiPrefs();
+      if (appState) {
+        renderWaterTracker();
+        renderStudyTracker();
+      }
+      showToast(currentThemeMode === 'light' ? 'Light mode enabled ☀️' : 'Dark mode enabled 🌙');
+    }
+
     function loadUiPrefs() {
       try {
         const raw = localStorage.getItem(UI_PREFS_KEY);
@@ -13412,14 +14083,22 @@
           if (parsed && typeof parsed === 'object') {
             collapsedSections.master = Boolean(parsed.master);
             collapsedSections.timeline = Boolean(parsed.timeline);
+            if (parsed.theme === 'light' || parsed.theme === 'dark') {
+              currentThemeMode = parsed.theme;
+            }
           }
         }
       } catch (e) {}
+      applyThemeMode(currentThemeMode);
     }
 
     function saveUiPrefs() {
       try {
-        localStorage.setItem(UI_PREFS_KEY, JSON.stringify(collapsedSections));
+        localStorage.setItem(UI_PREFS_KEY, JSON.stringify({
+          master: Boolean(collapsedSections.master),
+          timeline: Boolean(collapsedSections.timeline),
+          theme: currentThemeMode,
+        }));
       } catch (e) {}
     }
 
@@ -13447,12 +14126,15 @@
     }
 
     function renderAll() {
+      refreshWeekDays();
       const promotedCount = promoteDatedMasterTodosToCurrentWeek();
       if (promotedCount > 0 && !isApplyingRemoteUpdate) {
         saveState();
       }
       const dayObj = DAYS.find((d) => d.key === selectedDay) || DAYS[6];
       document.getElementById('activeDaySubtitle').textContent = `${dayObj.full}, ${dayObj.dateHint} • Week Overview`;
+      const backTodayBtn = document.getElementById('backToTodayBtn');
+      if (backTodayBtn) backTodayBtn.classList.toggle('hidden', selectedDay === getTodayDayKey());
       applyCollapsedSectionVisuals();
       updateReportResetButtonVisuals();
       renderDayTabs();
@@ -13463,7 +14145,7 @@
       renderFinance();
       renderBody();
       renderTimeline();
-      if (timelineViewMode === 'calendar') renderTimelineCalendar();
+      setTimelineViewMode(timelineViewMode);
     }
 
     // Timeline Roadmap Actions & Rendering
@@ -13489,6 +14171,7 @@
         if (actionsCol) actionsCol.classList.add('hidden');
       }
       renderTimeline();
+      if (timelineViewMode === 'calendar') renderTimelineCalendar();
     }
 
     function setActiveTimelineWeek(id) {
@@ -13575,15 +14258,23 @@
     }
 
     function deleteTimelineRow(id) {
-      if (!Array.isArray(appState.deletedTimeline)) appState.deletedTimeline = [];
       const targetId = String(id);
+      const row = (appState.timeline || []).find((r) => String(r.id) === targetId);
+      const rowDesc = row
+        ? `Week ${row.calWk || ''}${row.weekLabel ? ` (${row.weekLabel})` : ''}${row.milestone ? ` — ${row.milestone}` : ''}`.trim()
+        : 'this week';
+      const ok = window.confirm(`Delete ${rowDesc} from Calendar & Roadmap?`);
+      if (!ok) return;
+
+      if (!Array.isArray(appState.deletedTimeline)) appState.deletedTimeline = [];
       if (!appState.deletedTimeline.includes(targetId)) {
         appState.deletedTimeline.push(targetId);
       }
       appState.timeline = appState.timeline.filter((r) => String(r.id) !== targetId);
       saveState();
       renderTimeline();
-      showToast('Timeline row deleted');
+      if (timelineViewMode === 'calendar') renderTimelineCalendar();
+      showToast('Week deleted');
     }
 
     function advanceActiveTimelineWeek(steps = 1) {
@@ -14030,6 +14721,7 @@
               <div class="flex items-center gap-2 shrink-0 text-[10px] font-bold">
                 ${row.payday ? '<span class="text-[#10b981]">💵 Payday</span>' : ''}
                 ${row.targetWt ? `<span class="text-[#9ca3af] tabular-nums">🎯 ${escapeHtml(row.targetWt)}</span>` : ''}
+                ${isEditingTimeline ? `<button type="button" onclick="deleteTimelineRow('${escapeHtml(String(row.id))}')" title="Delete week" aria-label="Delete week" class="w-5 h-5 rounded bg-[#ef4444]/15 hover:bg-[#ef4444]/25 border border-[#ef4444]/40 text-[#fca5a5] font-extrabold flex items-center justify-center">×</button>` : ''}
               </div>
             </div>
             <div class="grid grid-cols-2 grid-rows-4 grid-flow-col sm:grid-cols-7 sm:grid-rows-1 sm:grid-flow-row gap-1.5">${cellsHtml}</div>
@@ -14085,7 +14777,10 @@
             const safeBid = escapeHtml(b.id);
             return `
             <div class="flex items-center justify-between gap-2 ${isPaid ? 'bg-[#10b981]/10 border-[#10b981]/40' : 'bg-[#181b22] border-[#2a2f3d]'} border rounded-lg px-2.5 py-1.5 text-xs">
-              <span class="font-semibold truncate ${isPaid ? 'line-through text-[#9ca3af]' : 'text-white'}">${escapeHtml(b.label)}</span>
+              <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                <span class="font-semibold truncate ${isPaid ? 'line-through text-[#9ca3af]' : 'text-white'}">${escapeHtml(b.label)}</span>
+                ${b.repeat === 'fortnightly' ? '<span class="text-[8px] font-extrabold px-1 py-0.5 rounded bg-[#3b82f6]/15 text-[#93c5fd] border border-[#3b82f6]/35 shrink-0">↻ 2wk</span>' : b.repeat === 'monthly' ? '<span class="text-[8px] font-extrabold px-1 py-0.5 rounded bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/35 shrink-0">↻ 1mo</span>' : ''}
+              </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="font-extrabold tabular-nums ${isPaid ? 'text-[#10b981]' : 'text-[#fca5a5]'}">$${Number(b.amount || 0).toFixed(2)}</span>
                 <button
@@ -14141,21 +14836,39 @@
       upsertCalendarDayEntry(activeCalendarDayDate, (e) => { e.note = String(val || '').trim(); });
     }
 
+    function addMonthsToIso(isoDate, monthsToAdd = 1) {
+      const [y, m, d] = String(isoDate || '').split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1 + monthsToAdd, d || 1);
+      const expectedMonth = (((m || 1) - 1 + monthsToAdd) % 12 + 12) % 12;
+      if (dt.getMonth() !== expectedMonth) {
+        dt.setDate(0);
+      }
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
     function addCalendarDayBill() {
       if (!activeCalendarDayDate) return;
       const lblEl = document.getElementById('calDayNewBillLabel');
       const amtEl = document.getElementById('calDayNewBillAmount');
+      const repEl = document.getElementById('calDayNewBillRepeat');
       const label = String(lblEl?.value || '').trim();
       const amount = parseFloat(amtEl?.value || '');
+      const repeat = repEl && ['fortnightly', 'monthly'].includes(repEl.value) ? repEl.value : 'once';
       if (!label || isNaN(amount) || amount <= 0) {
         showToast('Enter bill label and dollar amount');
         return;
       }
       upsertCalendarDayEntry(activeCalendarDayDate, (e) => {
-        e.bills.push({ id: 'bill_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), label, amount: Math.round(amount * 100) / 100 });
+        e.bills.push({
+          id: 'bill_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          label,
+          amount: Math.round(amount * 100) / 100,
+          repeat,
+        });
       });
       if (lblEl) lblEl.value = '';
       if (amtEl) amtEl.value = '';
+      if (repEl) repEl.value = 'once';
     }
 
     function deleteCalendarDayBill(billId) {
@@ -14192,6 +14905,22 @@
           taxDeductible: false,
         });
         appState.finance.creditCardUsed = Math.round(((Number(appState.finance.creditCardUsed) || 0) + amt) * 100) / 100;
+        let nextIso = '';
+        if (bill.repeat === 'fortnightly' || bill.repeat === 'monthly') {
+          nextIso = bill.repeat === 'fortnightly' ? addDaysToIso(activeCalendarDayDate, 14) : addMonthsToIso(activeCalendarDayDate, 1);
+          const nextEntry = getCalendarDayEntry(nextIso);
+          const alreadyExists = (nextEntry.bills || []).some((x) => x.label === bill.label && Number(x.amount) === amt);
+          if (!alreadyExists) {
+            upsertCalendarDayEntry(nextIso, (ne) => {
+              ne.bills.push({
+                id: 'bill_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                label: bill.label,
+                amount: amt,
+                repeat: bill.repeat,
+              });
+            });
+          }
+        }
         upsertCalendarDayEntry(activeCalendarDayDate, (e) => {
           const target = e.bills.find((b) => String(b.id) === String(billId));
           if (target) {
@@ -14200,7 +14929,7 @@
             target.paidDayKey = targetDayKey;
           }
         });
-        showToast(`Logged "${bill.label}" ($${amt.toFixed(2)}) to ${targetDayKey} Fixed expenses ✓`);
+        showToast(nextIso ? `Logged "${bill.label}" to ${targetDayKey} Bills • Next: ${formatShortDateLabel(nextIso)}` : `Logged "${bill.label}" ($${amt.toFixed(2)}) to ${targetDayKey} Bills ✓`);
       } else {
         const oldTxId = String(bill.paidTxId || '');
         if (oldTxId) {
@@ -14332,27 +15061,59 @@
       return d ? { scope: 'daily', dayKey: d.dayKey, task: d.todo } : null;
     }
 
+    let detailsMiniCalYear = new Date().getFullYear();
+    let detailsMiniCalMonth = new Date().getMonth(); // 0-11
+    let activeDetailsSelectedDate = '';
+
+    function updateActiveDetailsTaskTitle(val, immediate = true) {
+      if (!activeDetailsTaskId) return;
+      const found = findTaskByScope(activeDetailsTaskId, activeDetailsTaskScope);
+      if (!found) return;
+      const trimmed = String(val || '').trim();
+      if (immediate && !trimmed) return;
+      found.task.text = immediate ? trimmed : String(val || '');
+      found.task.updatedAt = Date.now();
+      if (immediate) {
+        clearTimeout(debouncedInputSaveTimer);
+        debouncedInputSaveTimer = null;
+        saveState();
+        renderTodos();
+        renderMasterTodos();
+        if (timelineViewMode === 'calendar') renderTimelineCalendar();
+      } else {
+        scheduleDebouncedStateSave();
+      }
+    }
+
     function openTaskDetailsModal(taskId, scope = 'daily') {
       const found = findTaskByScope(taskId, scope);
       if (!found) return;
       activeDetailsTaskId = String(taskId);
       activeDetailsTaskScope = found.scope;
 
-      const titleEl = document.getElementById('taskDetailsTitle');
+      const titleIn = document.getElementById('taskDetailsTitleInput');
       const subEl = document.getElementById('taskDetailsScopeSub');
-      const dateEl = document.getElementById('taskDetailsDateInput');
       const imgStatusEl = document.getElementById('taskDetailsImageStatus');
       const viewBtn = document.getElementById('taskDetailsViewImgBtn');
       const masterWrap = document.getElementById('taskDetailsMasterActionWrap');
       const modal = document.getElementById('taskDetailsModal');
 
-      if (titleEl) titleEl.textContent = found.task.text || 'Task Details';
+      if (titleIn) titleIn.value = found.task.text || '';
       if (subEl) subEl.textContent = found.scope === 'master' ? 'Master List backlog task' : `Daily To-Do (${found.dayKey})`;
-      if (dateEl) {
-        const monIso = getMondayStampForDate(new Date());
-        const dayIdx = found.scope === 'daily' ? Math.max(0, DAYS.findIndex((d) => d.key === found.dayKey)) : 0;
-        dateEl.value = found.task.dueDate || (found.scope === 'daily' ? addDaysToIso(monIso, dayIdx) : '');
+
+      const monIso = getMondayStampForDate(new Date());
+      const dayIdx = found.scope === 'daily' ? Math.max(0, DAYS.findIndex((d) => d.key === found.dayKey)) : 0;
+      activeDetailsSelectedDate = found.task.dueDate || (found.scope === 'daily' ? addDaysToIso(monIso, dayIdx) : '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(activeDetailsSelectedDate)) {
+        const [y, m] = activeDetailsSelectedDate.split('-').map(Number);
+        detailsMiniCalYear = y;
+        detailsMiniCalMonth = Math.max(0, Math.min(11, (m || 1) - 1));
+      } else {
+        const now = new Date();
+        detailsMiniCalYear = now.getFullYear();
+        detailsMiniCalMonth = now.getMonth();
       }
+
       const hasImg = Boolean(found.task.imagePath);
       if (imgStatusEl) imgStatusEl.textContent = hasImg ? 'Image attached (private bucket)' : 'No image attached';
       if (viewBtn) viewBtn.classList.toggle('hidden', !hasImg);
@@ -14372,41 +15133,19 @@
           >${d.short}</button>`;
         }).join('');
       }
-      const miniCal = document.getElementById('taskDetailsMiniCalPopup');
-      if (miniCal) miniCal.classList.add('hidden');
+      renderTaskDetailsMiniCal();
       if (masterWrap) masterWrap.classList.toggle('hidden', found.scope !== 'daily');
       if (modal) modal.classList.remove('hidden');
     }
 
     function closeTaskDetailsModal() {
+      const titleIn = document.getElementById('taskDetailsTitleInput');
+      if (titleIn && activeDetailsTaskId) {
+        updateActiveDetailsTaskTitle(titleIn.value, true);
+      }
       activeDetailsTaskId = '';
-      const miniCal = document.getElementById('taskDetailsMiniCalPopup');
-      if (miniCal) miniCal.classList.add('hidden');
       const modal = document.getElementById('taskDetailsModal');
       if (modal) modal.classList.add('hidden');
-    }
-
-    let detailsMiniCalYear = new Date().getFullYear();
-    let detailsMiniCalMonth = new Date().getMonth(); // 0-11
-
-    function openTaskDetailsCalendarPopup() {
-      const popup = document.getElementById('taskDetailsMiniCalPopup');
-      if (!popup) return;
-      const dateEl = document.getElementById('taskDetailsDateInput');
-      const curVal = String(dateEl?.value || '').trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(curVal)) {
-        const [y, m] = curVal.split('-').map(Number);
-        detailsMiniCalYear = y;
-        detailsMiniCalMonth = Math.max(0, Math.min(11, (m || 1) - 1));
-      } else {
-        const now = new Date();
-        detailsMiniCalYear = now.getFullYear();
-        detailsMiniCalMonth = now.getMonth();
-      }
-      popup.classList.toggle('hidden');
-      if (!popup.classList.contains('hidden')) {
-        renderTaskDetailsMiniCal();
-      }
     }
 
     function shiftDetailsMiniCalMonth(delta) {
@@ -14417,11 +15156,8 @@
     }
 
     function selectDetailsMiniCalDate(isoDate) {
-      const dateEl = document.getElementById('taskDetailsDateInput');
-      if (dateEl) dateEl.value = isoDate;
-      const popup = document.getElementById('taskDetailsMiniCalPopup');
-      if (popup) popup.classList.add('hidden');
-      applyTaskDetailsDateRoute();
+      activeDetailsSelectedDate = isoDate;
+      applyTaskDetailsDateRoute(isoDate);
     }
 
     function renderTaskDetailsMiniCal() {
@@ -14440,7 +15176,7 @@
       const todayIso = getLocalDateStamp(0);
       const monIso = getMondayStampForDate(new Date());
       const sunIso = addDaysToIso(monIso, 6);
-      const selectedVal = String(document.getElementById('taskDetailsDateInput')?.value || '').trim();
+      const selectedVal = activeDetailsSelectedDate;
 
       const cells = [];
       for (let i = 0; i < leadingBlanks; i++) {
@@ -14511,8 +15247,8 @@
       }
     }
 
-    function applyTaskDetailsDateRoute() {
-      const dateVal = String(document.getElementById('taskDetailsDateInput')?.value || '').trim();
+    function applyTaskDetailsDateRoute(overrideDate = null) {
+      const dateVal = String(overrideDate || activeDetailsSelectedDate || '').trim();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
         showToast('Pick a valid date first');
         return;
@@ -14905,17 +15641,41 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function triggerActiveToastAction() {
+      const fn = activeToastActionFn;
+      activeToastActionFn = null;
+      const toast = document.getElementById('toast');
+      if (toast) {
+        toast.classList.remove('opacity-100', 'pointer-events-auto');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }
+      clearTimeout(toastTimer);
+      if (typeof fn === 'function') fn();
+    }
+
+    function showToast(msg, actionLabel = '', actionFn = null, durationMs = 0) {
       const toast = document.getElementById('toast');
       if (!toast) return;
-      toast.textContent = msg;
+      activeToastActionFn = typeof actionFn === 'function' ? actionFn : null;
+      const hasAction = Boolean(actionLabel && activeToastActionFn);
+      if (hasAction) {
+        toast.innerHTML = `<span class="truncate">${escapeHtml(msg)}</span><button type="button" onclick="triggerActiveToastAction()" class="px-2.5 py-1 rounded-lg bg-[#3b82f6] hover:bg-[#2563eb] active:scale-95 text-white text-[11px] font-extrabold shrink-0 transition-all">${escapeHtml(actionLabel)}</button>`;
+        toast.classList.remove('pointer-events-none');
+        toast.classList.add('pointer-events-auto');
+      } else {
+        toast.textContent = msg;
+        toast.classList.remove('pointer-events-auto');
+        toast.classList.add('pointer-events-none');
+      }
       toast.classList.remove('opacity-0');
       toast.classList.add('opacity-100');
       clearTimeout(toastTimer);
+      const ms = durationMs > 0 ? durationMs : (hasAction ? 5200 : 2200);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2200);
+        activeToastActionFn = null;
+        toast.classList.remove('opacity-100', 'pointer-events-auto');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, ms);
     }
 
     function handleReportOrResetClick() {
@@ -14978,22 +15738,29 @@
         );
       } catch (e) {}
 
-      // 2. Archive Weekly Cash Flow into finance.monthlyHistory
+      // 2. Archive Weekly Cash Flow into finance.monthlyHistory using locked activeWeekStart + Duplicate Guard
+      const archivedWeekStart = getActiveWeekMondayIso();
+      const archivedLabel = formatWeekLabelFromMonday(archivedWeekStart);
+      const monthKey = archivedWeekStart.slice(0, 7);
       const totals = computeWeeklyFinanceTotals();
       if (!Array.isArray(appState.finance.monthlyHistory)) appState.finance.monthlyHistory = [];
-      const monthKey = getLocalDateStamp(0).slice(0, 7);
       const itemizedTxs = [];
       DAYS.forEach((d) => {
         (appState.finance?.transactions?.[d.key] || []).forEach((tx) => {
           itemizedTxs.push({ day: d.short, type: tx.type, note: tx.note, amount: Number(tx.amount) || 0, category: tx.category || 'Other', costType: tx.costType || 'variable', taxDeductible: Boolean(tx.taxDeductible) });
         });
       });
-      appState.finance.monthlyHistory.push({
-        id: 'wk_' + nowTs,
+      const existingArchIdx = appState.finance.monthlyHistory.findIndex(
+        (w) => (w.weekStart && w.weekStart === archivedWeekStart) || (w.weekLabel === archivedLabel && w.monthKey === monthKey)
+      );
+      const hasAnyWeekActivity = itemizedTxs.length > 0 || totals.totalSpend > 0 || totals.totalOtherIncome > 0;
+      const archiveRecord = {
+        id: existingArchIdx >= 0 ? String(appState.finance.monthlyHistory[existingArchIdx].id) : ('wk_' + nowTs),
+        weekStart: archivedWeekStart,
         monthKey,
         fyKey: getAustralianFyKeyForMonth(monthKey),
         calYear: monthKey.slice(0, 4),
-        weekLabel: `${DAYS[0].dateHint} – ${DAYS[6].dateHint}`,
+        weekLabel: archivedLabel,
         spend: totals.totalSpend,
         variableSpend: totals.variableSpend,
         fixedSpend: totals.fixedSpend,
@@ -15005,7 +15772,14 @@
         byIncomeCategory: { ...totals.byIncomeCategory },
         transactions: itemizedTxs,
         archivedAt: nowTs,
-      });
+      };
+      if (existingArchIdx >= 0) {
+        if (hasAnyWeekActivity) {
+          appState.finance.monthlyHistory[existingArchIdx] = archiveRecord;
+        }
+      } else {
+        appState.finance.monthlyHistory.push(archiveRecord);
+      }
 
       // 3. Snapshot habit streaks & missed runs into habitStreakCarryover for Monday continuity
       appState.habitStreakCarryover = computeEndOfWeekHabitCarryover();
@@ -15096,7 +15870,11 @@
         appState.body.forecastWeight = Math.max(30, Math.round((curForecast - 1.0) * 10) / 10);
       }
 
-      // 9. Stamp reset epoch, switch to Monday & push immediately
+      // 9. Advance activeWeekStart to next Monday, stamp reset epoch, switch to Monday & push immediately
+      const calMon = getMondayStampForDate(new Date());
+      const nextWeekMon = addDaysToIso(archivedWeekStart, 7);
+      appState.activeWeekStart = nextWeekMon >= calMon ? nextWeekMon : calMon;
+      refreshWeekDays();
       appState.weekResetAt = nowTs;
       appState.lastRolloverDate = getLocalDateStamp(0);
       isResetWeekArmed = false;
@@ -15109,6 +15887,7 @@
     }
 
     function copySummary(armResetAfterCopy = true) {
+      refreshWeekDays();
       const countdown = getLenaCountdownInfo();
       const totals = computeWeeklyFinanceTotals();
       const budgetCap = Number(appState.finance.weeklyBudget) > 0 ? Number(appState.finance.weeklyBudget) : DEFAULT_WEEKLY_BUDGET;
@@ -15191,11 +15970,12 @@
         ``,
         `=== FOCUS / STUDY SPLIT ===`,
         `Total Focus: ${totalWeekStudy.toFixed(1)} h${studyTagSummaryParts.length > 0 ? ` (${studyTagSummaryParts.join(' | ')})` : ''}`,
+        `Cert IV Nutrition: ${computeCert4NutritionStats().weekLogged.toFixed(1)}h / ${computeCert4NutritionStats().reqPerWeek.toFixed(1)}h wk (${computeCert4NutritionStats().hoursLeft.toFixed(1)}h left • ${computeCert4NutritionStats().doneUnits}/${computeCert4NutritionStats().totalUnits} units)`,
         ...(rhythmSummaryParts.length > 0 ? [``, `=== WEEKLY RHYTHMS ===`, rhythmSummaryParts.join(' | ')] : []),
         ``,
         `=== CASH FLOW & DEDUCTIBLES ===`,
-        `Bankwest $${Number(appState.finance.bankwestBalance).toFixed(2)} @ 5.50% | Interest: $${totals.weeklyInterest.toFixed(2)}/wk ($${totals.dailyInterest.toFixed(2)}/day)`,
-        `Wk Spend: $${totals.totalSpend.toFixed(2)} (Var $${totals.variableSpend.toFixed(2)} vs $${budgetCap.toFixed(0)} cap | Fix $${totals.fixedSpend.toFixed(2)}) | Income: $${totals.totalOtherIncome.toFixed(2)} | Net: ${totals.netWeekly >= 0 ? '+' : '-'}$${Math.abs(totals.netWeekly).toFixed(2)}`,
+        `Bankwest $${Number(appState.finance.bankwestBalance).toFixed(2)} | Wk Income: $${(totals.totalOtherIncome + totals.weeklyInterest).toFixed(2)} (Earned $${totals.totalOtherIncome.toFixed(2)} + Interest $${totals.weeklyInterest.toFixed(2)})`,
+        `Wk Spend: $${totals.totalSpend.toFixed(2)} (Everyday $${totals.variableSpend.toFixed(2)} vs $${budgetCap.toFixed(0)} cap | Bills $${totals.fixedSpend.toFixed(2)}) | Net: ${totals.netWeekly >= 0 ? '+' : '-'}$${Math.abs(totals.netWeekly).toFixed(2)}`,
         `Credit Card: $${cardAvail.toFixed(2)} available ($${cardUsed.toFixed(2)} used)${deductibleTotal > 0 ? ` | Tax Deductible: $${deductibleTotal.toFixed(2)}` : ''}`,
       ];
 
