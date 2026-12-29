@@ -4119,7 +4119,7 @@
     const SUPABASE_URL = 'https://gddmuzdakwcfqsfhcexg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UA9_V_hhjF3PKmHQF88wmg_GIEWMKt_';
     const SYNC_ROW_ID = 'command_centre';
-    const SCHEMA_VERSION = 41;
+    const SCHEMA_VERSION = 42;
     const DEFAULT_PEPPERSTONE_BALANCE = 4062.98;
     const DEFAULT_SUPER_BALANCE = 187444.99;
     const FINANCE_ACCOUNT_META = {
@@ -11602,8 +11602,7 @@
       lines.push(``, `Please review my ${s.tp.fyLabel} tax projection, cash liquidity vs super contribution balance, and sole trader / CGT strategy.`);
 
       const ta = document.createElement('textarea');
-      ta.value = lines.join('
-');
+      ta.value = lines.join('\n');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
