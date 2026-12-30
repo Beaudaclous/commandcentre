@@ -1988,15 +1988,15 @@
       </div>
     </header>
 
-    <!-- Live Cross-App Mission Pulse Strip + St. Petersburg Clock (Read-Only) -->
+    <!-- Live Cross-App Mission Pulse Strip + Russia Clock -->
     <section id="missionPulseBar" class="mb-4 bg-[#181b22] border border-[#2a2f3d] rounded-2xl px-3 py-2 transition-colors" aria-label="Cross-App Mission Pulse">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
         <button
           type="button"
           onclick="toggleMissionPulseDrawer()"
           class="flex flex-wrap items-center gap-2 text-left min-w-0 flex-1"
         >
-          <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-white shrink-0">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
             Mission Pulse
           </span>
@@ -2005,19 +2005,18 @@
             title="Live St. Petersburg time (MSK / UTC+3)"
             class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1115] border border-[#2a2f3d] text-[#93c5fd] tabular-nums shrink-0"
           >
-            🇷🇺 St. Pete —:—
+            🇷🇺 —:—
           </span>
-          <span id="missionPulseInlineSummary" class="text-[10px] font-semibold text-[#9ca3af] truncate tabular-nums">
-            Syncing Launchpads &amp; Field Companion...
-          </span>
+          <span id="missionPulseInlineSummary" class="hidden text-[10px] font-semibold text-[#9ca3af] truncate tabular-nums"></span>
         </button>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 shrink-0">
           <button
+            id="missionPulseRefreshBtn"
             type="button"
             onclick="refreshMissionPulse(true)"
-            title="Refresh cross-app pulse &amp; photography bookings"
+            title="Refresh Mission Pulse &amp; photography bookings"
             aria-label="Refresh Mission Pulse"
-            class="w-6 h-6 rounded-lg bg-[#0f1115] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-bold flex items-center justify-center transition-all active:scale-90"
+            class="hidden w-6 h-6 rounded-lg bg-[#0f1115] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white text-[11px] font-bold items-center justify-center transition-all active:scale-90"
           >
             ↻
           </button>
@@ -2025,9 +2024,13 @@
             id="missionPulseToggleBtn"
             type="button"
             onclick="toggleMissionPulseDrawer()"
-            class="px-2 py-0.5 rounded-lg bg-[#0f1115] hover:bg-[#222630] border border-[#2a2f3d] text-[10px] font-bold text-[#9ca3af] hover:text-white transition-all"
+            title="Expand or collapse Mission Pulse"
+            aria-label="Toggle Mission Pulse"
+            class="w-6 h-6 rounded-lg bg-[#0f1115] hover:bg-[#222630] border border-[#2a2f3d] text-[#9ca3af] hover:text-white flex items-center justify-center transition-all active:scale-90"
           >
-            Expand ▾
+            <svg id="missionPulseChevronSvg" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
           </button>
         </div>
       </div>
@@ -4972,11 +4975,24 @@
     let isAbstudyReminderOpen = false;
     const PHOTO_WORKER_LOCAL_KEY = 'command_centre_photo_worker_v1';
     const MISSION_PULSE_ROW_IDS = [
+      'operation_lena_moore_v1',
       'operation_lena_moore',
       'beaumoore_photography_launchpad',
       'beaumoore_field_companion',
       'beaumoore_fitness_launchpad',
     ];
+    const FITNESS_NDIS_NOW_STEPS = [
+      'Complete NDIS Worker Orientation ("Quality, Safety and You")',
+      'Confirm Active Sole Trader ABN & Tax Sub-Account',
+      'Update Car Insurance to Business Use / Class 3',
+      'Set Up NDIS Public Liability & Indemnity Insurance',
+      'Sign Genuine ABN Subcontractor Agreement with Elevate',
+      'Complete Provide First Aid (HLTAID011) & CPR',
+      'Apply for National Police Check (Code 37)',
+      'Apply for NSW Working With Children Check (Paid)',
+      'Apply for NDIS Worker Screening Check (Paid)',
+    ];
+    const FIELD_COMPANION_ICON_SVG = '<svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#faf8f4" stroke="#9c6e3b" stroke-width="1.6"/><path d="M6 9.5V6.5H9M15 6.5H18V9.5M18 14.5V17.5H15M9 17.5H6V14.5" stroke="#9c6e3b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" stroke="#2e6b55" stroke-width="1.7"/><circle cx="12" cy="12" r="1.2" fill="#9c6e3b"/></svg>';
     let isMissionPulseOpen = false;
     let missionPulseData = {
       loaded: false,
@@ -5972,6 +5988,7 @@
             imagePath: item.imagePath ? String(item.imagePath) : '',
             dueDate: /^\d{4}-\d{2}-\d{2}$/.test(String(item.dueDate || '')) ? String(item.dueDate) : '',
             subtasks: cleanSubs,
+            missionRef: item.missionRef && typeof item.missionRef === 'object' && item.missionRef.rowId ? { ...item.missionRef } : null,
             order: typeof item.order === 'number' && !isNaN(item.order) ? item.order : cleanTodos[location].length,
             updatedAt: Number(item.updatedAt) || 0,
             locationUpdatedAt: Number(item.locationUpdatedAt) || 0,
@@ -6302,6 +6319,7 @@
               imagePath: t.imagePath ? String(t.imagePath) : '',
               dueDate: /^\d{4}-\d{2}-\d{2}$/.test(String(t.dueDate || '')) ? String(t.dueDate) : '',
               subtasks: normalizeSubtasks(t.subtasks),
+              missionRef: t.missionRef && typeof t.missionRef === 'object' && t.missionRef.rowId ? { ...t.missionRef } : null,
               order: typeof t.order === 'number' && !isNaN(t.order) ? t.order : idx,
               updatedAt: Number(t.updatedAt) || 0,
               locationUpdatedAt: Number(t.locationUpdatedAt) || 0,
@@ -10591,6 +10609,9 @@
       sortTodosArray(list);
       saveState();
       renderTodos();
+      if (item.missionRef && item.missionRef.rowId) {
+        syncMissionRefCompletion(item.missionRef, item.done);
+      }
     }
 
     function toggleTodoNotDone(todoId, event) {
@@ -22845,7 +22866,7 @@
 
 
     // =========================================================================
-    // V50.1 CROSS-APP MISSION PULSE, ST. PETERSBURG CLOCK & PHOTOGRAPHY CALENDAR
+    // V50.2 CROSS-APP MISSION PULSE, RUSSIA CLOCK & 2-WAY COMPLETION SYNC
     // =========================================================================
     function updateStPeteClock() {
       const el = document.getElementById('stPeteClockBadge');
@@ -22862,9 +22883,9 @@
           timeZone: 'Europe/Moscow',
           weekday: 'short',
         }).format(now);
-        el.textContent = `🇷🇺 St. Pete ${dStr} ${tStr}`;
+        el.textContent = `🇷🇺 ${dStr} ${tStr}`;
       } catch (e) {
-        el.textContent = '🇷🇺 St. Pete (UTC+3)';
+        el.textContent = '🇷🇺 UTC+3';
       }
     }
 
@@ -22878,9 +22899,14 @@
     function toggleMissionPulseDrawer() {
       isMissionPulseOpen = !isMissionPulseOpen;
       const drawer = document.getElementById('missionPulseDrawer');
-      const btn = document.getElementById('missionPulseToggleBtn');
+      const refreshBtn = document.getElementById('missionPulseRefreshBtn');
+      const chev = document.getElementById('missionPulseChevronSvg');
       if (drawer) drawer.classList.toggle('hidden', !isMissionPulseOpen);
-      if (btn) btn.textContent = isMissionPulseOpen ? 'Hide ▴' : 'Expand ▾';
+      if (refreshBtn) {
+        refreshBtn.classList.toggle('hidden', !isMissionPulseOpen);
+        refreshBtn.classList.toggle('inline-flex', isMissionPulseOpen);
+      }
+      if (chev) chev.classList.toggle('rotate-180', isMissionPulseOpen);
       if (isMissionPulseOpen && !missionPulseData.loaded && !missionPulseData.loading) {
         refreshMissionPulse(false);
       } else {
@@ -22888,53 +22914,154 @@
       }
     }
 
-    function extractTaskListStats(rawData) {
-      if (!rawData || typeof rawData !== 'object') return { done: 0, total: 0, nextTask: '' };
+    function isRemoteTaskCompleted(t, doneSet, doneObj) {
+      if (!t || typeof t !== 'object') return false;
+      const tid = t.id !== undefined ? String(t.id) : '';
+      const st = String(t.status || '').trim().toLowerCase();
+      if (t.done === true || t.completed === true || t.checked === true) return true;
+      if (st === 'done' || st === 'complete' || st === 'completed' || st === 'finished') return true;
+      if (tid && doneSet && doneSet.has(tid)) return true;
+      if (tid && doneObj && doneObj[tid] === true) return true;
+      return false;
+    }
+
+    function isBeauActionableTask(t) {
+      if (!t || typeof t !== 'object') return true;
+      const rawOwner = String(t.owner || t.who || t.assignee || t.party || t.person || t.role || '').trim().toLowerCase();
+      if (!rawOwner) return true;
+      if (rawOwner.includes('lena') && !rawOwner.includes('beau') && !rawOwner.includes('both') && !rawOwner.includes('shared') && !rawOwner.includes('joint')) {
+        return false;
+      }
+      return true;
+    }
+
+    function extractTaskListStats(rawData, opts = {}) {
+      if (!rawData || typeof rawData !== 'object') return { done: 0, total: 0, nextTask: '', nextTaskId: '' };
       let tasks = [];
       if (Array.isArray(rawData.tasks)) tasks = rawData.tasks;
       else if (Array.isArray(rawData.roadmap)) tasks = rawData.roadmap;
       else if (Array.isArray(rawData.items)) tasks = rawData.items;
       else if (Array.isArray(rawData.checklist)) tasks = rawData.checklist;
-      else if (rawData.completed && typeof rawData.completed === 'object') {
-        const vals = Object.values(rawData.completed);
-        return { done: vals.filter(Boolean).length, total: vals.length, nextTask: '' };
-      }
 
       const doneSet = new Set();
       if (Array.isArray(rawData.completedIds)) rawData.completedIds.forEach((x) => doneSet.add(String(x)));
       if (Array.isArray(rawData.completedTasks)) rawData.completedTasks.forEach((x) => doneSet.add(String(x)));
-      const doneObj = rawData.completed && typeof rawData.completed === 'object'
+      if (Array.isArray(rawData.doneIds)) rawData.doneIds.forEach((x) => doneSet.add(String(x)));
+
+      const doneObj = (rawData.completed && typeof rawData.completed === 'object' && !Array.isArray(rawData.completed))
         ? rawData.completed
-        : (rawData.taskChecks && typeof rawData.taskChecks === 'object' ? rawData.taskChecks : null);
+        : ((rawData.taskChecks && typeof rawData.taskChecks === 'object') ? rawData.taskChecks
+          : ((rawData.checked && typeof rawData.checked === 'object') ? rawData.checked : null));
+
+      if (tasks.length === 0 && doneObj) {
+        const vals = Object.values(doneObj);
+        return { done: vals.filter(Boolean).length, total: vals.length, nextTask: '', nextTaskId: '' };
+      }
 
       let done = 0;
+      let total = 0;
       let nextTask = '';
-      tasks.forEach((t) => {
+      let nextTaskId = '';
+      tasks.forEach((t, idx) => {
         if (!t || typeof t !== 'object') return;
-        const tid = t.id !== undefined ? String(t.id) : '';
-        const isDone = Boolean(t.done || t.completed || (tid && doneSet.has(tid)) || (tid && doneObj && doneObj[tid]));
-        if (isDone) done++;
-        else if (!nextTask) nextTask = String(t.title || t.text || t.label || t.name || '').trim();
+        if (opts.beauOnly && !isBeauActionableTask(t)) return;
+        total++;
+        const isDone = isRemoteTaskCompleted(t, doneSet, doneObj);
+        if (isDone) {
+          done++;
+        } else if (!nextTask) {
+          nextTask = String(t.title || t.text || t.label || t.name || '').trim();
+          nextTaskId = t.id !== undefined ? String(t.id) : String(idx);
+        }
       });
-      return { done, total: tasks.length, nextTask };
+      return { done, total, nextTask, nextTaskId };
+    }
+
+    function extractFitnessNdisNowStats(fitRow) {
+      if (!fitRow || typeof fitRow !== 'object') return { done: 0, total: 9, nextTitle: '', nextKey: '', mapProp: 'completed' };
+      const mapProp = (fitRow.completed && typeof fitRow.completed === 'object')
+        ? 'completed'
+        : ((fitRow.checked && typeof fitRow.checked === 'object') ? 'checked'
+          : ((fitRow.checks && typeof fitRow.checks === 'object') ? 'checks' : 'completed'));
+      const doneMap = (fitRow[mapProp] && typeof fitRow[mapProp] === 'object') ? fitRow[mapProp] : {};
+      const keys = Object.keys(doneMap);
+
+      let prefix = 'now-';
+      let zeroIndexed = false;
+      const sampleKey = keys.find((k) => /^(now[-_]?|n|step[-_]?)\d+$/i.test(k));
+      if (sampleKey) {
+        const m = sampleKey.match(/^([a-z]+[-_]?)(\d+)$/i);
+        if (m) prefix = m[1];
+        if (keys.some((k) => k.toLowerCase() === `${prefix.toLowerCase()}0`)) zeroIndexed = true;
+      }
+
+      const isStepDone = (idx1) => {
+        const idx0 = idx1 - 1;
+        const candidates = [
+          `${prefix}${zeroIndexed ? idx0 : idx1}`,
+          `now-${idx1}`,
+          `now_${idx1}`,
+          `now${idx1}`,
+          `n${idx1}`,
+          `step-${idx1}`,
+          `step_${idx1}`,
+          `ndis-${idx1}`,
+          String(idx1),
+        ];
+        return candidates.some((c) => Boolean(doneMap[c]));
+      };
+
+      let done = 0;
+      let nextTitle = '';
+      let nextKey = '';
+      FITNESS_NDIS_NOW_STEPS.forEach((title, idx) => {
+        const stepNum = idx + 1;
+        if (isStepDone(stepNum)) {
+          done++;
+        } else if (!nextTitle) {
+          nextTitle = title;
+          nextKey = `${prefix}${zeroIndexed ? idx : stepNum}`;
+        }
+      });
+
+      return { done, total: FITNESS_NDIS_NOW_STEPS.length, nextTitle, nextKey, mapProp };
+    }
+
+    function pickActiveLenaRow(rows) {
+      const rV1 = rows['operation_lena_moore_v1'];
+      const rBase = rows['operation_lena_moore'];
+      if (rV1 && rBase) {
+        const tV1 = Date.parse(rV1.updatedAt || '') || 0;
+        const tBase = Date.parse(rBase.updatedAt || '') || 0;
+        return tV1 >= tBase
+          ? { rowId: 'operation_lena_moore_v1', data: rV1.data }
+          : { rowId: 'operation_lena_moore', data: rBase.data };
+      }
+      if (rV1) return { rowId: 'operation_lena_moore_v1', data: rV1.data };
+      if (rBase) return { rowId: 'operation_lena_moore', data: rBase.data };
+      return { rowId: 'operation_lena_moore_v1', data: null };
     }
 
     function buildMissionPulseSummaryCards() {
       const rows = missionPulseData.rows || {};
 
-      // 1. Operation Lena Moore
-      const lenaRow = rows['operation_lena_moore']?.data || null;
-      const lenaStats = extractTaskListStats(lenaRow);
+      // 1. Operation Lena Moore (Beau / Shared tasks only, active v1 row)
+      const activeLena = pickActiveLenaRow(rows);
+      const lenaRow = activeLena.data;
+      const lenaStats = extractTaskListStats(lenaRow, { beauOnly: true });
       const lenaPct = lenaStats.total > 0 ? Math.round((lenaStats.done / lenaStats.total) * 100) : null;
       const lenaCard = {
         key: 'lena',
-        icon: '💍',
+        iconHtml: '<span>💍</span>',
         title: 'Lena Moore',
         url: 'https://beaudaclous.github.io/operationlenamoore/',
         accent: '#10b981',
-        stat: lenaStats.total > 0 ? `${lenaStats.done}/${lenaStats.total} (${lenaPct}%)` : (lenaRow ? 'Synced ✓' : 'Not synced'),
-        next: lenaStats.nextTask || (lenaRow ? 'All tracked steps done ✓' : 'Open app once to sync'),
-        pullText: lenaStats.nextTask ? `[Lena] ${lenaStats.nextTask}` : '',
+        stat: lenaStats.total > 0 ? `${lenaStats.done}/${lenaStats.total} Beau (${lenaPct}%)` : (lenaRow ? 'Synced ✓' : 'Not synced'),
+        next: lenaStats.nextTask || (lenaRow ? 'All Beau tasks done ✓' : 'Open app once to sync'),
+        pullPayload: lenaStats.nextTask ? {
+          text: `[Lena] ${lenaStats.nextTask}`,
+          ref: { rowId: activeLena.rowId, kind: 'task', itemId: lenaStats.nextTaskId, appLabel: 'Lena Moore' },
+        } : null,
       };
 
       // 2. Photography Launchpad v3
@@ -22949,12 +23076,22 @@
         return !(fups.d2 && fups.d7 && fups.d14);
       });
       const geoLabel = photoRow?.activeGeo || photoRow?.geo || '';
-      const photoNext = dueFollowups.length > 0
-        ? `Follow up: ${dueFollowups[0].name || dueFollowups[0].client || 'Warm lead'}`
+      const firstLead = dueFollowups[0] || null;
+      const photoNext = firstLead
+        ? `Follow up: ${firstLead.name || firstLead.client || 'Warm lead'}`
         : (photoStats.nextTask || (photoRow ? 'Roadmap up to date ✓' : 'Open app once to sync'));
+      const photoPull = firstLead
+        ? {
+            text: `[Photo CRM] Follow up ${firstLead.name || firstLead.client || 'lead'}`,
+            ref: { rowId: 'beaumoore_photography_launchpad', kind: 'photo_crm', itemId: String(firstLead.id || firstLead.name || ''), appLabel: 'Photo Launchpad' },
+          }
+        : (photoStats.nextTask ? {
+            text: `[Photo] ${photoStats.nextTask}`,
+            ref: { rowId: 'beaumoore_photography_launchpad', kind: 'task', itemId: photoStats.nextTaskId, appLabel: 'Photo Launchpad' },
+          } : null);
       const photoCard = {
         key: 'photo',
-        icon: '📷',
+        iconHtml: '<span>📷</span>',
         title: 'Photo Launchpad',
         url: 'https://beaudaclous.github.io/beaumoorephotographylaunchpad/',
         accent: '#c89b6e',
@@ -22962,9 +23099,7 @@
           ? `${dueFollowups.length} follow-up${dueFollowups.length === 1 ? '' : 's'} due`
           : (photoStats.total > 0 ? `${photoStats.done}/${photoStats.total} tasks${geoLabel ? ` · ${geoLabel}` : ''}` : (photoRow ? 'Synced ✓' : 'Not synced')),
         next: photoNext,
-        pullText: dueFollowups.length > 0
-          ? `[Photo CRM] Follow up ${dueFollowups[0].name || dueFollowups[0].client || 'lead'}`
-          : (photoStats.nextTask ? `[Photo] ${photoStats.nextTask}` : ''),
+        pullPayload: photoPull,
       };
 
       // 3. Field Companion v4
@@ -22975,36 +23110,51 @@
         const st = String(c.status || '').toLowerCase();
         return !st.includes('deliver') && !st.includes('sent') && !st.includes('done');
       });
-      const fieldNext = undelivered.length > 0
-        ? `Deliver gallery: ${undelivered[0].name || undelivered[0].handle || 'Street portrait'}`
-        : (fieldRow ? `${contacts.length} street contact${contacts.length === 1 ? '' : 's'} · All delivered ✓` : 'Open app once to sync');
+      const concepts = Array.isArray(fieldRow?.concepts) ? fieldRow.concepts : [];
+      const plannedConcept = concepts.find((c) => c && !String(c.status || '').toLowerCase().includes('shot'));
+      const firstContact = undelivered[0] || null;
+      const fieldNext = firstContact
+        ? `Deliver gallery: ${firstContact.name || firstContact.handle || 'Street portrait'}`
+        : (plannedConcept
+          ? `Concept: ${plannedConcept.title || plannedConcept.name || 'Planned shoot'}`
+          : (fieldRow ? `${contacts.length} street contact${contacts.length === 1 ? '' : 's'} · All sent ✓` : 'Open app once to sync'));
+      const fieldPull = firstContact
+        ? {
+            text: `[Field] Deliver gallery to ${firstContact.name || firstContact.handle || 'street contact'}`,
+            ref: { rowId: 'beaumoore_field_companion', kind: 'field_contact', itemId: String(firstContact.id || firstContact.name || ''), appLabel: 'Field Companion' },
+          }
+        : (plannedConcept ? {
+            text: `[Field] Shoot concept: ${plannedConcept.title || plannedConcept.name}`,
+            ref: { rowId: 'beaumoore_field_companion', kind: 'field_concept', itemId: String(plannedConcept.id || plannedConcept.title || ''), appLabel: 'Field Companion' },
+          } : null);
       const fieldCard = {
         key: 'field',
-        icon: '🎯',
+        iconHtml: FIELD_COMPANION_ICON_SVG,
         title: 'Field Companion',
         url: 'https://beaudaclous.github.io/fieldcompanion/',
-        accent: '#f59e0b',
+        accent: '#c89b6e',
         stat: undelivered.length > 0
-          ? `${undelivered.length} undelivered`
-          : (fieldRow ? '0 pending ✓' : 'Not synced'),
+          ? `${undelivered.length} to deliver`
+          : (fieldRow ? (plannedConcept ? `${concepts.length} concept${concepts.length === 1 ? '' : 's'}` : '0 pending ✓') : 'Not synced'),
         next: fieldNext,
-        pullText: undelivered.length > 0
-          ? `[Field] Deliver gallery to ${undelivered[0].name || undelivered[0].handle || 'street contact'}`
-          : '',
+        pullPayload: fieldPull,
       };
 
-      // 4. Fitness Launchpad
+      // 4. Fitness Launchpad (NDIS Now 9-step exact tracker)
       const fitRow = rows['beaumoore_fitness_launchpad']?.data || null;
-      const fitStats = extractTaskListStats(fitRow);
+      const fitStats = extractFitnessNdisNowStats(fitRow);
       const fitCard = {
         key: 'fitness',
-        icon: '💪',
+        iconHtml: '<span>💪</span>',
         title: 'Fitness Launchpad',
         url: 'https://beaudaclous.github.io/beaumoorefitnesslaunchpad/',
         accent: '#70a6cf',
-        stat: fitStats.total > 0 ? `${fitStats.done}/${fitStats.total} steps` : (fitRow ? 'Synced ✓' : 'Not synced'),
-        next: fitStats.nextTask || (fitRow ? 'All compliance steps done ✓' : 'Open app once to sync'),
-        pullText: fitStats.nextTask ? `[Fitness] ${fitStats.nextTask}` : '',
+        stat: fitRow ? `${fitStats.done}/${fitStats.total} NDIS Now` : 'Not synced',
+        next: fitRow ? (fitStats.nextTitle || 'All 9 NDIS Now steps done ✓') : 'Open app once to sync',
+        pullPayload: fitRow && fitStats.nextTitle ? {
+          text: `[Fitness NDIS] ${fitStats.nextTitle}`,
+          ref: { rowId: 'beaumoore_fitness_launchpad', kind: 'fitness_step', itemId: fitStats.nextKey, mapProp: fitStats.mapProp, appLabel: 'Fitness Launchpad' },
+        } : null,
       };
 
       return { cards: [lenaCard, photoCard, fieldCard, fitCard], dueFollowupsCount: dueFollowups.length, undeliveredCount: undelivered.length };
@@ -23018,34 +23168,33 @@
 
       missionPulsePullMap = {};
       cards.forEach((c) => {
-        if (c.pullText) missionPulsePullMap[c.key] = c.pullText;
+        if (c.pullPayload) missionPulsePullMap[c.key] = c.pullPayload;
       });
 
       if (summaryEl) {
-        if (missionPulseData.loading && !missionPulseData.loaded) {
-          summaryEl.textContent = 'Syncing Launchpads & Field Companion...';
-        } else if (missionPulseData.error && !missionPulseData.loaded) {
-          summaryEl.textContent = 'Offline — tap ↻ to retry';
-        } else {
-          const bits = [];
-          if (undeliveredCount > 0) bits.push(`🎯 ${undeliveredCount} gallery to deliver`);
-          if (dueFollowupsCount > 0) bits.push(`📷 ${dueFollowupsCount} CRM follow-up${dueFollowupsCount === 1 ? '' : 's'}`);
-          if (photoBookingsMeta.count > 0) bits.push(`📅 ${photoBookingsMeta.count} shoot${photoBookingsMeta.count === 1 ? '' : 's'}`);
-          if (bits.length === 0) bits.push('All 4 apps synced · Tap to inspect');
+        const bits = [];
+        if (undeliveredCount > 0) bits.push(`${undeliveredCount} gallery to deliver`);
+        if (dueFollowupsCount > 0) bits.push(`📷 ${dueFollowupsCount} CRM follow-up${dueFollowupsCount === 1 ? '' : 's'}`);
+        if (photoBookingsMeta.count > 0) bits.push(`📅 ${photoBookingsMeta.count} shoot${photoBookingsMeta.count === 1 ? '' : 's'}`);
+        if (bits.length > 0) {
           summaryEl.textContent = bits.join(' • ');
+          summaryEl.classList.remove('hidden');
+        } else {
+          summaryEl.textContent = '';
+          summaryEl.classList.add('hidden');
         }
       }
 
       if (!gridEl) return;
       gridEl.innerHTML = cards.map((c) => {
-        const pullBtn = c.pullText
+        const pullBtn = c.pullPayload
           ? `<button type="button" onclick="pullMissionCardToToday('${c.key}')" class="px-2 py-0.5 rounded-md bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/40 text-[#93c5fd] text-[9px] font-extrabold transition-all active:scale-95 shrink-0">→ Today</button>`
           : '';
         return `
           <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-xl p-2.5 flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between gap-1.5">
-              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-white hover:underline truncate">
-                <span>${c.icon}</span>
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-white hover:underline truncate">
+                ${c.iconHtml}
                 <span class="truncate">${escapeHtml(c.title)}</span>
               </a>
               <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#181b22] border border-[#2a2f3d] tabular-nums shrink-0" style="color:${c.accent}">${escapeHtml(c.stat)}</span>
@@ -23092,7 +23241,8 @@
     }
 
     function pullMissionCardToToday(cardKey) {
-      const clean = String(missionPulsePullMap[cardKey] || '').trim();
+      const payload = missionPulsePullMap[cardKey];
+      const clean = String(payload?.text || '').trim();
       if (!clean || !appState) return;
       const dayKey = getTodayDayKey();
       if (!Array.isArray(appState.todos[dayKey])) appState.todos[dayKey] = [];
@@ -23110,6 +23260,7 @@
         priority: false,
         rolledOver: false,
         subtasks: [],
+        missionRef: payload.ref ? { ...payload.ref } : null,
         order: appState.todos[dayKey].length,
         updatedAt: now,
         locationUpdatedAt: now,
@@ -23119,6 +23270,104 @@
       if (selectedDay !== dayKey) selectDay(dayKey);
       else renderTodos();
       showToast("Pulled into Today's To-Do's ✓");
+    }
+
+    async function syncMissionRefCompletion(ref, isDone) {
+      if (!ref || !ref.rowId || !ref.itemId) return;
+      if (!supabaseClient) initSupabaseClient();
+      if (!supabaseClient) return;
+      try {
+        const { data: rows, error: fetchErr } = await supabaseClient
+          .from('app_sync')
+          .select('id, data')
+          .eq('id', ref.rowId)
+          .limit(1);
+        if (fetchErr || !Array.isArray(rows) || !rows[0]?.data) return;
+        const remote = JSON.parse(JSON.stringify(rows[0].data));
+        let mutated = false;
+
+        if (ref.kind === 'fitness_step') {
+          const prop = ref.mapProp || 'completed';
+          if (!remote[prop] || typeof remote[prop] !== 'object') remote[prop] = {};
+          remote[prop][ref.itemId] = Boolean(isDone);
+          mutated = true;
+        } else if (ref.kind === 'task') {
+          const list = Array.isArray(remote.tasks) ? remote.tasks
+            : (Array.isArray(remote.roadmap) ? remote.roadmap
+              : (Array.isArray(remote.items) ? remote.items : null));
+          if (list) {
+            const target = list.find((t, idx) => t && (String(t.id ?? idx) === String(ref.itemId)));
+            if (target) {
+              if ('status' in target) target.status = isDone ? 'done' : 'todo';
+              if ('done' in target || !('completed' in target)) target.done = Boolean(isDone);
+              if ('completed' in target) target.completed = Boolean(isDone);
+              mutated = true;
+            }
+          }
+          if (remote.completed && typeof remote.completed === 'object' && !Array.isArray(remote.completed)) {
+            remote.completed[ref.itemId] = Boolean(isDone);
+            mutated = true;
+          }
+          if (Array.isArray(remote.completedIds)) {
+            const s = new Set(remote.completedIds.map(String));
+            if (isDone) s.add(String(ref.itemId));
+            else s.delete(String(ref.itemId));
+            remote.completedIds = Array.from(s);
+            mutated = true;
+          }
+          if (Array.isArray(remote.completedTasks)) {
+            const s = new Set(remote.completedTasks.map(String));
+            if (isDone) s.add(String(ref.itemId));
+            else s.delete(String(ref.itemId));
+            remote.completedTasks = Array.from(s);
+            mutated = true;
+          }
+        } else if (ref.kind === 'field_contact') {
+          const contacts = Array.isArray(remote.streetContacts) ? remote.streetContacts : (Array.isArray(remote.contacts) ? remote.contacts : null);
+          if (contacts) {
+            const target = contacts.find((c) => c && (String(c.id || c.name || '') === String(ref.itemId)));
+            if (target) {
+              target.status = isDone ? 'Sent' : 'Captured';
+              mutated = true;
+            }
+          }
+        } else if (ref.kind === 'field_concept') {
+          if (Array.isArray(remote.concepts)) {
+            const target = remote.concepts.find((c) => c && (String(c.id || c.title || '') === String(ref.itemId)));
+            if (target) {
+              target.status = isDone ? 'Shot' : 'Planned';
+              mutated = true;
+            }
+          }
+        } else if (ref.kind === 'photo_crm') {
+          const leads = Array.isArray(remote.crm) ? remote.crm : (Array.isArray(remote.leads) ? remote.leads : null);
+          if (leads) {
+            const target = leads.find((l) => l && (String(l.id || l.name || '') === String(ref.itemId)));
+            if (target) {
+              const fups = target.followups || target.touches || (target.followups = {});
+              if (isDone) {
+                if (!fups.d2) fups.d2 = true;
+                else if (!fups.d7) fups.d7 = true;
+                else fups.d14 = true;
+              }
+              mutated = true;
+            }
+          }
+        }
+
+        if (!mutated) return;
+        const nowIso = new Date().toISOString();
+        const { error: upErr } = await supabaseClient
+          .from('app_sync')
+          .upsert({ id: ref.rowId, data: remote, updated_at: nowIso });
+        if (upErr) throw upErr;
+
+        missionPulseData.rows[ref.rowId] = { data: remote, updatedAt: nowIso };
+        renderMissionPulse();
+        showToast(`${isDone ? 'Synced to' : 'Updated'} ${ref.appLabel || 'app'} ✓`);
+      } catch (e) {
+        showToast('Saved locally — cross-app sync failed');
+      }
     }
 
     // --- LOCAL-ONLY PHOTOGRAPHY WORKER BOOKINGS OVERLAY (READ-ONLY) ---
